@@ -8,18 +8,27 @@ import { runMigrations } from './migrations';
 import { createSocketServer } from './sockets';
 
 async function main(): Promise<void> {
+  // Listen at once: some hosts (Hostinger) restart an app that has not called listen() within
+  // a few seconds. Until the database and migrations are ready, requests get a short 503.
+  let app: ReturnType<typeof createApp> | null = null;
+  const httpServer = createServer((req, res) => {
+    if (app) return void app(req, res);
+    res.writeHead(503, { 'Content-Type': 'application/json', 'Retry-After': '5' });
+    res.end(JSON.stringify({ success: false, code: 'STARTING', message: 'The service is starting, try again in a few seconds' }));
+  });
+  await new Promise<void>((resolve) => httpServer.listen(env.PORT, resolve));
+  logger.info({ port: env.PORT }, 'Port open, starting up');
+
   await connectDatabase();
   // Idempotent data migrations (e.g. default branch + branch backfill) before serving requests.
   await runMigrations();
 
-  const app = createApp();
-  const httpServer = createServer(app);
+  app = createApp();
   const io = createSocketServer(httpServer);
 
   const stopJobs = env.JOBS_ENABLED ? startScheduler() : () => undefined;
   if (!env.JOBS_ENABLED && !env.CRON_SECRET) logger.warn('Background jobs are off: set JOBS_ENABLED=true, or CRON_SECRET and a cron calling POST /api/internal/jobs');
-
-  httpServer.listen(env.PORT, () => logger.info({ port: env.PORT, env: env.NODE_ENV }, 'API listening'));
+  logger.info({ port: env.PORT, env: env.NODE_ENV }, 'API listening');
 
   let shuttingDown = false;
   const shutdown = async (signal: string) => {
