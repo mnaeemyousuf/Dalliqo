@@ -11,6 +11,7 @@ import { Badge, Button, Card, EmptyState, Input, Pagination, Select, Textarea, t
 import { formatDate, formatPkr, setRegion } from '@/lib/format';
 import { useEnumOptions } from '@/lib/hooks';
 import { useUi } from '@/store/ui';
+import { BuyerRequest, Calculators, PortalPortfolio, PortalRepairs, PortalUnitsCard, ProjectsStrip, type PortalPortfolio as PortfolioRow, type PortalTicket, type PortalUnits } from './StakeholderPublic';
 
 /* Public pages: no session, own API client (no auth headers, no refresh-token handling). */
 const pub = axios.create({ baseURL: '/api/public', timeout: 30_000 });
@@ -54,7 +55,7 @@ function LangToggle() {
   return <button type="button" className="rounded-md px-2 py-1 text-xs text-muted hover:bg-surface-2" onClick={() => setLang(lang === 'en' ? 'ur' : 'en')}>{lang === 'en' ? 'اردو' : 'English'}</button>;
 }
 
-function Shell({ site, children }: { site?: Pick<Site, 'slug' | 'name' | 'tagline' | 'phone' | 'whatsapp'> | null; children: ReactNode }) {
+export function Shell({ site, children }: { site?: Pick<Site, 'slug' | 'name' | 'tagline' | 'phone' | 'whatsapp'> | null; children: ReactNode }) {
   const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-canvas">
@@ -79,7 +80,7 @@ function Shell({ site, children }: { site?: Pick<Site, 'slug' | 'name' | 'taglin
   );
 }
 
-function Missing({ message }: { message: string }) {
+export function Missing({ message }: { message: string }) {
   return (
     <Shell>
       <EmptyState title={message} icon={<Search className="h-6 w-6" />} />
@@ -193,6 +194,7 @@ export function PublicSitePage() {
         <Select wrapperClassName="w-44" placeholder={t('site.anyPrice')} options={[5e6, 1e7, 2e7, 5e7, 1e8].map((v) => ({ value: String(v), label: `≤ ${formatPkr(v)}` }))} value={f.maxPrice} onChange={(e) => set('max', e.target.value)} aria-label={t('site.anyPrice')} />
         <Select wrapperClassName="ms-auto w-44" options={[{ value: 'newest', label: t('site.newest') }, { value: 'price_asc', label: t('site.priceLow') }, { value: 'price_desc', label: t('site.priceHigh') }]} value={f.sort} onChange={(e) => set('sort', e.target.value)} aria-label={t('site.sort')} />
       </div>
+      <ProjectsStrip slug={slug} />
       {!listings.data ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <div key={i} className="aspect-[4/3] animate-pulse rounded-xl bg-surface-2" />)}</div>
       ) : !listings.data.data.length ? (
@@ -330,6 +332,8 @@ export function PublicListingPage() {
             )}
           </Card>
           <Card><InquiryForm slug={slug} propertyId={l._id} compact /></Card>
+          <Card><BuyerRequest slug={slug} propertyId={l._id} /></Card>
+          <Card><Calculators price={l.price} rent={l.listingPurpose === 'RENT'} /></Card>
         </div>
       </div>
     </Shell>
@@ -356,6 +360,9 @@ interface PortalView {
   matches?: { matchId: string; score: number; favorite: boolean; property: PublicListing }[];
   inquiries?: { name: string; channel: string; at: string; ref: string }[];
   agreements?: { agreementNo: string; kind: string; title?: string; status: string; updatedAt: string }[];
+  units?: PortalUnits[];
+  tickets?: PortalTicket[];
+  portfolio?: PortfolioRow[];
   properties?: { _id: string; ref: string; propertyType: string; listingPurpose: string; status: string; location: string; size: number; sizeUnit: string; askingPrice: number; verification: string; onWebsite: boolean; views: number; inquiries: number; coverThumbnailUrl?: string | null }[];
 }
 
@@ -576,8 +583,11 @@ export function PortalPage() {
             <ul className="divide-y divide-line text-sm">{v.agreements.map((a) => <li key={a.agreementNo} className="flex gap-2 py-1.5"><span className="ltr-nums font-medium">{a.agreementNo}</span><span>{a.title ?? t(`enums.agreementKind.${a.kind}`, { defaultValue: a.kind })}</span><Badge color={a.status === 'SIGNED' ? 'green' : 'gray'}>{t(`enums.agreementStatus.${a.status}`, { defaultValue: a.status })}</Badge><span className="ltr-nums ms-auto text-xs text-muted">{formatDate(a.updatedAt)}</span></li>)}</ul>
           </Card>
         )}
+        <PortalUnitsCard units={v.units ?? []} />
+        <PortalPortfolio rows={v.portfolio ?? []} />
+        <PortalRepairs token={token} kind={v.kind} tickets={v.tickets ?? []} leases={v.leases ?? []} units={v.units ?? []} properties={(v.properties ?? []).map((p) => ({ _id: p._id, ref: p.ref }))} onSent={() => void q.refetch()} />
         <DocumentsCard token={token} docs={v.documents ?? []} />
-        {!v.properties?.length && !v.installmentPlans?.length && !v.leases?.length && !v.deals?.length && !v.matches?.length && <EmptyState title={t('portal.nothing')} />}
+        {!v.properties?.length && !v.installmentPlans?.length && !v.leases?.length && !v.deals?.length && !v.matches?.length && !v.units?.length && <EmptyState title={t('portal.nothing')} />}
         <Card title={t('portal.contact')}>
           {send.isSuccess ? <p className="text-sm text-emerald-700">{t('portal.sent')}</p> : (
             <form onSubmit={(e) => (e.preventDefault(), send.mutate())} className="space-y-2">

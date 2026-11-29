@@ -32,7 +32,27 @@ import { Match } from '../models/Match';
 import { Transaction } from '../models/Transaction';
 import { DEFAULT_PORTAL_SETTINGS, type PortalSettings } from '../models/Business';
 import { isSensitiveCategory } from '@recrm/shared';
-import { PERMISSIONS } from '@recrm/shared';
+import { PERMISSIONS, rentalYield, type MaintenanceCategory, type MaintenancePriority } from '@recrm/shared';
+import { MaintenanceTicket } from '../models/Maintenance';
+import { Project, type ProjectDoc } from '../models/Project';
+import { ProjectUnit, type ProjectUnitDoc } from '../models/ProjectUnit';
+import { maintenanceService } from './maintenanceService';
+
+const TICKET_FIELDS = 'ticketNo title category priority status createdAt resolvedAt closedAt propertyId leaseId projectUnitId comments';
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const publicTicket = (t: Record<string, any>) => ({ _id: t._id, ticketNo: t.ticketNo, title: t.title, category: t.category, priority: t.priority, status: t.status, createdAt: t.createdAt, resolvedAt: t.resolvedAt ?? null, closedAt: t.closedAt ?? null, updates: (t.comments ?? []).filter((c: { public?: boolean }) => c.public).map((c: { at: Date; text: string }) => ({ at: c.at, text: c.text })) });
+
+/** A buyer's units in developer projects, with the construction progress they are allowed to see. */
+async function unitsFor(businessId: Types.ObjectId, clientId: Types.ObjectId) {
+  const units = await ProjectUnit.find({ businessId, deletedAt: null, holderId: clientId }).select('projectId unitNo block status fileNo totalPrice booking allotment possession size sizeUnit').lean<ProjectUnitDoc[]>();
+  if (!units.length) return [];
+  const projects = await Project.find({ businessId, _id: { $in: units.map((u) => u.projectId) } }).select('name code status possessionDate progressPct milestones city address').lean<ProjectDoc[]>();
+  return units.map((u) => {
+    const p = projects.find((x) => String(x._id) === String(u.projectId));
+    const milestones = (p?.milestones ?? []).filter((m) => m.shared).map((m) => ({ title: m.title, progressPct: m.progressPct, plannedDate: m.plannedDate ?? null, completedAt: m.completedAt ?? null, latest: m.updates[0] ? { date: m.updates[0].date, note: m.updates[0].note, photoUrls: m.updates[0].photoUrls } : null }));
+    return { _id: u._id, project: p ? { name: p.name, code: p.code, status: p.status, possessionDate: p.possessionDate ?? null, progressPct: p.progressPct, location: [p.address, p.city].filter(Boolean).join(', ') } : null, unit: u.block ? `${u.block}-${u.unitNo}` : u.unitNo, status: u.status, fileNo: u.fileNo ?? null, size: u.size ?? null, sizeUnit: u.sizeUnit ?? null, price: u.booking?.agreedPrice ?? u.totalPrice, bookedAt: u.booking?.bookedAt ?? null, allotmentNo: u.allotment?.letterNo ?? null, possessionAt: u.possession?.date ?? null, milestones };
+  });
+}
 
 const sha = (t: string) => createHash('sha256').update(t).digest('hex');
 
@@ -255,14 +275,18 @@ export const portalService = {
           return p ? [{ matchId: String(m._id), score: m.matchScore, favorite: m.status === 'SHORTLISTED', property: toPublic(p as never) }] : [];
         }),
       };
-      const [deals, plans, leases] = await Promise.all([
+      const [deals, plans, leases, units, tickets] = await Promise.all([
         Deal.find({ businessId: bid, deletedAt: null, clientId: party._id }).select('dealNo stage agreedPrice finalPrice expectedCloseDate closedAt payments propertyId').populate(popProp).sort({ createdAt: -1 }).limit(20).lean<DealDoc[]>(),
         InstallmentPlan.find({ businessId: bid, deletedAt: null, clientId: party._id, status: { $ne: 'CANCELLED' } }).populate(popProp).sort({ createdAt: -1 }).limit(20).lean<InstallmentPlanDoc[]>(),
         Lease.find({ businessId: bid, deletedAt: null, tenantId: party._id }).populate(popProp).sort({ createdAt: -1 }).limit(20).lean<LeaseDoc[]>(),
+        unitsFor(bid, party._id),
+        MaintenanceTicket.find({ businessId: bid, deletedAt: null, reporterClientId: party._id }).select(TICKET_FIELDS).sort({ createdAt: -1 }).limit(30).lean(),
       ]);
       return {
         ...base,
         ...extra,
+        units,
+        tickets: tickets.map(publicTicket),
         deals: deals.map((d) => ({ _id: d._id, dealNo: d.dealNo, stage: d.stage, price: d.finalPrice ?? d.agreedPrice ?? null, expectedCloseDate: d.expectedCloseDate ?? null, closedAt: d.closedAt ?? null, property: propLabel(d.propertyId), payments: d.payments.map((p) => ({ _id: p._id, date: p.date, amount: p.amount, method: p.method })) })),
         installmentPlans: plans.map((p) => ({ _id: p._id, planNo: p.planNo, title: p.title, status: p.status, totalAmount: p.totalAmount, paidTotal: p.paidTotal, outstanding: p.outstanding, overdueAmount: p.overdueAmount, nextDueDate: p.nextDueDate, property: propLabel(p.propertyId), items: p.items.map((i) => ({ label: i.label, dueDate: i.dueDate, amount: i.amount, paid: i.paid, status: i.status })), payments: p.payments.map((x) => ({ _id: x._id, date: x.date, amount: x.amount, method: x.method })) })),
         leases: leases.map((l) => {
@@ -285,6 +309,17 @@ export const portalService = {
       Transaction.aggregate<{ _id: Types.ObjectId; total: number }>([{ $match: { businessId: bid, deletedAt: null, type: 'EXPENSE', leaseId: { $ne: null } } }, { $group: { _id: '$leaseId', total: { $sum: '$amount' } } }]),
     ]);
     const refOf = (pid: unknown) => properties.find((p) => String(p._id) === String(pid))?.propertyId ?? '';
+    const ownerTickets = await MaintenanceTicket.find({ businessId: bid, deletedAt: null, propertyId: { $in: ids } }).select(`${TICKET_FIELDS} actualCost chargeTo`).sort({ createdAt: -1 }).limit(50).lean();
+    const leaseProp = (l: LeaseDoc) => String((l.propertyId as unknown as { _id?: unknown })?._id ?? l.propertyId);
+    // Investment view: yield on the asking price from the current rent, and what was collected / spent.
+    const portfolio = properties.map((p) => {
+      const mine = leases.filter((l) => leaseProp(l) === String(p._id));
+      const lease = mine.find((l) => l.status === 'ACTIVE');
+      const collected = mine.reduce((s, l) => s + summarizeLease(l.schedule).totalPaid, 0);
+      const spent = ownerTickets.filter((t) => String(t.propertyId) === String(p._id) && t.chargeTo === 'OWNER').reduce((s, t) => s + (t.actualCost ?? 0), 0);
+      const y = rentalYield(p.askingPrice ?? 0, lease?.monthlyRent ?? 0);
+      return { ref: p.propertyId, value: p.askingPrice ?? 0, monthlyRent: lease?.monthlyRent ?? 0, occupied: !!lease, collected, maintenance: spent, grossYieldPct: y.grossPct };
+    });
     return {
       ...base,
       properties: properties.map((p) => ({ _id: p._id, ref: p.propertyId, propertyType: p.propertyType, listingPurpose: p.listingPurpose, status: p.status, location: [p.block, p.society, p.city].filter(Boolean).join(', '), size: p.size, sizeUnit: p.sizeUnit, askingPrice: p.askingPrice, verification: p.verification?.status ?? 'NOT_SUBMITTED', onWebsite: !!p.publicListing?.published, views: p.publicListing?.views ?? 0, inquiries: p.publicListing?.inquiries ?? 0, coverThumbnailUrl: p.coverThumbnailUrl ?? null })),
@@ -297,6 +332,8 @@ export const portalService = {
       agreements: agreements.map((a) => ({ agreementNo: a.agreementNo, kind: a.kind, title: a.title, status: a.status, updatedAt: a.updatedAt })),
       settings: ps,
       documents,
+      portfolio,
+      tickets: ownerTickets.map((t) => ({ ...publicTicket(t), property: refOf(t.propertyId), cost: t.chargeTo === 'OWNER' ? (t.actualCost ?? null) : null })),
     };
   },
 
@@ -316,6 +353,40 @@ export const portalService = {
   },
 
   /** "Contact my agent" from the portal: notifies the people looking after this client / owner. */
+  /** A tenant, buyer or owner reports a repair. Only for their own lease, unit or property. */
+  async reportMaintenance(token: string, input: { title: string; description?: string; category?: MaintenanceCategory; priority?: MaintenancePriority; leaseId?: string; unitId?: string; propertyId?: string }) {
+    const { link, business, party } = await resolve(token);
+    const bid = business._id;
+    const ctx = systemAuth(business);
+    const valid = (id?: string) => !!id && Types.ObjectId.isValid(id);
+    let target: { propertyId?: string | null; leaseId?: string | null; projectUnitId?: string | null } | null = null;
+    let reporter: 'TENANT' | 'BUYER' | 'OWNER' = 'TENANT';
+    if (link.kind === 'CLIENT') {
+      if (valid(input.leaseId)) {
+        const l = await Lease.findOne({ businessId: bid, _id: input.leaseId, tenantId: party._id, status: 'ACTIVE', deletedAt: null }).select('propertyId').lean();
+        if (l) target = { leaseId: String(l._id), propertyId: String(l.propertyId) };
+      } else if (valid(input.unitId)) {
+        const u = await ProjectUnit.findOne({ businessId: bid, _id: input.unitId, holderId: party._id, deletedAt: null }).select('_id').lean();
+        if (u) {
+          target = { projectUnitId: String(u._id) };
+          reporter = 'BUYER';
+        }
+      }
+    } else if (valid(input.propertyId)) {
+      const p = await Property.findOne({ businessId: bid, _id: input.propertyId, deletedAt: null, $or: [{ ownerId: party._id }, { coOwnerIds: party._id }] }).select('_id').lean();
+      if (p) {
+        target = { propertyId: String(p._id) };
+        reporter = 'OWNER';
+      }
+    }
+    if (!target) throw notFound(ERROR_CODES.NOT_FOUND, 'Choose your lease, unit or property');
+    const recent = await MaintenanceTicket.countDocuments({ businessId: bid, deletedAt: null, reporterName: party.fullName, status: { $in: ['OPEN', 'ASSIGNED', 'IN_PROGRESS', 'ON_HOLD'] }, createdAt: { $gt: new Date(Date.now() - DAY) } });
+    if (recent >= 5) throw badRequest(ERROR_CODES.VALIDATION_ERROR, 'You have several open requests already — your agent will be in touch');
+    const assignee = link.kind === 'CLIENT' ? (await Client.findOne({ businessId: bid, _id: party._id }).select('assignedTo').lean())?.assignedTo : null;
+    const t = await maintenanceService.fromPortal(ctx, { reporter, clientId: link.kind === 'CLIENT' ? String(party._id) : null, name: party.fullName, ...target, title: input.title, description: input.description ?? null, category: input.category, priority: input.priority, assigneeId: assignee ? String(assignee) : null });
+    return { ticketNo: t.ticketNo };
+  },
+
   async request(token: string, message: string) {
     if (!message.trim()) throw badRequest(ERROR_CODES.VALIDATION_ERROR, 'Write a message');
     const { link, business, party } = await resolve(token);

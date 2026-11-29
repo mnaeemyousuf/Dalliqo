@@ -39,6 +39,9 @@ import { Client } from '../models/Client';
 import { demoDocumentPdf, demoPropertyImage } from './demoImages';
 import type { AuthContext } from '../types/context';
 import { normalizePhone } from '../utils/phone';
+import { projectService } from '../services/projectService';
+import { partnerService } from '../services/partnerService';
+import { maintenanceService } from '../services/maintenanceService';
 
 /**
  * Demo sign-ins. The password is for local/demo environments only: set
@@ -412,6 +415,52 @@ export async function seed(opts: { reset?: boolean } = {}): Promise<Record<strin
   await Client.updateMany({ businessId: father.businessId, _id: { $in: clients.slice(0, 5).map((c) => c._id) } }, { $set: { campaignId: fb._id, campaign: fb.name } });
   await websiteService.inquire('yousuf-estate-demo', { name: 'Faraz Siddiqui', phone: '03451239876', message: 'Is this plot still available? I can visit on Saturday.', propertyId: String(live[0]._id), campaign: fb.code });
 
+  // ── Builders & developers: a project with inventory, bookings, a channel partner and progress ──
+  const project = await projectService.create(father, {
+    name: 'Yousuf Residencia', type: 'HOUSING_SOCIETY', status: 'UNDER_CONSTRUCTION', city: 'Karachi', address: 'Scheme 33, Gulzar-e-Hijri',
+    description: 'Gated community with 120 and 240 sq yd plots, a park on every block and underground electricity.',
+    launchDate: day(200), possessionDate: day(-540), amenities: ['Gated', 'Mosque', 'Park', 'Underground electricity', 'School'],
+    published: true, slug: 'yousuf-residencia', holdHours: 48, partnerCommissionPct: 2, partnerSlabs: [{ minBookings: 5, pct: 2.5 }], leadProtectionDays: 60,
+    escrow: { bankName: 'Meezan Bank', accountTitle: 'Yousuf Residencia Escrow', accountNumber: '01020304050607' },
+  });
+  const pid = String(project._id);
+  const { project: priced } = await projectService.setPriceList(father, pid, {
+    unitTypes: [
+      { name: '120 sq yd plot', category: 'PLOT', size: 120, sizeUnit: 'SQ_YARD', basePrice: 6_500_000 },
+      { name: '240 sq yd plot', category: 'PLOT', size: 240, sizeUnit: 'SQ_YARD', basePrice: 12_000_000 },
+    ],
+    premiums: [{ name: 'Corner', kind: 'PERCENT', value: 10 }, { name: 'Park facing', kind: 'PERCENT', value: 7.5 }],
+    paymentPlans: [{ name: '3 years, quarterly', downPct: 25, possessionPct: 10, months: 36, everyMonths: 3 }, { name: '2 years, monthly', downPct: 30, possessionPct: 0, months: 24, everyMonths: 1 }],
+  });
+  await projectService.generateUnits(father, pid, { block: 'A', from: 1, to: 40, unitTypeId: priced.unitTypes[0]._id });
+  await projectService.generateUnits(father, pid, { block: 'B', from: 1, to: 24, unitTypeId: priced.unitTypes[1]._id });
+  await projectService.upsertApproval(father, pid, { authority: 'KDA', type: 'NOC', status: 'APPROVED', referenceNo: 'KDA/NOC/2025/1187', issuedAt: day(400) });
+  await projectService.upsertApproval(father, pid, { authority: 'KDA', type: 'LAYOUT_PLAN', status: 'APPROVED', referenceNo: 'KDA/LP/2025/0412', issuedAt: day(380) });
+  await projectService.upsertApproval(father, pid, { authority: 'EPA', type: 'ENVIRONMENT', status: 'APPLIED' });
+  for (const [title, pct, note] of [['Land development', 100, 'Levelling and boundary wall completed'], ['Roads', 70, 'Main boulevard carpeted; block A streets in progress'], ['Electricity & water', 35, 'Grid station foundation laid']] as const) {
+    const withM = await projectService.upsertMilestone(father, pid, { title });
+    const m = withM.milestones[withM.milestones.length - 1];
+    await projectService.addProgress(father, pid, m._id, { note, progressPct: pct });
+  }
+  const units = (await projectService.listUnits(father, pid, { page: 1, limit: 100 })).items;
+  await projectService.updateUnit(father, String(units[0]._id), { premiumIds: [priced.premiums[0]._id] });
+  const partner = await partnerService.create(father, { name: 'Imran Qureshi', firmName: 'Qureshi Estate', mobileNumber: '03331112244', city: 'Karachi' });
+  const quarterly = priced.paymentPlans[0]._id;
+  await projectService.book(father, String(units[0]._id), { clientId: clients[2]._id.toString(), bookingAmount: 500_000, paymentPlanId: quarterly, startDate: day(90) });
+  await partnerService.registerLead(father, String(partner._id), { projectId: pid, name: clients[4].fullName, mobileNumber: clients[4].mobileNumber });
+  await projectService.book(father, String(units[1]._id), { clientId: clients[4]._id.toString(), bookingAmount: 500_000, paymentPlanId: quarterly, startDate: day(60) });
+  await projectService.book(father, String(units[41]._id), { clientId: clients[6]._id.toString(), bookingAmount: 1_000_000, paymentPlanId: priced.paymentPlans[1]._id, startDate: day(30) });
+  await projectService.hold(father, String(units[2]._id), { clientId: clients[7]._id.toString(), note: 'Visiting with family on Sunday' });
+  await projectService.allot(father, String(units[0]._id), {});
+  await partnerService.registerLead(father, String(partner._id), { projectId: pid, name: 'Walk-in buyer (Qureshi)', mobileNumber: '03001239999' });
+
+  // ── Property management: vendors and repair requests ──
+  const plumber = await maintenanceService.createVendor(father, { name: 'Usman Plumbing Works', mobileNumber: '03211234455', trades: ['PLUMBING', 'GAS'], city: 'Karachi' });
+  await maintenanceService.createVendor(father, { name: 'Bright Electric', mobileNumber: '03451234455', trades: ['ELECTRICAL', 'AIR_CONDITIONING'], city: 'Karachi' });
+  const leak = await maintenanceService.create(father, { leaseId: String(lease._id), title: 'Bathroom tap leaking', category: 'PLUMBING', priority: 'HIGH', reportedBy: 'TENANT', reporterName: tenant.fullName, vendorId: String(plumber._id), chargeTo: 'OWNER' });
+  await maintenanceService.close(father, String(leak._id), { actualCost: 3_500, chargeTo: 'OWNER', vendorRating: 5, note: 'Tap washer replaced' });
+  await maintenanceService.create(father, { leaseId: String(lease._id), title: 'AC not cooling in bedroom', category: 'AIR_CONDITIONING', priority: 'NORMAL', reportedBy: 'TENANT', reporterName: tenant.fullName });
+
   return {
     users: 1 + team.length,
     owners: owners.length,
@@ -422,6 +471,8 @@ export async function seed(opts: { reset?: boolean } = {}): Promise<Record<strin
     transactions: expenses.length + 1,
     agreements: 3,
     matches: await Match.countDocuments({ businessId: father.businessId }),
+    projects: 1,
+    projectUnits: units.length,
   };
 }
 

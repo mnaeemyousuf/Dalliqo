@@ -17,6 +17,7 @@ import { platformRoutes, subscriptionRoutes } from './subscriptionRoutes';
 import { entitlementGuard, requireModule } from '../middleware/entitlements';
 import { apiKeyRoutes } from './apiKeyRoutes';
 import { marketingRoutes, publicRoutes } from './marketingRoutes';
+import { projectPublicRoutes, projectRoutes } from './projectRoutes';
 import { aiRoutes } from './aiRoutes';
 import { timingSafeEqual } from 'node:crypto';
 import { env } from '../config/env';
@@ -64,6 +65,7 @@ api.use('/auth', authRoutes);
 api.use('/files', fileRoutes);
 // Agency websites, portals and provider webhooks (no sign-in; each route checks its own token / slug).
 api.use('/public', publicRoutes);
+api.use('/public', projectPublicRoutes);
 
 // Everything below requires a signed-in user with a non-temporary password.
 // Each router enforces its own permissions; tenant scoping happens in repositories.
@@ -84,9 +86,11 @@ const CRM_PREFIXES = [
   '/devices', '/exports', '/sync', '/deals', '/reports', '/transactions', '/transaction-categories', '/agreements', '/agreement-templates',
   '/verifications', '/saved-views', '/leases', '/installments', '/receipts',
   '/website', '/inquiries', '/campaigns', '/portal-links', '/portal-settings', '/whatsapp', '/ai', '/vouchers',
+  '/projects', '/units', '/partners', '/partner-leads', '/maintenance', '/vendors',
 ];
 api.use(CRM_PREFIXES, ...secured, entitlementGuard);
 api.use(marketingRoutes);
+api.use(projectRoutes);
 api.use(aiRoutes);
 api.use(crmRoutes);
 

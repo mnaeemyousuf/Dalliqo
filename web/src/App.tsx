@@ -56,6 +56,16 @@ const PublicAgentPage = page(publicPages, 'PublicAgentPage');
 const InstallmentsPage = page(installments, 'InstallmentsPage');
 const InstallmentDetailPage = page(installments, 'InstallmentDetailPage');
 const RentalsPage = page(rentals, 'RentalsPage');
+const projects = () => import('@/pages/ProjectPages');
+const ProjectsPage = page(projects, 'ProjectsPage');
+const ProjectDetailPage = page(projects, 'ProjectDetailPage');
+const partners = () => import('@/pages/PartnerPages');
+const PartnersPage = page(partners, 'PartnersPage');
+const PartnerDetailPage = page(partners, 'PartnerDetailPage');
+const MaintenancePage = page(() => import('@/pages/MaintenancePages'), 'MaintenancePage');
+const stakeholderPublic = () => import('@/pages/StakeholderPublic');
+const PublicProjectPage = page(stakeholderPublic, 'PublicProjectPage');
+const PartnerPortalPage = page(stakeholderPublic, 'PartnerPortalPage');
 const LeaseDetailPage = page(rentals, 'LeaseDetailPage');
 
 export const queryClient = new QueryClient({
@@ -102,6 +112,8 @@ export function AppRoutes() {
       <Route path="/w/:slug/p/:id" element={<PublicListingPage />} />
       <Route path="/w/:slug/a/:id" element={<PublicAgentPage />} />
       <Route path="/portal/:token" element={<PortalPage />} />
+      <Route path="/w/:slug/projects/:projectSlug" element={<PublicProjectPage />} />
+      <Route path="/partner/:token" element={<PartnerPortalPage />} />
       <Route element={<Protected><AppLayout /></Protected>}>
         <Route index element={<DashboardPage />} />
         <Route path="my-day" element={<MyDayPage />} />
@@ -131,6 +143,11 @@ export function AppRoutes() {
         <Route path="installments" element={<InstallmentsPage />} />
         <Route path="installments/:id" element={<InstallmentDetailPage />} />
         <Route path="marketing" element={<MarketingPage />} />
+        <Route path="projects" element={<ProjectsPage />} />
+        <Route path="projects/:id" element={<ProjectDetailPage />} />
+        <Route path="partners" element={<PartnersPage />} />
+        <Route path="partners/:id" element={<PartnerDetailPage />} />
+        <Route path="maintenance" element={<MaintenancePage />} />
         <Route path="assistant" element={<AssistantPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

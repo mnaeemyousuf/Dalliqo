@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
-import { Bell, Building2, CalendarCheck, ChevronsLeft, CornerDownLeft, FileText, FolderOpen, Handshake, Home, LayoutDashboard, Languages, LogOut, Menu, Moon, Plus, Search, Settings, ShieldCheck, Sun, SunMoon, UserCog, UserPlus, Users, X, Sparkles, HandCoins, Wallet, FileSignature, CalendarPlus, HousePlus, KeyRound, CalendarRange, Megaphone, Bot } from 'lucide-react';
+import { Bell, Building2, CalendarCheck, ChevronsLeft, CornerDownLeft, FileText, FolderOpen, Handshake, Home, LayoutDashboard, Languages, LogOut, Menu, Moon, Plus, Search, Settings, ShieldCheck, Sun, SunMoon, UserCog, UserPlus, Users, X, Sparkles, HandCoins, Wallet, FileSignature, CalendarPlus, HousePlus, KeyRound, CalendarRange, Megaphone, Bot, Building, Network, Wrench } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -54,7 +54,10 @@ function useNav(): { label: string; items: NavItem[] }[] {
       items: [
         { to: '/deals', label: t('nav.deals'), icon: <HandCoins className={i} />, perm: PERMISSIONS.DEALS_READ, module: 'deals' },
         { to: '/agreements', label: t('nav.agreements'), icon: <FileSignature className={i} />, perm: PERMISSIONS.AGREEMENTS_READ, module: 'agreements' },
+        { to: '/projects', label: t('nav.projects'), icon: <Building className={i} />, perm: PERMISSIONS.PROJECTS_READ, module: 'projects' },
+        { to: '/partners', label: t('nav.partners'), icon: <Network className={i} />, perm: PERMISSIONS.PARTNERS_MANAGE, module: 'projects' },
         { to: '/leases', label: t('nav.rentals'), icon: <KeyRound className={i} />, perm: PERMISSIONS.RENTALS_READ, module: 'rentals' },
+        { to: '/maintenance', label: t('nav.maintenance'), icon: <Wrench className={i} />, perm: PERMISSIONS.MAINTENANCE_READ, module: 'rentals' },
         { to: '/installments', label: t('nav.installments'), icon: <CalendarRange className={i} />, perm: PERMISSIONS.FINANCE_READ, module: 'finance' },
         { to: '/finance', label: t('nav.finance'), icon: <Wallet className={i} />, perm: PERMISSIONS.FINANCE_READ, module: 'finance' },
         { to: '/marketing', label: t('nav.marketing'), icon: <Megaphone className={i} />, perm: PERMISSIONS.CLIENTS_READ },

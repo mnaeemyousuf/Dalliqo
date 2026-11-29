@@ -1,3 +1,7 @@
+import { Project } from '../models/Project';
+import { ProjectUnit } from '../models/ProjectUnit';
+import { ChannelPartner } from '../models/ChannelPartner';
+import { MaintenanceTicket } from '../models/Maintenance';
 import { ERROR_CODES, PERMISSIONS, type EntityType } from '@recrm/shared';
 import { Client } from '../models/Client';
 import { Deal } from '../models/Deal';
@@ -14,7 +18,7 @@ import { branchFilter } from './branchScope';
 import { activityService } from './activityService';
 import { assertCanReadRecord } from './recordAccess';
 
-const ENTITY_MODELS = { client: Client, property: Property, owner: PropertyOwner, followUp: FollowUp, deal: Deal, transaction: Transaction, agreement: Agreement, lease: Lease } as const;
+const ENTITY_MODELS = { client: Client, property: Property, owner: PropertyOwner, followUp: FollowUp, deal: Deal, transaction: Transaction, agreement: Agreement, lease: Lease, project: Project, unit: ProjectUnit, partner: ChannelPartner, ticket: MaintenanceTicket } as const;
 
 /** Confirms the record exists in this business (and the member's branches); returns a label for timelines. */
 export async function assertEntity(ctx: TenantContext, entityType: EntityType, entityId: string): Promise<string> {
@@ -26,7 +30,7 @@ export async function entityInfo(ctx: TenantContext, entityType: EntityType, ent
   const model = ENTITY_MODELS[entityType] as unknown as typeof Client;
   const doc = await model.findOne({ businessId: ctx.businessId, _id: entityId, deletedAt: null, ...branchFilter(ctx) }).lean<Record<string, unknown>>();
   if (!doc) throw badRequest(ERROR_CODES.ENTITY_NOT_FOUND, `${entityType} not found`);
-  return { label: String(doc.fullName ?? (typeof doc.propertyId === 'string' ? doc.propertyId : undefined) ?? doc.dealNo ?? doc.agreementNo ?? doc.leaseNo ?? (doc.amount != null ? `${doc.type} ${doc.amount}` : entityType)), branchId: doc.branchId ? String(doc.branchId) : undefined };
+  return { label: String(doc.fullName ?? (typeof doc.propertyId === 'string' ? doc.propertyId : undefined) ?? doc.dealNo ?? doc.agreementNo ?? doc.leaseNo ?? doc.ticketNo ?? doc.unitNo ?? doc.name ?? (doc.amount != null ? `${doc.type} ${doc.amount}` : entityType)), branchId: doc.branchId ? String(doc.branchId) : undefined };
 }
 
 export const noteService = {

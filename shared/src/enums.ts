@@ -218,10 +218,24 @@ export const ACTIVITY_TYPES = [
   'PORTAL_REQUEST',
   'WHATSAPP_SENT',
   'WHATSAPP_RECEIVED',
+  'PROJECT_CREATED',
+  'PROJECT_UPDATED',
+  'PROJECT_PROGRESS',
+  'UNIT_HELD',
+  'UNIT_RELEASED',
+  'UNIT_BOOKED',
+  'UNIT_CANCELLED',
+  'UNIT_ALLOTTED',
+  'UNIT_POSSESSION',
+  'UNIT_TRANSFERRED',
+  'PARTNER_LEAD_REGISTERED',
+  'PARTNER_PAYOUT',
+  'MAINTENANCE_REPORTED',
+  'MAINTENANCE_UPDATED',
 ] as const;
 export type ActivityType = (typeof ACTIVITY_TYPES)[number];
 
-export const ENTITY_TYPES = ['client', 'property', 'owner', 'followUp', 'deal', 'transaction', 'agreement', 'lease'] as const;
+export const ENTITY_TYPES = ['client', 'property', 'owner', 'followUp', 'deal', 'transaction', 'agreement', 'lease', 'project', 'unit', 'partner', 'ticket'] as const;
 export type EntityType = (typeof ENTITY_TYPES)[number];
 
 export const DOCUMENT_ENTITY_TYPES = ['client', 'property', 'owner', 'deal', 'transaction', 'agreement', 'lease'] as const;
@@ -230,7 +244,7 @@ export type DocumentEntityType = (typeof DOCUMENT_ENTITY_TYPES)[number];
 export const COMMUNICATION_CHANNELS = ['CALL', 'WHATSAPP', 'SMS', 'EMAIL'] as const;
 export type CommunicationChannel = (typeof COMMUNICATION_CHANNELS)[number];
 
-export const NOTIFICATION_CATEGORIES = ['FOLLOWUP', 'MATCH', 'PROPERTY', 'SYSTEM', 'LEAD', 'DEAL', 'AUTOMATION', 'MARKETING'] as const;
+export const NOTIFICATION_CATEGORIES = ['FOLLOWUP', 'MATCH', 'PROPERTY', 'SYSTEM', 'LEAD', 'DEAL', 'AUTOMATION', 'MARKETING', 'PROJECT', 'MAINTENANCE'] as const;
 export type NotificationCategory = (typeof NOTIFICATION_CATEGORIES)[number];
 
 export const MEDIA_KINDS = ['image', 'video', 'pdf', 'other'] as const;

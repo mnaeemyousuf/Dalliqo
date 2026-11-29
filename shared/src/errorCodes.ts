@@ -92,6 +92,12 @@ export const ERROR_CODES = {
   MODULE_NOT_IN_PLAN: 'MODULE_NOT_IN_PLAN',
   /** Users / branches / storage limit of the plan reached. */
   PLAN_LIMIT_REACHED: 'PLAN_LIMIT_REACHED',
+  /** The unit is not in a state that allows this (e.g. already held or booked by someone else). */
+  UNIT_NOT_AVAILABLE: 'UNIT_NOT_AVAILABLE',
+  /** Another channel partner registered this buyer for the project and the protection period is running. */
+  LEAD_PROTECTED: 'LEAD_PROTECTED',
+  /** A unit with this number already exists in the block. */
+  UNIT_DUPLICATE: 'UNIT_DUPLICATE',
 } as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES];

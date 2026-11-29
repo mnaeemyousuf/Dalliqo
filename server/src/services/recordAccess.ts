@@ -19,6 +19,10 @@ export const READ_PERMISSION: Record<EntityType, string> = {
   transaction: PERMISSIONS.FINANCE_READ,
   agreement: PERMISSIONS.AGREEMENTS_READ,
   lease: PERMISSIONS.RENTALS_READ,
+  project: PERMISSIONS.PROJECTS_READ,
+  unit: PERMISSIONS.PROJECTS_READ,
+  partner: PERMISSIONS.PARTNERS_MANAGE,
+  ticket: PERMISSIONS.MAINTENANCE_READ,
 };
 
 /** Timeline entries whose text carries money figures not covered by the records they point at. */
@@ -28,6 +32,7 @@ export const ACTIVITY_TYPE_PERMISSION: Partial<Record<ActivityType, string>> = {
   TRANSACTION_RECORDED: PERMISSIONS.FINANCE_READ,
   TRANSACTION_UPDATED: PERMISSIONS.FINANCE_READ,
   TRANSACTION_DELETED: PERMISSIONS.FINANCE_READ,
+  PARTNER_PAYOUT: PERMISSIONS.PARTNERS_MANAGE,
 };
 
 type Ctx = TenantContext & { permissions?: readonly string[] };

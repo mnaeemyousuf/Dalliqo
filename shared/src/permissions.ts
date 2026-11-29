@@ -74,6 +74,19 @@ export const PERMISSIONS = {
   RENTALS_READ: 'rentals:read',
   RENTALS_MANAGE: 'rentals:manage',
 
+  /** Maintenance tickets and vendors (property management). */
+  MAINTENANCE_READ: 'maintenance:read',
+  MAINTENANCE_MANAGE: 'maintenance:manage',
+
+  /** Developer projects, their unit inventory, price lists and construction progress. */
+  PROJECTS_READ: 'projects:read',
+  /** Create and edit projects, units, price lists, approvals and progress updates. */
+  PROJECTS_MANAGE: 'projects:manage',
+  /** Hold, book, cancel, allot, hand over and transfer units. */
+  UNITS_BOOK: 'units:book',
+  /** Channel partners (outside brokers), their registered leads and payouts. */
+  PARTNERS_MANAGE: 'partners:manage',
+
   /** Agency website, campaigns and WhatsApp Business settings. */
   MARKETING_MANAGE: 'marketing:manage',
 
@@ -138,6 +151,8 @@ export const PERMISSION_GROUPS: Record<string, readonly Permission[]> = {
     PERMISSIONS.TEMPLATES_MANAGE,
   ],
   rentals: [PERMISSIONS.RENTALS_READ, PERMISSIONS.RENTALS_MANAGE],
+  maintenance: [PERMISSIONS.MAINTENANCE_READ, PERMISSIONS.MAINTENANCE_MANAGE],
+  projects: [PERMISSIONS.PROJECTS_READ, PERMISSIONS.PROJECTS_MANAGE, PERMISSIONS.UNITS_BOOK, PERMISSIONS.PARTNERS_MANAGE],
   marketing: [PERMISSIONS.MARKETING_MANAGE],
   reports: [PERMISSIONS.REPORTS_READ, PERMISSIONS.EXPORTS_CREATE],
   administration: [

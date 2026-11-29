@@ -17,3 +17,4 @@ export * from './marketing';
 export * from './ai';
 export * from './pipeline';
 export * from './apiKeys';
+export * from './projects';

@@ -3,7 +3,7 @@
  * (enforcement) and the apps (hiding modules a plan does not include).
  */
 
-export const MODULES = ['crm', 'matching', 'deals', 'reports', 'agreements', 'finance', 'branches', 'automation', 'marketing', 'rentals', 'ai', 'api'] as const;
+export const MODULES = ['crm', 'matching', 'deals', 'reports', 'agreements', 'finance', 'branches', 'automation', 'marketing', 'rentals', 'projects', 'ai', 'api'] as const;
 export type Module = (typeof MODULES)[number];
 
 export const PLAN_KEYS = ['STARTER', 'PROFESSIONAL', 'BUSINESS', 'ENTERPRISE'] as const;
@@ -33,7 +33,7 @@ export interface PlanDefinition {
 
 const STARTER: Module[] = ['crm', 'matching'];
 const PROFESSIONAL: Module[] = [...STARTER, 'deals', 'reports', 'agreements'];
-const BUSINESS: Module[] = [...PROFESSIONAL, 'finance', 'branches', 'automation', 'marketing', 'rentals'];
+const BUSINESS: Module[] = [...PROFESSIONAL, 'finance', 'branches', 'automation', 'marketing', 'rentals', 'projects'];
 const ENTERPRISE: Module[] = [...BUSINESS, 'ai', 'api'];
 
 export const PLANS: Record<PlanKey, PlanDefinition> = {

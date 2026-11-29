@@ -69,6 +69,7 @@ export interface ClientDoc extends SyncDoc {
   assignedTo?: Types.ObjectId;
   notes?: string;
   requirements: RequirementDoc[];
+  alerts?: { enabled: boolean; email: string; lastSentAt?: Date | null; token?: string | null; createdAt?: Date | null } | null;
   // Denormalised from the primary requirement (spec fields).
   preferredArea?: string;
   preferredSociety?: string;
@@ -154,6 +155,8 @@ const schema = new Schema<ClientDoc>(
     assignedTo: { type: Schema.Types.ObjectId, ref: 'User' },
     notes: { type: String, maxlength: 2000 },
     requirements: { type: [requirementSchema], default: [] },
+    /** New-listing e-mail alerts the buyer asked for on the website (unsubscribe link carries a token). */
+    alerts: { type: { _id: false, enabled: Boolean, email: String, lastSentAt: Date, token: String, createdAt: Date }, default: null },
     preferredArea: String,
     preferredSociety: String,
     preferredBlock: String,
@@ -206,6 +209,7 @@ schema.index({ businessId: 1, deletedAt: 1, temperature: 1, leadScore: -1 });
 schema.index({ businessId: 1, source: 1, createdAt: -1 });
 schema.index({ businessId: 1, 'requirements.purpose': 1, 'requirements.active': 1 });
 schema.index({ businessId: 1, 'requirements.blocks': 1 });
+schema.index({ 'alerts.token': 1 }, { sparse: true });
 schema.index({ businessId: 1, searchText: 1 });
 schema.index({ businessId: 1, campaignId: 1 }, { partialFilterExpression: { campaignId: { $type: 'objectId' } } });
 schema.plugin(tenantGuardPlugin);

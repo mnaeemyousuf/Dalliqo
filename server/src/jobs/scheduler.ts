@@ -1,3 +1,6 @@
+import { projectService } from '../services/projectService';
+import { maintenanceService } from '../services/maintenanceService';
+import { buyerToolsService } from '../services/buyerToolsService';
 import { hostname } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { logger } from '../config/logger';
@@ -47,6 +50,9 @@ export const JOBS: Job[] = [
   { name: 'lead-rescore', everyMs: 30 * 60_000, run: () => automationService.rescoreStaleLeads() },
   { name: 'lease-refresh', everyMs: 60 * 60_000, run: () => leaseService.refreshAll() },
   { name: 'installment-refresh', everyMs: 60 * 60_000, run: () => installmentService.refreshAll() },
+  { name: 'unit-holds', everyMs: 15 * 60_000, run: () => projectService.releaseExpiredHolds() },
+  { name: 'maintenance-overdue', everyMs: 60 * 60_000, run: () => maintenanceService.alertOverdue() },
+  { name: 'buyer-alerts', everyMs: 6 * 60 * 60_000, run: () => buyerToolsService.sendAlerts() },
   { name: 'data-retention', everyMs: 24 * 60 * 60_000, run: () => retentionService.purgeAll() },
 ];
 

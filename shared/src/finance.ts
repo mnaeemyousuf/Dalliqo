@@ -29,4 +29,7 @@ export const DEFAULT_TRANSACTION_CATEGORIES: readonly DefaultTransactionCategory
   { key: 'OTHER_EXPENSE', name: 'Other expense', nameUr: 'دیگر اخراجات', type: 'EXPENSE' },
   { key: 'REFUNDS', name: 'Refunds', nameUr: 'رقم کی واپسی', type: 'EXPENSE' },
   { key: 'MAINTENANCE', name: 'Property maintenance', nameUr: 'پراپرٹی کی مرمت', type: 'EXPENSE' },
+  { key: 'PARTNER_COMMISSION', name: 'Channel partner commission', nameUr: 'چینل پارٹنر کمیشن', type: 'EXPENSE' },
+  { key: 'TRANSFER_FEE', name: 'Transfer fees', nameUr: 'ٹرانسفر فیس', type: 'INCOME' },
+  { key: 'UNIT_SALES', name: 'Unit sales collections', nameUr: 'یونٹ فروخت کی وصولی', type: 'INCOME' },
 ];

@@ -36,6 +36,7 @@ export interface InstallmentPlanDoc extends SyncDoc {
   dealId?: Types.ObjectId | null;
   clientId: Types.ObjectId;
   propertyId?: Types.ObjectId | null;
+  projectUnitId?: Types.ObjectId | null;
   title?: string;
   status: InstallmentPlanStatus;
   totalAmount: number;
@@ -68,6 +69,8 @@ const schema = new Schema<InstallmentPlanDoc>(
     dealId: { type: Schema.Types.ObjectId, ref: 'Deal', default: null },
     clientId: { type: Schema.Types.ObjectId, ref: 'Client', required: true },
     propertyId: { type: Schema.Types.ObjectId, ref: 'Property', default: null },
+    /** Set when the plan pays for a developer project unit. */
+    projectUnitId: { type: Schema.Types.ObjectId, ref: 'ProjectUnit', default: null },
     title: { type: String, maxlength: 150 },
     status: { type: String, enum: INSTALLMENT_PLAN_STATUSES, default: 'ACTIVE' },
     totalAmount: { type: Number, required: true, min: 1 },
