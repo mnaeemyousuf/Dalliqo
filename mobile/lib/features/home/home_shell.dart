@@ -184,7 +184,10 @@ class MoreScreen extends ConsumerWidget {
         group(context.t('mobile.ui.business'), [
           if (auth.can('deals:read')) tile(Icons.handshake_rounded, const Color(0xFF7C3AED), context.t('nav.deals'), '/deals'),
           if (auth.can('agreements:read')) tile(Icons.description_rounded, const Color(0xFF4F46E5), context.t('nav.agreements'), '/agreements'),
+          if (auth.can('projects:read')) tile(Icons.apartment_rounded, const Color(0xFF0284C7), context.t('nav.projects'), '/projects'),
+          if (auth.can('partners:manage')) tile(Icons.hub_rounded, const Color(0xFF7C3AED), context.t('nav.partners'), '/partners'),
           if (auth.can('rentals:read')) tile(Icons.key_rounded, const Color(0xFF0D9488), context.t('nav.rentals'), '/leases'),
+          if (auth.can('maintenance:read')) tile(Icons.build_rounded, const Color(0xFFD97706), context.t('nav.maintenance'), '/maintenance'),
           if (auth.can('finance:read')) tile(Icons.account_balance_wallet_rounded, const Color(0xFF059669), context.t('nav.finance'), '/finance'),
           if (auth.can('finance:read')) tile(Icons.date_range_rounded, const Color(0xFF0891B2), context.t('nav.installments'), '/installments'),
           tile(Icons.auto_awesome_rounded, const Color(0xFF2563EB), context.t('nav.assistant'), '/assistant'),

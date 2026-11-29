@@ -19,6 +19,7 @@ import '../../features/owners/owner_screens.dart';
 import '../../features/properties/location_picker.dart';
 import '../../features/properties/property_screens.dart';
 import '../../features/rentals/rental_screens.dart';
+import '../../features/projects/stakeholder_screens.dart';
 import '../../features/finance/installment_screens.dart';
 import '../../features/ai/assistant_screen.dart';
 import '../../features/settings/settings_screens.dart';
@@ -109,6 +110,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/sync', builder: (_, _) => const SyncScreen()),
       GoRoute(path: '/branches', builder: (_, _) => const BranchesScreen()),
       GoRoute(path: '/leases', builder: (_, _) => const RentalsScreen()),
+      GoRoute(path: '/projects', builder: (_, _) => const ProjectsScreen()),
+      GoRoute(path: '/projects/:id', builder: (_, s) => ProjectDetailScreen(id: s.pathParameters['id']!)),
+      GoRoute(path: '/units/:id', builder: (_, s) => UnitScreen(id: s.pathParameters['id']!)),
+      GoRoute(path: '/partners', builder: (_, _) => const PartnersScreen()),
+      GoRoute(path: '/partners/:id', builder: (_, s) => PartnerDetailScreen(id: s.pathParameters['id']!)),
+      GoRoute(path: '/maintenance', builder: (_, _) => const MaintenanceScreen()),
       GoRoute(path: '/leases/:id', builder: (_, s) => LeaseDetailScreen(id: s.pathParameters['id']!)),
       GoRoute(path: '/installments', builder: (_, _) => const InstallmentsScreen()),
       GoRoute(path: '/installments/:id', builder: (_, s) => InstallmentDetailScreen(id: s.pathParameters['id']!)),
