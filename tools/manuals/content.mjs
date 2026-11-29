@@ -5,8 +5,8 @@ import { mobileExtras, newerChapters } from './content-newer.mjs';
 
 export const PRODUCT = 'Stateown';
 export const TAGLINE = 'Every Property. Every Lead. One Platform.';
-export const VERSION = '2.1';
-export const REVISION = 'Rev. E';
+export const VERSION = '2.2';
+export const REVISION = 'Rev. F';
 
 // What each documented access level may do (mirrors shared/src/roles.ts templates).
 const ALL = { deals: true, dealsAll: true, deleteDeals: true, commissions: true, finance: true, editFinance: true, deleteFinance: true, agreements: true, editAgreements: true, deleteAgreements: true, templates: true, branches: true, reports: true, exports: true, createClients: true, editClients: true, deleteClients: true, createProperties: true, editProperties: true, deleteProperties: true, createOwners: true, deleteOwners: true, manageMatches: true, createFollowUps: true, deleteFollowUps: true, notes: true, manageAllNotes: true, uploadDocuments: true, deleteDocuments: true, members: true, manageMembers: true, settings: true, audit: true };

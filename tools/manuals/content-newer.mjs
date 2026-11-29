@@ -272,6 +272,89 @@ export function newerChapters(m, fig) {
       ],
     });
   }
+  // ── Builders, channel partners and property management (2.2) ──
+  const dev = [];
+  if (can('projects:read')) {
+    dev.push({
+      title: 'Projects and unit inventory',
+      html:
+        p(`${ui('Projects')} in the left menu is for developers and builders, and for agencies that sell a developer’s society, tower or commercial building. Each project card shows how many units are available, sold and in total, the construction progress and the value booked.`) +
+        fig('x-projects', 'The list of projects') +
+        p(`Open a project to see its ${ui('Inventory')}: every unit as a coloured tile, grouped by block. Green is available, amber is on hold, blue is booked, purple is allotted, grey means possession has been given and red is not for sale. Filter by block, status or unit type, or search by unit number, file number or buyer.`) +
+        fig('x-project-inventory', 'A project’s inventory grid') +
+        (can('projects:manage')
+          ? p(`To set a project up: ${ui('New project')} (name, type, city, possession date, selling rules and the escrow bank account), then the ${ui('Price list')} tab (unit types with base prices, premiums such as Corner +10% or Park facing, and payment plans such as “3 years, quarterly, 25% down, 10% on possession”), then ${ui('Add units')} — for example block A, numbers 1 to 120, unit type “5 Marla”. Numbers that already exist are skipped. When prices change, tick ${ui('Re-price units that are still available')}; sold units always keep their agreed price.`)
+          : '') +
+        note('Two people can never book the same unit. If someone else books or holds it a moment before you, you get a clear message and the grid refreshes.'),
+    });
+    if (can('units:book')) {
+      dev.push({
+        title: 'Holding, booking and handing over a unit',
+        html:
+          p('Click a unit tile to open its panel: price, premiums, holder, payment plan, partner commission and history.') +
+          fig('x-unit', 'A booked unit with its payment plan and partner commission') +
+          ol([
+            `${ui('Hold')} reserves a unit for a buyer for a set number of hours (48 by default). It returns to sale by itself when the time is up.`,
+            `${ui('Book')}: choose the buyer, check the agreed price, enter the booking amount and pick a payment plan. The buyer’s installment plan is created at the same time, and a file number is given automatically if you leave it empty.`,
+            `${ui('Issue allotment')} gives the allotment letter number.`,
+            `${ui('Hand over possession')} records the handover. It is refused while installments are overdue${can('projects:manage') ? ', unless you choose to hand over anyway as a manager' : ''}.`,
+            can('projects:manage') && `${ui('Cancel booking')} returns the unit to sale and cancels its installment plan.`,
+          ]) +
+          tip('Only a project manager can book below the list price.'),
+      });
+      dev.push({
+        title: 'File register and transfers',
+        html:
+          p(`The ${ui('File register')} tab answers “who really holds this file?” — enter a file number to see the current holder and every transfer. Use it before anyone buys a file second-hand.`) +
+          p(`To transfer a file, open the unit and press ${ui('Transfer file')}: choose the new holder and enter the transfer fee. Then tick the checklist — CNIC copies, biometric verification, affidavit, original file — and the no-dues certificate.`) +
+          warn('The no-dues certificate is refused while any installment is overdue. Collect the dues first.') +
+          p(`${can('projects:manage') ? `After ${ui('Approve')}, press ${ui('Complete transfer')}` : 'After approval, a project manager completes the transfer'}: the new holder takes over the file and the remaining installments, and the transfer fee is recorded as income.`),
+      });
+    }
+  }
+  if (can('partners:manage')) {
+    dev.push({
+      title: 'Channel partners',
+      html:
+        p(`${ui('Channel partners')} are outside dealers who sell your projects for a commission. The list shows each partner’s active buyers, bookings, sales value and commission due.`) +
+        fig('x-partners', 'Channel partners') +
+        p(`${ui('Register a buyer')} records that a partner brought a buyer for a project. The buyer is then <b>protected</b> for the project’s protection period (60 days by default): no other partner can claim them, and if they book, the commission goes to the partner who registered first — even if the booking is made without choosing a partner. Another partner who tries is told only that the buyer is taken and until when.`) +
+        fig('x-partner', 'A partner with protected buyers, bookings and commission') +
+        ol([
+          'The commission is worked out at booking from the project’s rate (or the partner’s own rate) and its volume slabs.',
+          `Open the unit and press ${ui('Approve commission')}.`,
+          can('finance:create') ? `Press ${ui('Pay commission')}, choose how it was paid. It is recorded under Income & expense as “Channel partner commission” and cannot be paid twice.` : 'Someone with finance access then pays it.',
+        ]) +
+        p(`${ui('Create portal link')} gives the partner a private page — no account needed — showing available units and prices, where they register buyers and follow their bookings and commission. Send it on WhatsApp. The link is shown once; make a new one at any time, or turn it off.`),
+    });
+  }
+  if (can('maintenance:read')) {
+    dev.push({
+      title: 'Maintenance requests and vendors',
+      html:
+        p(`${ui('Maintenance')} collects repair requests from tenants, owners and buyers (from their portals) and from your staff. Each request has a category, a priority and a “fix by” time set by the priority: urgent 24 hours, high 3 days, normal 7 days, low 14 days. Late requests alert the person assigned.`) +
+        fig('x-maintenance', 'Maintenance requests') +
+        (can('maintenance:manage')
+          ? ol([
+              `${ui('New request')}: choose the property, describe the problem, set the priority and, if you know it, the vendor.`,
+              `Move it along with ${ui('Start work')}, ${ui('Put on hold')} and ${ui('Mark fixed')}. Updates you tick “show to the person who reported it” appear in their portal.`,
+              `${ui('Close job')}: enter the actual cost, who pays (owner, tenant, agency, developer or no charge) and rate the vendor. The cost is recorded as a property maintenance expense and the owner sees it in their portal.`,
+            ]) + p(`The ${ui('Vendors')} tab keeps your plumbers, electricians and contractors with their trades, ratings and jobs done.`)
+          : ''),
+    });
+  }
+  dev.push({
+    title: 'What buyers, tenants and owners see',
+    html:
+      ul([
+        '<b>Project page on your website.</b> Published projects get a page with the approvals summary (Approvals in place / pending / problem), construction progress, unit types and prices, payment plans and the escrow bank (account number masked).',
+        '<b>Book a visit and Alert me.</b> On listing and project pages a visitor can book a visit (it becomes a site-visit follow-up for the agent) or ask for e-mail alerts of new listings in their budget and area.',
+        '<b>Calculators.</b> Home loan installment, developer installment plan, affordability and rental yield.',
+        '<b>Portals.</b> A buyer sees their unit, file number and construction progress; a tenant or owner reports repairs and follows them; an owner sees a portfolio with rent, collections, maintenance cost and yield.',
+      ]) + (m.key === 'owner' ? fig('x-public-project', 'A project page on the agency website') : ''),
+  });
+  if (dev.length) out.push({ title: 'Projects, channel partners and maintenance', sections: dev });
+
   return out;
 }
 
@@ -289,6 +372,9 @@ export function mobileExtras(m) {
     can('rentals:manage') && '<b>New lease</b> and, with finance access, <b>new installment plan</b> from the + button on those lists.',
     '<b>Administration.</b> Subscription and, for the owner, business profile, automation, lead scoring, deal pipeline, commission rules, data retention, API keys and Excel import.',
     '<b>Properties on the phone.</b> The form warns about a plot that is already listed (offline too) and has an <i>Available until</i> date; the property page shows the price history.',
+    can('projects:read') && `<b>Projects.</b> The project list and inventory grid, progress, approvals and report${can('units:book') ? '; on a unit: hold, book with a payment plan, allot, hand over and transfer the file' : ''}.`,
+    can('partners:manage') && '<b>Channel partners.</b> Partners, their protected buyers and commission; register a buyer and share the partner’s portal link.',
+    can('maintenance:read') && `<b>Maintenance.</b> Repair requests${can('maintenance:manage') ? ', vendors, status changes and closing a job with its cost' : ''}.`,
     can('matches:manage') && '<b>Recalculate matches.</b> The refresh button on Matches scores every listing against every client again.',
     '<b>Your data stays on your phone.</b> Android backup is switched off for the app, so client data is not copied to cloud or computer backups. On a new phone, simply sign in: everything is restored from the business account.',
   ]) + note('These newer screens work with live data, so they need an internet connection. Clients, properties, owners, follow-ups, notes, deals, income and expense and agreement drafts still work offline.');

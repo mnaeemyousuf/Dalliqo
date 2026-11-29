@@ -1,0 +1,202 @@
+{
+  "capturedAt": "2026-11-29T07:58:32.369Z",
+  "baseUrl": "http://localhost:5174",
+  "shots": [
+    {
+      "role": "owner",
+      "id": "x-projects",
+      "file": "screenshots/owner/x-projects.jpg",
+      "url": "/projects",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "x-project-inventory",
+      "file": "screenshots/owner/x-project-inventory.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "x-unit",
+      "file": "screenshots/owner/x-unit.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "x-partners",
+      "file": "screenshots/owner/x-partners.jpg",
+      "url": "/partners",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "x-partner",
+      "file": "screenshots/owner/x-partner.jpg",
+      "url": "/partners/6b0bdb04568e15fd8fead3bb",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "x-maintenance",
+      "file": "screenshots/owner/x-maintenance.jpg",
+      "url": "/maintenance",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "x-public-project",
+      "file": "screenshots/owner/x-public-project.jpg",
+      "url": "/w/yousuf-estate-demo/projects/yousuf-residencia",
+      "ok": true
+    },
+    {
+      "role": "member",
+      "id": "x-projects",
+      "file": "screenshots/member/x-projects.jpg",
+      "url": "/projects",
+      "ok": true
+    },
+    {
+      "role": "member",
+      "id": "x-project-inventory",
+      "file": "screenshots/member/x-project-inventory.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "member",
+      "id": "x-unit",
+      "file": "screenshots/member/x-unit.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "member",
+      "id": "x-maintenance",
+      "file": "screenshots/member/x-maintenance.jpg",
+      "url": "/maintenance",
+      "ok": true
+    },
+    {
+      "role": "manager",
+      "id": "x-projects",
+      "file": "screenshots/manager/x-projects.jpg",
+      "url": "/projects",
+      "ok": true
+    },
+    {
+      "role": "manager",
+      "id": "x-project-inventory",
+      "file": "screenshots/manager/x-project-inventory.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "manager",
+      "id": "x-unit",
+      "file": "screenshots/manager/x-unit.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "manager",
+      "id": "x-partners",
+      "file": "screenshots/manager/x-partners.jpg",
+      "url": "/partners",
+      "ok": true
+    },
+    {
+      "role": "manager",
+      "id": "x-partner",
+      "file": "screenshots/manager/x-partner.jpg",
+      "url": "/partners/6b0bdb04568e15fd8fead3bb",
+      "ok": true
+    },
+    {
+      "role": "manager",
+      "id": "x-maintenance",
+      "file": "screenshots/manager/x-maintenance.jpg",
+      "url": "/maintenance",
+      "ok": true
+    },
+    {
+      "role": "agent",
+      "id": "x-projects",
+      "file": "screenshots/agent/x-projects.jpg",
+      "url": "/projects",
+      "ok": true
+    },
+    {
+      "role": "agent",
+      "id": "x-project-inventory",
+      "file": "screenshots/agent/x-project-inventory.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "agent",
+      "id": "x-unit",
+      "file": "screenshots/agent/x-unit.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "accountant",
+      "id": "x-projects",
+      "file": "screenshots/accountant/x-projects.jpg",
+      "url": "/projects",
+      "ok": true
+    },
+    {
+      "role": "accountant",
+      "id": "x-project-inventory",
+      "file": "screenshots/accountant/x-project-inventory.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "accountant",
+      "id": "x-unit",
+      "file": "screenshots/accountant/x-unit.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "accountant",
+      "id": "x-maintenance",
+      "file": "screenshots/accountant/x-maintenance.jpg",
+      "url": "/maintenance",
+      "ok": true
+    },
+    {
+      "role": "viewer",
+      "id": "x-projects",
+      "file": "screenshots/viewer/x-projects.jpg",
+      "url": "/projects",
+      "ok": true
+    },
+    {
+      "role": "viewer",
+      "id": "x-project-inventory",
+      "file": "screenshots/viewer/x-project-inventory.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "viewer",
+      "id": "x-unit",
+      "file": "screenshots/viewer/x-unit.jpg",
+      "url": "/projects/6b0bdb04568e15fd8fead33c",
+      "ok": true
+    },
+    {
+      "role": "viewer",
+      "id": "x-maintenance",
+      "file": "screenshots/viewer/x-maintenance.jpg",
+      "url": "/maintenance",
+      "ok": true
+    }
+  ]
+}

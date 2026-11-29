@@ -560,6 +560,48 @@ async function newer(page, role) {
       await shot(page, role, 'x-reports');
     });
   }
+  // Builders, channel partners and maintenance (version 2.2).
+  if (can('projects:read')) {
+    await step(role, 'x-projects', async () => {
+      await go(page, '/projects');
+      await shot(page, role, 'x-projects');
+    });
+    await step(role, 'x-project-inventory', async () => {
+      await go(page, '/projects');
+      await page.locator('main button', { hasText: 'Yousuf Residencia' }).first().click();
+      await page.waitForURL((u) => u.pathname.startsWith('/projects/'), { timeout: 10_000 });
+      await settle(page, 900);
+      await page.getByText(/^Block A/).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await settle(page, 400);
+      await shot(page, role, 'x-project-inventory');
+      await page.locator('button[title^="A-10 "]').first().click();
+      await settle(page, 900);
+      await shot(page, role, 'x-unit');
+    });
+  }
+  if (can('partners:manage')) {
+    await step(role, 'x-partners', async () => {
+      await go(page, '/partners');
+      await shot(page, role, 'x-partners');
+      await page.locator('main tbody tr').first().click();
+      await page.waitForURL((u) => u.pathname.startsWith('/partners/'), { timeout: 10_000 });
+      await settle(page, 800);
+      await shot(page, role, 'x-partner');
+    });
+  }
+  if (can('maintenance:read')) {
+    await step(role, 'x-maintenance', async () => {
+      await go(page, '/maintenance');
+      await shot(page, role, 'x-maintenance');
+    });
+  }
+  if (role === 'owner') {
+    await step(role, 'x-public-project', async () => {
+      await go(page, '/w/yousuf-estate-demo/projects/yousuf-residencia');
+      await settle(page, 900);
+      await shot(page, role, 'x-public-project');
+    });
+  }
   if (role === 'owner') {
     for (const [id, tabName, text] of [['x-automation', 'automation', null], ['x-pipeline', 'matching', 'Deal pipeline'], ['x-security', 'security', 'API access'], ['x-subscription', 'subscription', null]]) {
       await step(role, id, async () => {
