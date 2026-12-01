@@ -1,9 +1,10 @@
 import { Languages, ShieldCheck, Sparkles, WifiOff } from 'lucide-react';
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { authApi } from '@/api/endpoints';
 import { BrandLogo } from '@/components/BrandLogo';
+import { applyBranding } from '@/lib/branding';
 import { Button, Input } from '@/components/ui';
 import { useErrorText } from '@/lib/hooks';
 import { agencyUrl, suggestSubdomain, useTenantInfo } from '@/lib/tenant';
@@ -19,6 +20,13 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
     { icon: <WifiOff className="h-4 w-4" />, text: t('auth.brand.point2') },
     { icon: <ShieldCheck className="h-4 w-4" />, text: t('auth.brand.point3') },
   ];
+  const tenantBrand = useTenantInfo().data?.branding ?? null;
+  // White-label tenants (their own domain or subdomain) see their own logo, name and colours here.
+  const wl = tenantBrand && (tenantBrand.logoUrl || tenantBrand.primaryColor || tenantBrand.hidePoweredBy) ? tenantBrand : null;
+  useEffect(() => {
+    if (wl) applyBranding(wl);
+  }, [wl]);
+  const Logo = ({ className }: { className?: string }) => (wl?.logoUrl ? <img src={wl.logoUrl} alt={wl.name} className={className} /> : <BrandLogo variant="mark" className={className} />);
   return (
     <div className="grid min-h-full lg:grid-cols-[1.05fr_1fr]">
       {/* Brand panel */}
@@ -27,12 +35,12 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
         <div className="pointer-events-none absolute -start-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-[#3B6CF0]/40 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-40 end-0 h-[24rem] w-[24rem] rounded-full bg-[#F59E0B]/20 blur-[120px]" />
         <div className="relative flex items-center gap-3">
-          <BrandLogo variant="mark" className="h-10 w-10 rounded-xl" />
-          <span className="text-lg font-extrabold tracking-tight">Stateown</span>
+          <Logo className="h-10 w-10 rounded-xl object-contain" />
+          <span className="text-lg font-extrabold tracking-tight">{wl?.name ?? 'Stateown'}</span>
         </div>
         <div className="relative mt-auto max-w-lg animate-rise">
-          <h2 className="text-4xl font-bold leading-[1.15] tracking-tight">{t('auth.brand.headline')}</h2>
-          <p className="mt-4 text-base leading-relaxed text-white/70">{t('auth.brand.subline')}</p>
+          <h2 className="text-4xl font-bold leading-[1.15] tracking-tight">{wl?.loginTitle || t('auth.brand.headline')}</h2>
+          <p className="mt-4 text-base leading-relaxed text-white/70">{wl?.loginSubtitle || t('auth.brand.subline')}</p>
           <ul className="mt-8 space-y-3">
             {points.map((p) => (
               <li key={p.text} className="flex items-center gap-3 text-sm text-white/85">
@@ -56,13 +64,13 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
             </div>
           ))}
         </div>
-        <p className="relative mt-10 text-xs text-white/40">{t('app.tagline')}</p>
+        <p className="relative mt-10 text-xs text-white/40">{wl?.hidePoweredBy ? wl.supportEmail ?? '' : wl ? `Powered by Stateown · ${t('app.tagline')}` : t('app.tagline')}</p>
       </aside>
 
       {/* Form */}
       <main className="flex min-h-full flex-col bg-surface px-6 py-8 sm:px-12">
         <div className="flex items-center justify-between">
-          <BrandLogo className="h-9 w-auto lg:invisible" />
+          {wl ? <Logo className="h-9 w-auto lg:invisible" /> : <BrandLogo className="h-9 w-auto lg:invisible" />}
           <button className="btn-ghost !h-8 text-xs" onClick={() => setLang(lang === 'en' ? 'ur' : 'en')}>
             <Languages className="h-4 w-4" /> {lang === 'en' ? 'اردو' : 'English'}
           </button>

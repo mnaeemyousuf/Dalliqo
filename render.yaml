@@ -1,0 +1,101 @@
+# Render Blueprint — Stateown production (multi-tenant SaaS).
+#
+# Apply from the Render dashboard: New > Blueprint > this repository. Values marked `sync: false`
+# are asked for once in the dashboard and never stored in git. Secrets marked `generateValue`
+# are created by Render. See docs/deployment/RENDER_DEPLOYMENT.md for the full procedure.
+#
+# The existing free demo service (`stateown`, in-memory demo data) is NOT part of this blueprint
+# and keeps running unchanged.
+
+services:
+  - type: web
+    name: stateown-api
+    runtime: node
+    region: singapore
+    # Starter = always on (no sleep). Use Standard or higher for more than ~50 concurrent users per instance.
+    plan: starter
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci --include=dev && npm run build -w @recrm/shared && npm run build -w @recrm/web && npm run build -w @recrm/server
+    startCommand: npm start -w @recrm/server
+    # Readiness: 200 only while MongoDB answers a ping; Render routes traffic to ready instances only.
+    healthCheckPath: /api/health/ready
+    # Horizontal scaling. Autoscaling needs a Render Professional workspace; on Hobby set numInstances instead.
+    scaling:
+      minInstances: 2
+      maxInstances: 6
+      targetCPUPercent: 70
+      targetMemoryPercent: 80
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # MongoDB Atlas (replica set, M10+ recommended). Required — entered in the dashboard.
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_MAX_POOL_SIZE
+        value: "50"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      # Several instances: shared rate-limit counters and Socket.IO events through MongoDB.
+      - key: RATE_LIMIT_STORE
+        value: mongo
+      - key: SOCKET_ADAPTER
+        value: mongo
+      # Background jobs run on every instance; DB leases make each job run once.
+      - key: JOBS_ENABLED
+        value: "true"
+      - key: LOG_LEVEL
+        value: info
+      - key: PLATFORM_CACHE_MS
+        value: "30000"
+      # Public addresses (e.g. https://app.stateown.com) — entered in the dashboard.
+      - key: APP_WEB_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false
+      - key: TENANT_BASE_DOMAIN
+        sync: false
+      # First Control Center super admin(s), comma separated.
+      - key: PLATFORM_ADMIN_EMAILS
+        sync: false
+      # E-mail (required in production).
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      # Files: Render disks are per instance, so production uses Cloudinary.
+      - key: STORAGE_DRIVER
+        value: cloudinary
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      # Optional integrations.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false

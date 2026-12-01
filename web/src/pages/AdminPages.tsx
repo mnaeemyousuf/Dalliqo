@@ -10,6 +10,7 @@ import { BrandLogo } from '@/components/BrandLogo';
 import { BranchAccessEditor, BranchSettings, useBranchName } from '@/components/branches';
 import { Badge, Button, Card, Checkbox, ConfirmDialog, EmptyState, ErrorState, Input, Modal, PageHeader, PageLoader, Pagination, Select, Tabs, Avatar } from '@/components/ui';
 import { AutomationSettings, SubscriptionSettings } from '@/pages/Phase3Pages';
+import { TenantBrandingSettings } from '@/pages/PlatformPages';
 import { formatDate, relativeTime } from '@/lib/format';
 import { useEnumOptions, useOnError, useUrlState } from '@/lib/hooks';
 import { EmailNotificationsSetting } from '@/pages/MarketingPages';
@@ -300,7 +301,7 @@ export function AuditPage() {
 
 /* ═════════════ Settings ═════════════ */
 
-type SettingsTab = 'profile' | 'business' | 'branches' | 'categories' | 'matching' | 'automation' | 'subscription' | 'security' | 'appearance' | 'about';
+type SettingsTab = 'profile' | 'business' | 'branches' | 'categories' | 'matching' | 'automation' | 'subscription' | 'branding' | 'security' | 'appearance' | 'about';
 
 function ProfileSettings() {
   const { t } = useTranslation();
@@ -517,7 +518,7 @@ export function SettingsPage() {
       <Tabs<SettingsTab>
         value={tab}
         onChange={setTab}
-        tabs={(['profile', 'business', 'branches', 'categories', 'matching', 'automation', 'subscription', 'security', 'appearance', 'about'] as const).map((v) => ({ value: v, label: t(`settings.${v}`) }))}
+        tabs={(['profile', 'business', 'branches', 'categories', 'matching', 'automation', 'subscription', 'branding', 'security', 'appearance', 'about'] as const).map((v) => ({ value: v, label: t(`settings.${v}`) }))}
       />
       <div className="mt-4">
         {tab === 'profile' && (
@@ -538,6 +539,7 @@ export function SettingsPage() {
         )}
         {tab === 'automation' && <AutomationTab />}
         {tab === 'subscription' && <SubscriptionSettings />}
+        {tab === 'branding' && <TenantBrandingSettings />}
         {tab === 'security' && (
           <div className="space-y-4">
             <SecuritySettings />

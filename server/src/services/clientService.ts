@@ -1,3 +1,4 @@
+import { licenseService } from '../platform/licenseService';
 import { Types } from 'mongoose';
 import {
   type BuyingTimeline,
@@ -277,10 +278,14 @@ export const clientService = {
   },
 
   async create(auth: AuthContext, input: ClientInput, meta: RequestMeta = {}): Promise<ClientDoc> {
+    // Record quota of the licence. Leads arriving from the website / WhatsApp (system context) are never lost to it.
+    const quota = () => (auth.sessionId !== 'system' ? licenseService.assertQuota(auth, 'clients') : Promise.resolve());
     if (input.uuid) {
       const existing = await clientRepository.findByUuid(auth, input.uuid);
       if (existing) return existing; // idempotent offline replay
+      await quota();
     } else if (!input.allowDuplicate) {
+      await quota();
       // Interactive creates are stopped on a phone-number clash so the user can open the
       // existing record instead. Offline creates (which carry a uuid) are never rejected
       // here: the app warns locally before saving and the user already decided.
@@ -288,6 +293,8 @@ export const clientService = {
       if (duplicates.length) {
         throw conflict(ERROR_CODES.CLIENT_DUPLICATE, `A client with this phone number already exists: ${duplicates[0].fullName}`, { duplicates });
       }
+    } else {
+      await quota();
     }
     const settings = await settingsService.get(auth);
     if (input.categoryId) await categoryService.ensureUsable(auth, input.categoryId);

@@ -16,11 +16,15 @@
     "premigrate": "cd ../shared && npm run build",
     "preseed": "cd ../shared && npm run build",
     "demo": "tsx src/scripts/demo.ts",
-    "predemo": "cd ../shared && npm run build"
+    "predemo": "cd ../shared && npm run build",
+    "backup": "tsx src/scripts/backup.ts backup",
+    "restore": "tsx src/scripts/backup.ts restore",
+    "loadtest": "tsx src/scripts/loadtest.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
     "@recrm/shared": "*",
+    "@socket.io/mongo-adapter": "^0.3.2",
     "argon2": "^0.41.1",
     "cloudinary": "^2.11.0",
     "compression": "^1.7.5",

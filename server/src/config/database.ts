@@ -8,6 +8,11 @@ export async function connectDatabase(uri: string = env.MONGO_URI): Promise<type
   const conn = await mongoose.connect(uri, {
     autoIndex: env.MONGO_AUTO_INDEX,
     serverSelectionTimeoutMS: 10_000,
+    maxPoolSize: env.MONGO_MAX_POOL_SIZE,
+    minPoolSize: env.MONGO_MIN_POOL_SIZE,
+    // Fail a stuck query instead of holding a pooled connection forever.
+    socketTimeoutMS: 60_000,
+    retryWrites: true,
   });
   logger.info({ db: conn.connection.name }, 'MongoDB connected');
   return conn;

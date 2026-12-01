@@ -1,9 +1,9 @@
 import { Schema, model, type Types } from 'mongoose';
-import { BILLING_CYCLES, PLAN_KEYS, SUBSCRIPTION_STATUSES, SIZE_UNITS, type BillingCycle, type PlanKey, type SizeUnit, type SubscriptionStatus } from '@recrm/shared';
+import { BILLING_CYCLES, MODULES, SUBSCRIPTION_STATUSES, SIZE_UNITS, TENANT_STATUSES, type BillingCycle, type Branding, type LicenseOverride, type PlanKey, type SizeUnit, type SubscriptionStatus } from '@recrm/shared';
 
-export const BUSINESS_STATUSES = ['ACTIVE', 'SUSPENDED'] as const;
+export const BUSINESS_STATUSES = TENANT_STATUSES;
 
-export const BILLING_EVENT_TYPES = ['TRIAL_STARTED', 'UPGRADE_REQUESTED', 'PLAN_CHANGED', 'PAYMENT_RECORDED', 'CANCELLED'] as const;
+export const BILLING_EVENT_TYPES = ['TRIAL_STARTED', 'UPGRADE_REQUESTED', 'PLAN_CHANGED', 'PAYMENT_RECORDED', 'CANCELLED', 'LICENSE_CHANGED', 'EXPIRED', 'RENEWAL_REMINDER'] as const;
 
 export interface BillingEvent {
   _id: Types.ObjectId;
@@ -69,6 +69,10 @@ export interface SubscriptionDoc {
   cycle?: BillingCycle | null;
   trialEndsAt?: Date | null;
   currentPeriodEnd?: Date | null;
+  /** Custom licence for this tenant: modules and limits on top of (or instead of) the plan's. */
+  license?: LicenseOverride & { addOns?: string[] };
+  /** Renewal reminders already sent for the current period (days-before values). */
+  remindersSent?: number[];
   history: BillingEvent[];
 }
 
@@ -88,7 +92,17 @@ export interface BusinessDoc {
   timezone: string;
   defaultSizeUnit: SizeUnit;
   status: (typeof BUSINESS_STATUSES)[number];
+  statusReason?: string | null;
+  statusChangedAt?: Date | null;
   subscription?: SubscriptionDoc;
+  /** White-label identity (who may edit it depends on the plan). */
+  branding?: Branding;
+  /** The tenant's own domain (e.g. crm.agency.pk), served once its DNS record is verified. */
+  customDomain?: { host: string; token: string; verifiedAt?: Date | null } | null;
+  /** Seen from the last request of any member (platform usage view). */
+  lastActiveAt?: Date | null;
+  /** How this tenant was created. */
+  provisionedBy?: Types.ObjectId | null;
   website?: WebsiteSettings;
   portal?: Partial<PortalSettings>;
   whatsapp?: WhatsAppSettings;
@@ -112,11 +126,38 @@ const businessSchema = new Schema<BusinessDoc>(
     timezone: { type: String, default: 'Asia/Karachi' },
     defaultSizeUnit: { type: String, enum: SIZE_UNITS, default: 'SQ_YARD' },
     status: { type: String, enum: BUSINESS_STATUSES, default: 'ACTIVE' },
+    statusReason: { type: String, maxlength: 300, default: null },
+    statusChangedAt: { type: Date, default: null },
+    branding: {
+      displayName: { type: String, trim: true, maxlength: 80, default: null },
+      logoUrl: { type: String, trim: true, maxlength: 1000, default: null },
+      faviconUrl: { type: String, trim: true, maxlength: 1000, default: null },
+      primaryColor: { type: String, trim: true, maxlength: 7, default: null },
+      accentColor: { type: String, trim: true, maxlength: 7, default: null },
+      loginTitle: { type: String, trim: true, maxlength: 80, default: null },
+      loginSubtitle: { type: String, trim: true, maxlength: 200, default: null },
+      emailFromName: { type: String, trim: true, maxlength: 80, default: null },
+      supportEmail: { type: String, trim: true, lowercase: true, maxlength: 160, default: null },
+      supportPhone: { type: String, trim: true, maxlength: 40, default: null },
+      hidePoweredBy: { type: Boolean, default: false },
+    },
+    customDomain: { type: { _id: false, host: String, token: String, verifiedAt: Date }, default: null },
+    lastActiveAt: { type: Date, default: null },
+    provisionedBy: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     // Businesses created before plans existed have no subscription and are treated as ENTERPRISE/ACTIVE
     // (migration 004 writes that explicitly).
     subscription: {
-      plan: { type: String, enum: PLAN_KEYS },
+      plan: { type: String, maxlength: 40 },
       status: { type: String, enum: SUBSCRIPTION_STATUSES },
+      license: {
+        addModules: { type: [{ type: String, enum: MODULES }], default: undefined },
+        removeModules: { type: [{ type: String, enum: MODULES }], default: undefined },
+        limits: { type: Schema.Types.Mixed, default: undefined },
+        addOns: { type: [String], default: undefined },
+        customPriceMonthly: { type: Number, default: undefined },
+        note: { type: String, maxlength: 500, default: undefined },
+      },
+      remindersSent: { type: [Number], default: [] },
       cycle: { type: String, enum: [...BILLING_CYCLES, null], default: null },
       trialEndsAt: { type: Date, default: null },
       currentPeriodEnd: { type: Date, default: null },
@@ -124,7 +165,7 @@ const businessSchema = new Schema<BusinessDoc>(
         type: [
           {
             type: { type: String, enum: BILLING_EVENT_TYPES, required: true },
-            plan: { type: String, enum: PLAN_KEYS, required: true },
+            plan: { type: String, maxlength: 40, required: true },
             cycle: { type: String, enum: [...BILLING_CYCLES, null], default: null },
             amount: { type: Number, default: null },
             reference: { type: String, maxlength: 120, default: null },
@@ -170,6 +211,10 @@ const businessSchema = new Schema<BusinessDoc>(
 );
 
 businessSchema.index({ ownerUserId: 1 });
+businessSchema.index({ 'customDomain.host': 1 }, { unique: true, partialFilterExpression: { 'customDomain.host': { $type: 'string' } } });
+businessSchema.index({ status: 1, 'subscription.status': 1 });
+businessSchema.index({ 'subscription.currentPeriodEnd': 1 });
+businessSchema.index({ 'subscription.trialEndsAt': 1 });
 businessSchema.index({ subdomain: 1 }, { unique: true, partialFilterExpression: { subdomain: { $type: 'string' } } });
 businessSchema.index({ 'website.slug': 1 }, { unique: true, partialFilterExpression: { 'website.slug': { $type: 'string' } } });
 businessSchema.index({ 'whatsapp.phoneNumberId': 1 }, { partialFilterExpression: { 'whatsapp.phoneNumberId': { $type: 'string' } } });

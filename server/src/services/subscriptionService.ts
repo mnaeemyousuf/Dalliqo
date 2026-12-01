@@ -1,136 +1,95 @@
 import { Types } from 'mongoose';
-import {
-  ERROR_CODES,
-  PLANS,
-  TRIAL_DAYS,
-  TRIAL_PLAN,
-  entitlementsFor,
-  hasModule,
-  type BillingCycle,
-  type Entitlements,
-  type Module,
-  type PlanKey,
-  type SubscriptionState,
-  type SubscriptionStatus,
-} from '@recrm/shared';
-import { env } from '../config/env';
-import { Branch } from '../models/Branch';
+import { ERROR_CODES, TRIAL_DAYS, TRIAL_PLAN, type BillingCycle, type Entitlements, type Module, type PlanKey, type SubscriptionState, type SubscriptionStatus } from '@recrm/shared';
 import { Business, type BusinessDoc, type SubscriptionDoc } from '../models/Business';
 import { BusinessMember } from '../models/BusinessMember';
-import { Document as DocumentAsset, PropertyMedia } from '../models/FileAsset';
-import { User } from '../models/User';
+import { accessService } from '../platform/accessService';
+import { licenseService } from '../platform/licenseService';
+import { Plan, PlatformSettings, type PlanDoc } from '../platform/models';
 import type { AuthContext, TenantContext } from '../types/context';
-import { AppError, forbidden, notFound } from '../utils/AppError';
+import { badRequest, notFound } from '../utils/AppError';
 import { auditService } from './auditService';
 import { notificationService } from './notificationService';
 import { tenantService } from './tenantService';
 
 /**
- * Subscription plans and module entitlements, enforced centrally:
- *  - requireModule() guards whole route groups (see routes/crmRoutes.ts),
- *  - the write guard makes an expired account read-only,
- *  - assertLimit() is called where users, branches and files are added.
- * Billing itself (card / bank collection) happens outside the app; a platform admin records
- * payments and plan changes, which is what activates or renews a subscription.
+ * A tenant's subscription: plan, status, period and billing history. What the plan allows is
+ * worked out by the licensing engine (platform/licenseService), which every route consults, so the
+ * rules are the same for the web app, the phone app and API keys. Billing itself (card / bank
+ * collection) happens outside the app: platform staff record payments and plan changes, which is
+ * what activates or renews a subscription. The engine is payment-provider ready: a gateway webhook
+ * only needs to call setSubscription().
  */
 
-/** Businesses created before plans existed run on the full product until a plan is set. */
-const LEGACY: SubscriptionState = { plan: 'ENTERPRISE', status: 'ACTIVE' };
-
-const CACHE_MS = 30_000;
-const cache = new Map<string, { at: number; state: SubscriptionState }>();
-
-function stateOf(b: Pick<BusinessDoc, 'subscription'> | null): SubscriptionState {
-  const s = b?.subscription;
-  if (!s?.plan || !s?.status) return LEGACY;
-  return { plan: s.plan, status: s.status, cycle: s.cycle, trialEndsAt: s.trialEndsAt, currentPeriodEnd: s.currentPeriodEnd };
-}
-
 export const subscriptionService = {
-  /** Subscription of a new business: a full-featured trial. */
-  newTrial(now = new Date()): SubscriptionDoc {
-    const trialEndsAt = new Date(now.getTime() + TRIAL_DAYS * 86_400_000);
+  /** Subscription of a new business: a trial of the sign-up plan. */
+  newTrial(now = new Date(), plan: PlanKey = TRIAL_PLAN, days = TRIAL_DAYS): SubscriptionDoc {
+    const trialEndsAt = new Date(now.getTime() + days * 86_400_000);
     return {
-      plan: TRIAL_PLAN,
-      status: 'TRIAL',
+      plan,
+      status: days > 0 ? 'TRIAL' : 'ACTIVE',
       cycle: null,
-      trialEndsAt,
+      trialEndsAt: days > 0 ? trialEndsAt : null,
       currentPeriodEnd: null,
-      history: [{ _id: new Types.ObjectId(), type: 'TRIAL_STARTED', plan: TRIAL_PLAN, periodEnd: trialEndsAt, at: now }],
+      remindersSent: [],
+      history: [{ _id: new Types.ObjectId(), type: 'TRIAL_STARTED', plan, periodEnd: days > 0 ? trialEndsAt : null, at: now }],
     };
   },
 
+  /** Trial for a self-service sign-up, following the platform settings. */
+  async signupTrial(now = new Date()): Promise<SubscriptionDoc> {
+    const s = await PlatformSettings.findById('global').lean();
+    const plan = s?.signupPlanKey ?? TRIAL_PLAN;
+    const exists = await Plan.exists({ key: plan, active: true });
+    return this.newTrial(now, exists ? plan : TRIAL_PLAN, s?.signupTrialDays ?? TRIAL_DAYS);
+  },
+
   async state(businessId: string): Promise<SubscriptionState> {
-    const hit = cache.get(businessId);
-    if (hit && Date.now() - hit.at < CACHE_MS) return hit.state;
-    const state = stateOf(await Business.findById(businessId).select('subscription').lean<BusinessDoc>());
-    cache.set(businessId, { at: Date.now(), state });
-    return state;
+    const e = await licenseService.effective(businessId);
+    return { plan: e.plan, status: e.status };
   },
 
   forget(businessId: string) {
-    cache.delete(businessId);
+    licenseService.forget(businessId);
   },
 
   async entitlements(ctx: TenantContext): Promise<Entitlements> {
-    return entitlementsFor(await this.state(ctx.businessId));
+    const { tenantStatus: _t, graceDays: _g, addOns: _a, ...e } = await licenseService.effective(ctx.businessId);
+    return e;
   },
 
-  async assertModule(ctx: TenantContext, module: Module) {
-    const state = await this.state(ctx.businessId);
-    if (!hasModule(state, module)) {
-      throw new AppError(403, ERROR_CODES.MODULE_NOT_IN_PLAN, `This feature is not included in your ${state.plan} plan`, { module, plan: state.plan });
-    }
+  async hasModule(businessId: string, module: Module): Promise<boolean> {
+    return (await licenseService.effective(businessId)).modules.includes(module);
   },
 
-  async assertWritable(ctx: TenantContext) {
-    const e = await this.entitlements(ctx);
-    if (!e.writable) {
-      throw new AppError(402, ERROR_CODES.SUBSCRIPTION_EXPIRED, 'Your subscription has ended. Renew it to add or change records — your data is safe and still readable.', {
-        status: e.status,
-      });
-    }
-  },
+  assertModule: (ctx: TenantContext, module: Module) => licenseService.assertModule(ctx, module),
+  assertWritable: (ctx: TenantContext) => licenseService.assertWritable(ctx),
+  usage: (ctx: TenantContext) => licenseService.usage(ctx.businessId),
 
-  async usage(ctx: TenantContext) {
-    const bid = new Types.ObjectId(ctx.businessId);
-    const bytes = (m: typeof PropertyMedia) =>
-      m.aggregate<{ bytes: number }>([{ $match: { businessId: bid, deletedAt: null } }, { $group: { _id: null, bytes: { $sum: '$fileSize' } } }]).option({ skipTenantGuard: true } as never);
-    const [users, branches, media, docs] = await Promise.all([
-      BusinessMember.countDocuments({ businessId: bid, status: 'ACTIVE' }).setOptions({ skipTenantGuard: true } as never),
-      Branch.countDocuments({ businessId: bid, archivedAt: null, deletedAt: null }).setOptions({ skipTenantGuard: true } as never),
-      bytes(PropertyMedia),
-      bytes(DocumentAsset),
-    ]);
-    const total = (media[0]?.bytes ?? 0) + (docs[0]?.bytes ?? 0);
-    return { users, branches, storageMb: Math.round((total / 1_048_576) * 10) / 10 };
-  },
+  /** Throws PLAN_LIMIT_REACHED when adding `adding` more would exceed the licence. */
+  assertLimit: (ctx: TenantContext, kind: 'users' | 'branches' | 'storageMb', adding = 1) => licenseService.assertQuota(ctx, kind, adding),
 
-  /** Throws PLAN_LIMIT_REACHED when adding `adding` more would exceed the plan. */
-  async assertLimit(ctx: TenantContext, kind: 'users' | 'branches' | 'storageMb', adding = 1) {
-    const e = await this.entitlements(ctx);
-    const limit = e.limits[kind];
-    if (limit === null) return;
-    const used = (await this.usage(ctx))[kind];
-    if (used + adding > limit) {
-      const what = { users: 'users', branches: 'branches', storageMb: 'MB of storage' }[kind];
-      throw new AppError(403, ERROR_CODES.PLAN_LIMIT_REACHED, `Your ${e.plan} plan allows ${limit} ${what}. Upgrade to add more.`, { kind, limit, used });
-    }
+  /** Plans a business can choose from (public, active), for the Subscription screen. */
+  async publicPlans() {
+    const rows = await Plan.find({ active: true, isPublic: true }).sort({ sortOrder: 1 }).lean<PlanDoc[]>();
+    return rows.map((p) => ({ key: p.key, name: p.name, description: p.description ?? null, modules: p.modules, limits: p.limits, priceMonthly: p.priceMonthly, priceAnnual: p.priceAnnual, currency: p.currency, trialDays: p.trialDays, whiteLabel: p.whiteLabel }));
   },
 
   async get(ctx: TenantContext) {
     const business = await Business.findById(ctx.businessId).select('subscription').lean<BusinessDoc>();
+    const planList = await this.publicPlans();
     return {
-      ...entitlementsFor(stateOf(business)),
+      ...(await this.entitlements(ctx)),
       cycle: business?.subscription?.cycle ?? null,
-      usage: await this.usage(ctx),
+      usage: await licenseService.usage(ctx.businessId),
       history: [...(business?.subscription?.history ?? [])].reverse().slice(0, 50),
-      plans: PLANS,
+      plans: Object.fromEntries(planList.map((p) => [p.key, p])),
+      planList,
     };
   },
 
-  /** The owner asks for a plan; a platform admin activates it once paid. */
+  /** The owner asks for a plan; platform staff activate it once paid. */
   async requestChange(auth: AuthContext, plan: PlanKey, cycle: BillingCycle, note?: string) {
+    if (!(await Plan.exists({ key: plan, active: true, isPublic: true }))) throw badRequest(ERROR_CODES.VALIDATION_ERROR, 'Unknown plan');
     await Business.updateOne(
       { _id: auth.businessId },
       { $push: { 'subscription.history': { _id: new Types.ObjectId(), type: 'UPGRADE_REQUESTED', plan, cycle, note: note ?? null, by: auth.userId, at: new Date() } } },
@@ -139,17 +98,14 @@ export const subscriptionService = {
     return this.get(auth);
   },
 
-  // ── Platform administration (Stateown staff; PLATFORM_ADMIN_EMAILS) ──
+  // ── Platform administration (kept for the existing platform screen; see platform/) ──
 
   async isPlatformAdmin(userId: string): Promise<boolean> {
-    const admins = (env.PLATFORM_ADMIN_EMAILS ?? '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
-    if (!admins.length) return false;
-    const user = await User.findById(userId).select('email').lean<{ email: string }>();
-    return !!user && admins.includes(user.email.toLowerCase());
+    return !!(await accessService.of(userId));
   },
 
   async assertPlatformAdmin(userId: string) {
-    if (!(await this.isPlatformAdmin(userId))) throw forbidden(ERROR_CODES.FORBIDDEN, 'Platform administrators only');
+    await accessService.assert(userId);
   },
 
   async listBusinesses(q: { q?: string; page: number; limit: number }) {
@@ -158,14 +114,16 @@ export const subscriptionService = {
       Business.find(filter).select('name subdomain city status subscription.plan subscription.status subscription.trialEndsAt subscription.currentPeriodEnd subscription.cycle createdAt').sort({ createdAt: -1 }).skip((q.page - 1) * q.limit).limit(q.limit).lean<BusinessDoc[]>(),
       Business.countDocuments(filter),
     ]);
-    return {
-      items: items.map((b) => ({ _id: b._id, name: b.name, subdomain: b.subdomain ?? null, url: tenantService.urlFor(b), city: b.city, createdAt: b.createdAt, ...entitlementsFor(stateOf(b)), cycle: b.subscription?.cycle ?? null })),
-      total,
-    };
+    const rows = [];
+    for (const b of items) {
+      const { tenantStatus, graceDays: _g, addOns: _a, features: _f, ...e } = await licenseService.effective(String(b._id));
+      rows.push({ _id: b._id, name: b.name, subdomain: b.subdomain ?? null, url: tenantService.urlFor(b), city: b.city, createdAt: b.createdAt, tenantStatus, ...e, cycle: b.subscription?.cycle ?? null });
+    }
+    return { items: rows, total };
   },
 
   /** Gives a business a new address (agency.<base domain>). Old links stop working. */
-  async setSubdomain(admin: AuthContext, businessId: string, subdomain: string) {
+  async setSubdomain(admin: Pick<AuthContext, 'userId'>, businessId: string, subdomain: string) {
     const b = await Business.findById(businessId).select('name subdomain').lean<BusinessDoc>();
     if (!b) throw notFound(ERROR_CODES.BUSINESS_NOT_FOUND, 'Business not found');
     const next = await tenantService.claim(subdomain, b.name, b._id);
@@ -178,13 +136,14 @@ export const subscriptionService = {
 
   /** Activates / renews / changes a business's plan and records the payment. */
   async setSubscription(
-    admin: AuthContext,
+    admin: Pick<AuthContext, 'userId'>,
     businessId: string,
     input: { plan: PlanKey; status: SubscriptionStatus; cycle?: BillingCycle | null; currentPeriodEnd?: Date | null; trialEndsAt?: Date | null; amount?: number | null; reference?: string | null; note?: string | null },
   ) {
     const business = await Business.findById(businessId).lean<BusinessDoc>();
     if (!business) throw notFound(ERROR_CODES.BUSINESS_NOT_FOUND, 'Business not found');
-    const before = stateOf(business);
+    if (!(await Plan.exists({ key: input.plan }))) throw badRequest(ERROR_CODES.VALIDATION_ERROR, `Unknown plan ${input.plan}`);
+    const before = await licenseService.effective(businessId);
     const now = new Date();
     const event = {
       _id: new Types.ObjectId(),
@@ -206,6 +165,8 @@ export const subscriptionService = {
           'subscription.status': input.status,
           'subscription.cycle': input.cycle ?? null,
           'subscription.currentPeriodEnd': input.currentPeriodEnd ?? null,
+          // A new period starts the renewal reminders again.
+          'subscription.remindersSent': [],
           ...(input.trialEndsAt !== undefined ? { 'subscription.trialEndsAt': input.trialEndsAt } : {}),
         },
         $push: { 'subscription.history': event },
@@ -225,13 +186,14 @@ export const subscriptionService = {
     });
     const owners = await BusinessMember.find({ businessId, role: 'OWNER', status: 'ACTIVE' }).select('userId').lean<{ userId: Types.ObjectId }[]>();
     const ownerIds = owners.length ? owners.map((m) => m.userId.toString()) : [String(business.ownerUserId)];
+    const plan = await licenseService.plan(input.plan);
     await notificationService.notify(ctx, {
       userIds: ownerIds,
       category: 'SYSTEM',
       title: 'Subscription updated',
-      body: `Your plan is now ${input.plan} (${input.status.toLowerCase()})${input.currentPeriodEnd ? ` until ${input.currentPeriodEnd.toISOString().slice(0, 10)}` : ''}.`,
+      body: `Your plan is now ${plan.name} (${input.status.toLowerCase()})${input.currentPeriodEnd ? ` until ${input.currentPeriodEnd.toISOString().slice(0, 10)}` : ''}.`,
       deepLink: '/settings?tab=subscription',
     });
-    return entitlementsFor(stateOf(await Business.findById(businessId).lean<BusinessDoc>()));
+    return this.entitlements({ businessId, userId: admin.userId } as TenantContext);
   },
 };

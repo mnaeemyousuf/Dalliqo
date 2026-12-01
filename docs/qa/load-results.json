@@ -1,0 +1,285 @@
+{
+  "ranAt": "2026-12-01T19:25:26.408Z",
+  "target": "local: compiled API (node dist/server.js) in its own process, rate limits off; in-memory MongoDB replica set; load generator on the same machine",
+  "machine": {
+    "cpus": 8,
+    "cpu": "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz",
+    "memoryGb": 17,
+    "node": "v24.20.0",
+    "platform": "win32"
+  },
+  "dataset": {
+    "tenants": 20,
+    "clientsPerTenant": 40,
+    "propertiesPerTenant": 20,
+    "seedSeconds": 124.665
+  },
+  "crossTenantLeaks": 0,
+  "stages": [
+    {
+      "concurrency": 10,
+      "durationSeconds": 20,
+      "requests": 1838,
+      "rps": 92,
+      "errorRate": 0,
+      "p50": 103,
+      "p95": 164,
+      "p99": 219,
+      "max": 426,
+      "byStatus": {
+        "200": 1756,
+        "201": 82
+      },
+      "perRoute": {
+        "GET /clients": {
+          "n": 535,
+          "p50": 102,
+          "p95": 145
+        },
+        "GET /properties": {
+          "n": 364,
+          "p50": 103,
+          "p95": 151
+        },
+        "GET /clients/:id": {
+          "n": 307,
+          "p50": 98,
+          "p95": 130
+        },
+        "GET /dashboard": {
+          "n": 194,
+          "p50": 74,
+          "p95": 144
+        },
+        "GET /auth/me": {
+          "n": 181,
+          "p50": 102,
+          "p95": 140
+        },
+        "GET /search": {
+          "n": 175,
+          "p50": 122,
+          "p95": 174
+        },
+        "POST /notes": {
+          "n": 82,
+          "p50": 173,
+          "p95": 222
+        }
+      },
+      "loadGeneratorCpuSeconds": 6.2
+    },
+    {
+      "concurrency": 25,
+      "durationSeconds": 20,
+      "requests": 2005,
+      "rps": 100,
+      "errorRate": 0,
+      "p50": 242,
+      "p95": 355,
+      "p99": 422,
+      "max": 652,
+      "byStatus": {
+        "200": 1890,
+        "201": 115
+      },
+      "perRoute": {
+        "GET /clients": {
+          "n": 608,
+          "p50": 241,
+          "p95": 281
+        },
+        "GET /properties": {
+          "n": 377,
+          "p50": 242,
+          "p95": 291
+        },
+        "GET /clients/:id": {
+          "n": 307,
+          "p50": 235,
+          "p95": 273
+        },
+        "GET /dashboard": {
+          "n": 182,
+          "p50": 176,
+          "p95": 293
+        },
+        "GET /auth/me": {
+          "n": 205,
+          "p50": 239,
+          "p95": 295
+        },
+        "GET /search": {
+          "n": 211,
+          "p50": 290,
+          "p95": 335
+        },
+        "POST /notes": {
+          "n": 115,
+          "p50": 386,
+          "p95": 442
+        }
+      },
+      "loadGeneratorCpuSeconds": 5.6
+    },
+    {
+      "concurrency": 50,
+      "durationSeconds": 20,
+      "requests": 1761,
+      "rps": 88,
+      "errorRate": 0,
+      "p50": 554,
+      "p95": 789,
+      "p99": 1088,
+      "max": 1256,
+      "byStatus": {
+        "200": 1680,
+        "201": 81
+      },
+      "perRoute": {
+        "GET /clients": {
+          "n": 532,
+          "p50": 551,
+          "p95": 709
+        },
+        "GET /properties": {
+          "n": 346,
+          "p50": 547,
+          "p95": 708
+        },
+        "GET /clients/:id": {
+          "n": 273,
+          "p50": 522,
+          "p95": 676
+        },
+        "GET /dashboard": {
+          "n": 177,
+          "p50": 430,
+          "p95": 723
+        },
+        "GET /auth/me": {
+          "n": 174,
+          "p50": 556,
+          "p95": 723
+        },
+        "GET /search": {
+          "n": 178,
+          "p50": 662,
+          "p95": 841
+        },
+        "POST /notes": {
+          "n": 81,
+          "p50": 934,
+          "p95": 1182
+        }
+      },
+      "loadGeneratorCpuSeconds": 5.2
+    },
+    {
+      "concurrency": 100,
+      "durationSeconds": 20,
+      "requests": 1814,
+      "rps": 91,
+      "errorRate": 0,
+      "p50": 1043,
+      "p95": 1903,
+      "p99": 2462,
+      "max": 3252,
+      "byStatus": {
+        "200": 1716,
+        "201": 98
+      },
+      "perRoute": {
+        "GET /clients": {
+          "n": 580,
+          "p50": 1032,
+          "p95": 1239
+        },
+        "GET /properties": {
+          "n": 340,
+          "p50": 1036,
+          "p95": 1279
+        },
+        "GET /clients/:id": {
+          "n": 254,
+          "p50": 1005,
+          "p95": 1242
+        },
+        "GET /dashboard": {
+          "n": 179,
+          "p50": 885,
+          "p95": 1643
+        },
+        "GET /auth/me": {
+          "n": 185,
+          "p50": 1035,
+          "p95": 1291
+        },
+        "GET /search": {
+          "n": 178,
+          "p50": 1385,
+          "p95": 1612
+        },
+        "POST /notes": {
+          "n": 98,
+          "p50": 2266,
+          "p95": 2570
+        }
+      },
+      "loadGeneratorCpuSeconds": 4.8
+    },
+    {
+      "concurrency": 200,
+      "durationSeconds": 20,
+      "requests": 1777,
+      "rps": 89,
+      "errorRate": 0,
+      "p50": 2101,
+      "p95": 3826,
+      "p99": 5738,
+      "max": 6893,
+      "byStatus": {
+        "200": 1698,
+        "201": 79
+      },
+      "perRoute": {
+        "GET /clients": {
+          "n": 522,
+          "p50": 2083,
+          "p95": 2664
+        },
+        "GET /properties": {
+          "n": 344,
+          "p50": 2085,
+          "p95": 2633
+        },
+        "GET /clients/:id": {
+          "n": 255,
+          "p50": 2057,
+          "p95": 2723
+        },
+        "GET /dashboard": {
+          "n": 190,
+          "p50": 1933,
+          "p95": 3846
+        },
+        "GET /auth/me": {
+          "n": 182,
+          "p50": 2135,
+          "p95": 3712
+        },
+        "GET /search": {
+          "n": 205,
+          "p50": 2967,
+          "p95": 3231
+        },
+        "POST /notes": {
+          "n": 79,
+          "p50": 5450,
+          "p95": 6058
+        }
+      },
+      "loadGeneratorCpuSeconds": 5.4
+    }
+  ]
+}

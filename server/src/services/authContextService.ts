@@ -5,6 +5,8 @@ import { userRepository } from '../repositories/userRepository';
 import type { AuthContext } from '../types/context';
 import { forbidden, unauthorized } from '../utils/AppError';
 import type { AccessClaims } from './tokenService';
+import { licenseService } from '../platform/licenseService';
+import { usageService } from '../platform/usageService';
 
 /**
  * Turns verified token claims into an AuthContext by checking live state:
@@ -29,6 +31,9 @@ export async function resolveAuthContext(claims: AccessClaims): Promise<AuthCont
   if (!member) {
     throw forbidden(ERROR_CODES.NO_ACTIVE_MEMBERSHIP, 'You no longer have access to this business');
   }
+  // Suspension by the platform takes effect on the next request, not when the token expires.
+  await licenseService.assertTenantActive(claims.bid);
+  usageService.request(claims.bid);
 
   // Owners and members with branch access ALL are not branch-restricted (undefined scope).
   const restricted = member.role !== ROLES.OWNER && member.branchAccess === 'SELECTED';

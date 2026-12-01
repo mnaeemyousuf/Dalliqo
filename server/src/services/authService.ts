@@ -1,7 +1,9 @@
 import { Types } from 'mongoose';
 import { ERROR_CODES, ROLES, SOCKET_EVENTS, resolvePermissions, type Language, type ThemePreference } from '@recrm/shared';
 import { env } from '../config/env';
-import type { BusinessDoc } from '../models/Business';
+import type { BusinessDoc, SubscriptionDoc } from '../models/Business';
+import { PlatformSettings } from '../platform/models';
+import { licenseService } from '../platform/licenseService';
 import type { BusinessMemberDoc } from '../models/BusinessMember';
 import type { ClientType, SessionDoc } from '../models/Session';
 import { toPublicUser, type UserDoc } from '../models/User';
@@ -28,6 +30,8 @@ import { passwordService } from './passwordService';
 import { pushService } from './pushService';
 import { subscriptionService } from './subscriptionService';
 import { tokenService } from './tokenService';
+import { accessService } from '../platform/accessService';
+import { tenantSide } from '../platform/tenantSide';
 
 export interface SessionMeta extends RequestMeta {
   clientType: ClientType;
@@ -60,6 +64,8 @@ function membershipView(member: BusinessMemberDoc) {
 }
 
 async function issueSession(user: UserDoc, member: BusinessMemberDoc, meta: SessionMeta): Promise<TokenPair> {
+  // A suspended or closed tenant cannot sign in (or refresh into a new session).
+  await licenseService.assertTenantActive(member.businessId.toString());
   const refresh = tokenService.generateRefreshToken();
   const session = await sessionRepository.create({
     userId: user._id,
@@ -102,8 +108,15 @@ export const authService = {
     input: { fullName: string; email: string; password: string; mobileNumber?: string; businessName: string; subdomain?: string },
     meta: SessionMeta,
     attempt = 0,
+    /** Platform provisioning passes the subscription and bypasses the sign-up switch. */
+    opts: { subscription?: SubscriptionDoc; provisionedBy?: string } = {},
   ): Promise<AuthResult> {
     const email = input.email.toLowerCase();
+    if (!opts.subscription) {
+      const settings = await PlatformSettings.findById('global').select('signupsOpen').lean();
+      if (settings && settings.signupsOpen === false) throw forbidden(ERROR_CODES.SIGNUPS_CLOSED, 'New sign-ups are closed. Please contact us to open an account.');
+    }
+    const subscription = opts.subscription ?? (await subscriptionService.signupTrial());
     // Every new agency gets its own address (used when the system is sold per subdomain).
     const subdomain = await tenantService.claim(input.subdomain, input.businessName);
     if (await userRepository.findByEmail(email)) {
@@ -123,7 +136,7 @@ export const authService = {
           session,
         );
         const business = await businessRepository.create(
-          { _id: businessId, name: input.businessName, subdomain, ownerUserId: userId, createdBy: userId, updatedBy: userId, subscription: subscriptionService.newTrial() },
+          { _id: businessId, name: input.businessName, subdomain, ownerUserId: userId, createdBy: userId, updatedBy: userId, subscription, provisionedBy: opts.provisionedBy ? new Types.ObjectId(opts.provisionedBy) : null },
           session,
         );
         const member = await memberRepository.create(ctx, { userId, role: ROLES.OWNER, permissions: [] }, session);
@@ -141,7 +154,7 @@ export const authService = {
       });
     } catch (err) {
       // Two agencies with the same name signing up at once: a made-up address moves on to the next free one.
-      if (isDuplicateKeyError(err) && err.keyPattern?.subdomain && !input.subdomain && attempt < 5) return this.register(input, meta, attempt + 1);
+      if (isDuplicateKeyError(err) && err.keyPattern?.subdomain && !input.subdomain && attempt < 5) return this.register(input, meta, attempt + 1, opts);
       if (isDuplicateKeyError(err) && err.keyPattern?.subdomain) throw conflict(ERROR_CODES.SUBDOMAIN_TAKEN, 'This address is already taken', [{ path: 'subdomain', message: 'This address is already taken' }]);
       if (isDuplicateKeyError(err)) throw conflict(ERROR_CODES.EMAIL_IN_USE, 'An account with this email already exists');
       throw err;
@@ -218,6 +231,7 @@ export const authService = {
 
     if (tenantBusinessId && !session.businessId.equals(tenantBusinessId)) throw unauthorized(ERROR_CODES.WRONG_TENANT, 'This session belongs to another agency.');
     await assertSessionPrincipalActive(session);
+    await licenseService.assertTenantActive(session.businessId.toString());
 
     const next = tokenService.generateRefreshToken();
     const rotated = await sessionRepository.rotate(session._id, hash, next.hash, next.expiresAt, meta.ip);
@@ -320,11 +334,14 @@ export const authService = {
   },
 
   async me(auth: AuthContext) {
-    const [user, business, entitlements, platformAdmin] = await Promise.all([
+    const [user, business, entitlements, platform, branding, announcements, support] = await Promise.all([
       userRepository.findById(auth.userId),
       businessRepository.findCurrent(auth),
       subscriptionService.entitlements(auth),
-      subscriptionService.isPlatformAdmin(auth.userId),
+      accessService.of(auth.userId),
+      tenantSide.publicBranding(auth.businessId),
+      tenantSide.announcements(auth.businessId).catch(() => []),
+      tenantSide.support(),
     ]);
     if (!user) throw unauthorized();
     if (!business) throw notFound(ERROR_CODES.BUSINESS_NOT_FOUND, 'Business not found');
@@ -339,7 +356,13 @@ export const authService = {
         branchIds: auth.allowedBranchIds ?? [],
       },
       entitlements,
-      platformAdmin,
+      platformAdmin: !!platform,
+      /** Platform staff role and permissions (Control Center), null for tenant users. */
+      platform: platform ? { role: platform.role, permissions: platform.permissions } : null,
+      /** White-label branding (only filled on white-label plans). */
+      branding,
+      announcements,
+      support,
     };
   },
 

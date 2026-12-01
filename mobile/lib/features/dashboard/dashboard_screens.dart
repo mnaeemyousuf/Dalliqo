@@ -50,6 +50,62 @@ String _greeting(BuildContext context) {
   return context.t(h < 12 ? 'mobile.ui.greetingMorning' : (h < 17 ? 'mobile.ui.greetingAfternoon' : 'mobile.ui.greetingEvening'));
 }
 
+/// Platform announcements (maintenance, news) for this business, dismissible per session.
+class _Announcements extends ConsumerStatefulWidget {
+  const _Announcements();
+  @override
+  ConsumerState<_Announcements> createState() => _AnnouncementsState();
+}
+
+class _AnnouncementsState extends ConsumerState<_Announcements> {
+  final Set<String> _hidden = {};
+
+  Color _tone(BuildContext context, String? level) => switch (level) {
+        'CRITICAL' => Brand.danger,
+        'WARNING' => const Color(0xFFD97706),
+        'SUCCESS' => const Color(0xFF059669),
+        _ => Theme.of(context).colorScheme.primary,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final all = ref.watch(authProvider.select((a) => a.announcements));
+    final items = all.where((a) => !_hidden.contains(a['_id'])).take(2).toList();
+    if (items.isEmpty) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    return Column(children: [
+      for (final a in items)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Container(
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 4, 10),
+            decoration: BoxDecoration(
+              color: _tone(context, a['level'] as String?).withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: _tone(context, a['level'] as String?).withValues(alpha: 0.35)),
+            ),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.campaign_rounded, size: 20, color: _tone(context, a['level'] as String?)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text((a['title'] as String?) ?? '', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  Text((a['body'] as String?) ?? '', style: theme.textTheme.bodySmall),
+                ]),
+              ),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.close_rounded, size: 18),
+                onPressed: () => setState(() => _hidden.add((a['_id'] as String?) ?? '')),
+              ),
+            ]),
+          ),
+        ),
+    ]);
+  }
+}
+
 /// Gradient welcome card at the top of My Day.
 class _Hero extends ConsumerWidget {
   const _Hero({required this.overdue, required this.today, required this.matches});
@@ -254,6 +310,7 @@ class MyDayScreen extends ConsumerWidget {
             return ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 110), children: [
               if (r.cachedAt != null) _CachedBanner(r.cachedAt!),
               const SizedBox(height: 8),
+              const _Announcements(),
               anim(_Hero(overdue: sections['myDay.overdue']!.$1.length, today: sections['myDay.todaysFollowUps']!.$1.length, matches: matches.length)),
               const SizedBox(height: 14),
               anim(SizedBox(

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show Color;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
@@ -15,6 +16,8 @@ class AuthState {
     this.user,
     this.business,
     this.membership,
+    this.branding,
+    this.announcements = const [],
   });
 
   final AuthStatus status;
@@ -22,18 +25,43 @@ class AuthState {
   final Map<String, dynamic>? business;
   final Map<String, dynamic>? membership;
 
+  /// White-label branding of the business (only filled on white-label plans).
+  final Map<String, dynamic>? branding;
+
+  /// Platform announcements for this business (shown on My Day).
+  final List<Map<String, dynamic>> announcements;
+
   String? get userId => user?['_id'] as String?;
   bool get mustChangePassword => user?['mustChangePassword'] == true;
   List<String> get permissions => ((membership?['permissions'] as List?) ?? const []).cast<String>();
   bool can(String permission) => permissions.contains(permission);
   bool get isOwner => membership?['role'] == 'OWNER';
 
-  AuthState copyWith({AuthStatus? status, Map<String, dynamic>? user, Map<String, dynamic>? business, Map<String, dynamic>? membership}) => AuthState(
+  /// The white-label brand colour, when the business has one.
+  Color? get brandColor => parseHexColor(branding?['primaryColor'] as String?);
+
+  AuthState copyWith({
+    AuthStatus? status,
+    Map<String, dynamic>? user,
+    Map<String, dynamic>? business,
+    Map<String, dynamic>? membership,
+    Map<String, dynamic>? branding,
+    List<Map<String, dynamic>>? announcements,
+  }) =>
+      AuthState(
         status: status ?? this.status,
         user: user ?? this.user,
         business: business ?? this.business,
         membership: membership ?? this.membership,
+        branding: branding ?? this.branding,
+        announcements: announcements ?? this.announcements,
       );
+}
+
+/// "#0F766E" -> Color; null for anything that is not a 6-digit hex colour.
+Color? parseHexColor(String? hex) {
+  if (hex == null || !RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(hex)) return null;
+  return Color(0xFF000000 | int.parse(hex.substring(1), radix: 16));
 }
 
 /// Owns the signed-in session on this device.
@@ -85,11 +113,26 @@ class AuthController extends StateNotifier<AuthState> {
   }
 
   void _setSession(Map<String, dynamic> d) {
+    final branding = d['branding'];
+    final announcements = d['announcements'];
     state = state.copyWith(
       user: Map<String, dynamic>.from(d['user'] as Map),
       business: Map<String, dynamic>.from(d['business'] as Map),
       membership: Map<String, dynamic>.from(d['membership'] as Map),
+      branding: branding is Map ? Map<String, dynamic>.from(branding) : null,
+      announcements: announcements is List ? announcements.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList() : null,
     );
+  }
+
+  /// Fetches /auth/me (branding, announcements) after a fresh sign-in, without blocking it.
+  Future<void> _refreshMe() async {
+    try {
+      final me = await _api.get<Map<String, dynamic>>('/auth/me');
+      await ref.read(databaseProvider).setJson('session.me', me);
+      _setSession(me);
+    } catch (_) {
+      // Offline or signed out meanwhile: the next start fetches it.
+    }
   }
 
   Future<void> signIn(String email, String password) => _authenticate('/auth/login', {'email': email, 'password': password, 'deviceName': 'Mobile app'});
@@ -108,6 +151,7 @@ class AuthController extends StateNotifier<AuthState> {
       state = state.copyWith(status: AuthStatus.signedIn);
       return;
     }
+    unawaited(_refreshMe());
     await _restore();
   }
 

@@ -10,7 +10,17 @@ import { AppError } from '../utils/AppError';
  */
 export function resolveTenant(req: Request, _res: Response, next: NextFunction): void {
   const sub = tenantService.subdomainOf(req.hostname);
-  if (!sub) return next();
+  if (!sub) {
+    // A white-label agency on its own verified domain.
+    tenantService
+      .byCustomDomain(req.hostname)
+      .then((tenant) => {
+        if (tenant) req.tenant = tenant;
+        next();
+      })
+      .catch(next);
+    return;
+  }
   tenantService
     .bySubdomain(sub)
     .then((tenant) => {

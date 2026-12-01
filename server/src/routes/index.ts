@@ -13,7 +13,11 @@ import businessRoutes from './businessRoutes';
 import memberRoutes from './memberRoutes';
 import crmRoutes from './crmRoutes';
 import fileRoutes from './fileRoutes';
-import { platformRoutes, subscriptionRoutes } from './subscriptionRoutes';
+import { subscriptionRoutes } from './subscriptionRoutes';
+import { platformRouter, tenantPlatformRouter } from '../platform/routes';
+import { tenantSide } from '../platform/tenantSide';
+import { metrics } from '../platform/metrics';
+import mongoose from 'mongoose';
 import { entitlementGuard, requireModule } from '../middleware/entitlements';
 import { apiKeyRoutes } from './apiKeyRoutes';
 import { marketingRoutes, publicRoutes } from './marketingRoutes';
@@ -31,18 +35,38 @@ api.get('/health', (_req, res) => {
   res.status(db ? 200 : 503).json({ success: db, data: { status: db ? 'ok' : 'degraded', database: db ? 'up' : 'down' } });
 });
 
+// Readiness: database answers a ping within 2 s. Load balancers route only to ready instances.
+api.get('/health/ready', async (_req, res) => {
+  let db = false;
+  try {
+    await Promise.race([mongoose.connection.db?.admin().ping(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 2000))]);
+    db = isDatabaseReady();
+  } catch {
+    db = false;
+  }
+  const m = metrics.snapshot();
+  res.status(db ? 200 : 503).json({ success: db, data: { status: db ? 'ready' : 'not_ready', database: db ? 'up' : 'down', uptimeSeconds: m.uptimeSeconds, eventLoopDelayMs: m.eventLoopDelayMs } });
+});
+
 // Which agency this address belongs to (sign-in page branding, "agency not found").
-api.get('/public/tenant', (req, res) => {
-  const sub = tenantService.subdomainOf(req.hostname);
-  res.setHeader('Cache-Control', 'no-store');
-  res.json({
-    success: true,
-    data: {
-      baseDomain: env.TENANT_BASE_DOMAIN ?? null,
-      subdomain: sub,
-      tenant: req.tenant ? { name: req.tenant.name, subdomain: req.tenant.subdomain, url: tenantService.urlFor(req.tenant) } : null,
-    },
-  });
+api.get('/public/tenant', async (req, res, next) => {
+  try {
+    const sub = tenantService.subdomainOf(req.hostname);
+    res.setHeader('Cache-Control', 'no-store');
+    const support = await tenantSide.support();
+    res.json({
+      success: true,
+      data: {
+        baseDomain: env.TENANT_BASE_DOMAIN ?? null,
+        subdomain: sub,
+        tenant: req.tenant ? { name: req.tenant.name, subdomain: req.tenant.subdomain, url: tenantService.urlFor(req.tenant) } : null,
+        branding: req.tenant ? await tenantSide.publicBranding(req.tenant.businessId) : null,
+        platform: support,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
 });
 
 // Hosts without always-on timers (Hostinger web hosting): a cron job calls this every minute.
@@ -74,7 +98,10 @@ const secured = [authenticate, requirePasswordCurrent];
 api.use('/business', ...secured, businessRoutes);
 api.use('/members', ...secured, entitlementGuard, memberRoutes);
 api.use('/subscription', ...secured, subscriptionRoutes);
-api.use('/platform', ...secured, platformRoutes);
+api.use('/platform', ...secured, platformRouter);
+// Tenant-side view of the platform: announcements, own white-label branding and custom domain.
+api.use(['/announcements', '/branding'], ...secured);
+api.use(tenantPlatformRouter);
 api.use('/api-keys', ...secured, requireModule('api'), requirePermission(PERMISSIONS.SETTINGS_MANAGE), apiKeyRoutes);
 api.get('/audit-logs', ...secured, requirePermission(PERMISSIONS.AUDIT_READ), validate({ query: listAuditQuery }), asyncHandler(auditController.list));
 api.get('/meta/permissions', ...secured, metaController.permissions);

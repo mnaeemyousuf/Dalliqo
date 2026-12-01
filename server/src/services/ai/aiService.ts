@@ -172,7 +172,7 @@ function ruleBrief(ctx: Awaited<ReturnType<typeof clientContext>>, language: AiL
 
 export const aiService = {
   async status(auth: AuthContext) {
-    return { configured: aiClient.configured(), provider: aiClient.provider(), model: aiClient.configured() ? aiClient.model() : null, usedThisMonth: await aiClient.usedThisMonth(auth.businessId), monthlyLimit: env.AI_MONTHLY_LIMIT };
+    return { configured: aiClient.configured(), provider: aiClient.provider(), model: aiClient.configured() ? aiClient.model() : null, usedThisMonth: await aiClient.usedThisMonth(auth.businessId), monthlyLimit: await aiClient.monthlyLimit(auth.businessId) };
   },
 
   async describeProperty(auth: AuthContext, id: string, opts: { language: AiLanguage; useAi?: boolean }) {

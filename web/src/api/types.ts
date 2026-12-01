@@ -1,3 +1,5 @@
+import type { PlatformPermission, PlatformRole } from '@recrm/shared';
+import type { Announcement, PlatformSupport, PublicBranding } from './platform';
 import type {
   ClientPurpose,
   ClientStatus,
@@ -125,6 +127,11 @@ export interface Session {
   /** Present on /auth/me (plan, modules, limits); sign-in responses fetch it right after. */
   entitlements?: Entitlements;
   platformAdmin?: boolean;
+  /** Platform staff role (Control Center); null for tenant users. Present on /auth/me. */
+  platform?: { role: PlatformRole; permissions: PlatformPermission[] } | null;
+  branding?: PublicBranding | null;
+  announcements?: Announcement[];
+  support?: PlatformSupport;
 }
 
 export interface Member {
@@ -252,6 +259,9 @@ export interface SubscriptionInfo extends Entitlements {
   usage: { users: number; branches: number; storageMb: number };
   history: { _id: string; type: string; plan: PlanKey; cycle?: string | null; amount?: number | null; reference?: string | null; note?: string | null; periodEnd?: string | null; at: string }[];
   plans: Record<PlanKey, PlanDefinition>;
+  /** Public, active plans from the Control Center, in display order. */
+  planList?: (PlanDefinition & { key: string; name: string; description: string | null; currency: string; trialDays: number; whiteLabel: boolean })[];
+  planName?: string;
 }
 
 export interface PlatformBusiness extends Entitlements {

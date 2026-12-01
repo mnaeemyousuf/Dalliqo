@@ -1,3 +1,4 @@
+import { licenseService } from '../platform/licenseService';
 import { Types } from 'mongoose';
 import {
   PROPERTY_CATEGORY_OF,
@@ -193,6 +194,7 @@ export const propertyService = {
       const existing = await propertyRepository.findByUuid(auth, input.uuid);
       if (existing) return existing;
     }
+    await licenseService.assertQuota(auth, 'properties');
     assertPrices(input);
     await assertOwner(auth, input.ownerId);
     await assertPeople(auth, input);

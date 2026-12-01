@@ -1,3 +1,4 @@
+import { licenseService } from '../platform/licenseService';
 import { randomUUID } from 'node:crypto';
 import { Types } from 'mongoose';
 import {
@@ -196,6 +197,7 @@ async function protectedPartnerFor(ctx: TenantContext, projectId: unknown, mobil
 
 export const projectService = {
   async create(auth: AuthContext, input: ProjectInput, meta: RequestMeta = {}) {
+    await licenseService.assertQuota(auth, 'projects');
     const n = await nextSequence(auth.businessId, 'project');
     const code = `PR-${String(n).padStart(4, '0')}`;
     const slug = input.slug ? slugify(input.slug) : slugify(input.name);

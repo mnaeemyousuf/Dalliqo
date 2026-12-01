@@ -7,6 +7,8 @@ export interface MailMessage {
   subject: string;
   text: string;
   html?: string;
+  /** Full From header (tenant sender name); defaults to MAIL_FROM. */
+  from?: string;
 }
 
 /**
@@ -28,7 +30,20 @@ function getTransporter(): Transporter | undefined {
   return transporter;
 }
 
+/** The address part of MAIL_FROM ("Name <a@b>" or "a@b"). */
+const fromAddress = () => (/<([^>]+)>/.exec(env.MAIL_FROM)?.[1] ?? env.MAIL_FROM).trim();
+
 export const mailService = {
+  configured(): boolean {
+    return !!env.SMTP_HOST;
+  },
+
+  /** Sender for a tenant: its white-label sender name with the platform's address (no spoofing of other domains). */
+  fromFor(name?: string | null): string {
+    const clean = (name ?? '').replace(/[\r\n"<>]/g, '').trim();
+    return clean ? `"${clean}" <${fromAddress()}>` : env.MAIL_FROM;
+  },
+
   async send(message: MailMessage): Promise<void> {
     const t = getTransporter();
     if (!t) {
@@ -38,6 +53,6 @@ export const mailService = {
       if (env.NODE_ENV === 'development') logger.info(message.text);
       return;
     }
-    await t.sendMail({ from: env.MAIL_FROM, ...message });
+    await t.sendMail({ ...message, from: message.from ?? env.MAIL_FROM });
   },
 };

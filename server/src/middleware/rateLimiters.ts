@@ -4,6 +4,10 @@ import rateLimit, { type Options } from 'express-rate-limit';
 import { ERROR_CODES } from '@recrm/shared';
 import { env } from '../config/env';
 import { REFRESH_COOKIE } from '../constants';
+import { MongoRateStore } from '../platform/mongoRateStore';
+
+/** Shared counters (all instances) for the low-volume limiters that guard credentials and public forms. */
+const shared = (name: string) => (env.RATE_LIMIT_STORE === 'mongo' ? { store: new MongoRateStore(name) } : {});
 
 const handler: Options['handler'] = (_req, res, _next, options) => {
   res.status(options.statusCode).json({
@@ -35,10 +39,10 @@ const bearerKey = (req: Request) => {
 };
 const isHealthCheck = (req: Request) => req.path === '/health';
 /** Public forms (website inquiries, portal messages): a person sends a handful, bots send thousands. */
-export const inquiryLimiter = rateLimit({ ...base, windowMs: 15 * 60_000, limit: 10, keyGenerator: ipKey });
+export const inquiryLimiter = rateLimit({ ...base, ...shared('inquiry'), windowMs: 15 * 60_000, limit: 10, keyGenerator: ipKey });
 
 /** AI calls cost money: a person asks a few a minute, a runaway script asks hundreds. */
-export const aiLimiter = rateLimit({ ...base, windowMs: 60_000, limit: 20, keyGenerator: bearerKey });
+export const aiLimiter = rateLimit({ ...base, ...shared('ai'), windowMs: 60_000, limit: 20, keyGenerator: bearerKey });
 
 export const apiLimiter = [
   rateLimit({ ...base, windowMs: 15 * 60_000, limit: 3000, keyGenerator: bearerKey, skip: (req) => !env.RATE_LIMIT_ENABLED || isHealthCheck(req) }),
@@ -48,14 +52,15 @@ export const apiLimiter = [
 /** Credential endpoints: keyed by IP + email so one attacker can't lock many accounts quickly. */
 export const loginLimiter = rateLimit({
   ...base,
+  ...shared('login'),
   windowMs: 15 * 60_000,
   limit: 20,
   keyGenerator: (req) => `${ipKey(req)}:${String(req.body?.email ?? '').toLowerCase()}`,
 });
 
-export const registerLimiter = rateLimit({ ...base, windowMs: 60 * 60_000, limit: 10, keyGenerator: ipKey });
+export const registerLimiter = rateLimit({ ...base, ...shared('register'), windowMs: 60 * 60_000, limit: 10, keyGenerator: ipKey });
 
-export const passwordResetLimiter = rateLimit({ ...base, windowMs: 60 * 60_000, limit: 5, keyGenerator: ipKey });
+export const passwordResetLimiter = rateLimit({ ...base, ...shared('reset'), windowMs: 60 * 60_000, limit: 5, keyGenerator: ipKey });
 
 /**
  * Refresh runs on every page load and access-token renewal, so a whole office behind

@@ -537,6 +537,8 @@ export function SubscriptionSettings() {
   const canManage = useCan(PERMISSIONS.BUSINESS_MANAGE);
   const q = useQuery({ queryKey: ['subscription'], queryFn: () => subscriptionApi.get() });
   const [cycle, setCycle] = useState<'MONTHLY' | 'ANNUAL'>('MONTHLY');
+  // Plans are data now (Control Center); built-in keys keep their translated names.
+  const planLabel = (key: string) => q.data?.planList?.find((p) => p.key === key)?.name ?? t(`subscription.plans.${key}`, key);
   const request = useMutation({
     mutationFn: (plan: PlanKey) => subscriptionApi.request(plan, cycle),
     onSuccess: () => {
@@ -561,7 +563,7 @@ export function SubscriptionSettings() {
         <div className="flex flex-wrap items-center gap-4">
           <div className="min-w-0 flex-1">
             <p className="text-2xs font-semibold uppercase tracking-wider text-muted">{t('subscription.current')}</p>
-            <p className="mt-1 text-2xl font-extrabold tracking-tight">{t(`subscription.plans.${s.plan}`)}</p>
+            <p className="mt-1 text-2xl font-extrabold tracking-tight">{planLabel(s.plan)}</p>
             <p className="text-sm text-muted">
               <Badge color={s.status === 'ACTIVE' || s.status === 'TRIAL' ? 'green' : s.status === 'PAST_DUE' ? 'amber' : 'red'}>{t(`subscription.status.${s.status}`)}</Badge>{' '}
               {days !== null && (days >= 0 ? t('subscription.daysLeft', { n: days }) : t('subscription.ended', { date: formatDate(end) }))}
@@ -589,12 +591,12 @@ export function SubscriptionSettings() {
         </div>
       </div>
       <div className="stagger grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-        {PLAN_KEYS.map((k) => {
-          const p = s.plans[k];
+        {(s.planList ?? PLAN_KEYS.map((k) => ({ ...s.plans[k], key: k }))).map((p) => {
+          const k = p.key;
           const current = k === s.plan;
           return (
             <div key={k} className={`card flex flex-col p-4 ${current ? 'ring-2 ring-brand-500' : ''}`}>
-              <p className="font-bold">{t(`subscription.plans.${k}`)}</p>
+              <p className="font-bold">{planLabel(k)}</p>
               <p className="ltr-nums mt-1 text-xl font-extrabold">{formatPkr(cycle === 'MONTHLY' ? p.priceMonthly : p.priceAnnual)}<span className="text-xs font-medium text-muted"> / {t(`subscription.per.${cycle}`)}</span></p>
               <ul className="mt-3 flex-1 space-y-1 text-xs text-ink-2">
                 {p.modules.map((m) => <li key={m} className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />{t(`subscription.modules.${m}`)}</li>)}
@@ -612,7 +614,7 @@ export function SubscriptionSettings() {
           <ul className="divide-y divide-line text-sm">
             {s.history.map((h) => (
               <li key={h._id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <span>{t(`subscription.events.${h.type}`)} · {t(`subscription.plans.${h.plan}`)}{h.cycle ? ` (${t(`subscription.cycle.${h.cycle}`)})` : ''}{h.reference ? ` · ${h.reference}` : ''}</span>
+                <span>{t(`subscription.events.${h.type}`, h.type)} · {planLabel(h.plan)}{h.cycle ? ` (${t(`subscription.cycle.${h.cycle}`)})` : ''}{h.reference ? ` · ${h.reference}` : ''}</span>
                 <span className="ltr-nums text-xs text-muted">{h.amount ? `${formatPkr(h.amount)} · ` : ''}{formatDate(h.at)}</span>
               </li>
             ))}
@@ -679,86 +681,6 @@ export function AutomationSettings({ settings, onSaved }: { settings: Settings; 
         </div>
       </Card>
       {canManage && <Button loading={save.isPending} onClick={() => save.mutate()}>{t('common.save')}</Button>}
-    </div>
-  );
-}
-
-/* ═════════════ Platform administration (Stateown staff) ═════════════ */
-
-export function PlatformPage() {
-  const { t } = useTranslation();
-  const onError = useOnError();
-  const platformAdmin = useAuth((s) => s.platformAdmin);
-  const [page, setPage] = useState(1);
-  const [q, setQ] = useState('');
-  const list = useQuery({ queryKey: ['platform', page, q], queryFn: () => subscriptionApi.businesses({ page, limit: 20, q }), enabled: platformAdmin });
-  const [editing, setEditing] = useState<{ id: string; name: string; subdomain: string; plan: string; status: string; cycle: string; currentPeriodEnd: string; amount: string; reference: string } | null>(null);
-  const save = useMutation({
-    mutationFn: () =>
-      subscriptionApi.setSubscription(editing!.id, {
-        plan: editing!.plan,
-        status: editing!.status,
-        cycle: editing!.cycle || null,
-        currentPeriodEnd: editing!.currentPeriodEnd || null,
-        amount: editing!.amount ? Number(editing!.amount) : null,
-        reference: editing!.reference || null,
-      }),
-    onSuccess: () => {
-      toast.success(t('common.saved'));
-      setEditing(null);
-      void list.refetch();
-    },
-    onError,
-  });
-  const saveAddress = useMutation({
-    mutationFn: () => subscriptionApi.setSubdomain(editing!.id, editing!.subdomain),
-    onSuccess: (r) => {
-      toast.success(t('tenant.addressSaved', { url: r.url }));
-      void list.refetch();
-    },
-    onError,
-  });
-  if (!platformAdmin) return <EmptyState title={t('platform.only')} />;
-  return (
-    <div>
-      <PageHeader title={t('platform.title')} subtitle={t('platform.subtitle')} />
-      <Input wrapperClassName="mb-4 max-w-sm" placeholder={t('common.search')} value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
-      <Card bodyClassName="!p-0">
-        <ul className="divide-y divide-line">
-          {(list.data?.items ?? []).map((b) => (
-            <li key={b._id} className="flex flex-wrap items-center gap-3 px-4 py-3">
-              <Avatar name={b.name} size="sm" />
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold">{b.name}</p>
-                <p className="text-xs text-muted">{b.city ?? '—'} · {formatDate(b.createdAt)}</p>
-                {b.subdomain && <a className="ltr-nums text-xs text-brand-600 hover:underline" href={b.url} target="_blank" rel="noreferrer">{b.url.replace(/^https?:\/\//, '')}</a>}
-              </div>
-              <Badge color="purple">{t(`subscription.plans.${b.plan}`)}</Badge>
-              <Badge color={b.writable ? 'green' : 'red'}>{t(`subscription.status.${b.status}`)}</Badge>
-              <Button size="sm" variant="secondary" onClick={() => setEditing({ id: b._id, name: b.name, subdomain: b.subdomain ?? '', plan: b.plan, status: b.status === 'EXPIRED' ? 'ACTIVE' : b.status, cycle: b.cycle ?? 'MONTHLY', currentPeriodEnd: (b.currentPeriodEnd ?? '').slice(0, 10), amount: '', reference: '' })}>
-                {t('platform.manage')}
-              </Button>
-            </li>
-          ))}
-        </ul>
-      </Card>
-      {list.data && <Pagination page={page} totalPages={list.data.meta.totalPages} total={list.data.meta.total} limit={20} onChange={setPage} />}
-      <Modal open={!!editing} onClose={() => setEditing(null)} title={editing?.name ?? ''} footer={<Button loading={save.isPending} onClick={() => save.mutate()}>{t('common.save')}</Button>}>
-        {editing && (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Select label={t('subscription.plan')} options={PLAN_KEYS.map((k) => ({ value: k, label: t(`subscription.plans.${k}`) }))} value={editing.plan} onChange={(e) => setEditing({ ...editing, plan: e.target.value })} />
-            <Select label={t('common.status')} options={SUBSCRIPTION_STATUSES.map((k) => ({ value: k, label: t(`subscription.status.${k}`) }))} value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })} />
-            <Select label={t('subscription.billing')} options={BILLING_CYCLES.map((k) => ({ value: k, label: t(`subscription.cycle.${k}`) }))} value={editing.cycle} onChange={(e) => setEditing({ ...editing, cycle: e.target.value })} />
-            <Input label={t('platform.paidUntil')} type="date" value={editing.currentPeriodEnd} onChange={(e) => setEditing({ ...editing, currentPeriodEnd: e.target.value })} />
-            <Input label={t('platform.amount')} type="number" min={0} value={editing.amount} onChange={(e) => setEditing({ ...editing, amount: e.target.value })} />
-            <Input label={t('platform.reference')} value={editing.reference} onChange={(e) => setEditing({ ...editing, reference: e.target.value })} />
-            <div className="flex items-end gap-2 sm:col-span-2">
-              <Input wrapperClassName="flex-1" label={t('tenant.address')} dir="ltr" value={editing.subdomain} onChange={(e) => setEditing({ ...editing, subdomain: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') })} hint={t('tenant.changeHint')} />
-              <Button variant="secondary" loading={saveAddress.isPending} onClick={() => saveAddress.mutate()}>{t('tenant.saveAddress')}</Button>
-            </div>
-          </div>
-        )}
-      </Modal>
     </div>
   );
 }

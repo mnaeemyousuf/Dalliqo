@@ -22,7 +22,8 @@ const _apiKeyPermissions = [
   'matches:read', 'followups:read', 'followups:create', 'followups:update', 'notes:create', 'deals:read', 'deals:read_all', 'deals:create', 'deals:update',
   'finance:read', 'rentals:read', 'reports:read',
 ];
-const _plans = ['STARTER', 'PROFESSIONAL', 'BUSINESS', 'ENTERPRISE'];
+/// Built-in plan keys for the platform screen's picker (custom plans are managed in the web Control Center).
+const _plans = ['FREE', 'STARTER', 'PROFESSIONAL', 'BUSINESS', 'ENTERPRISE', 'WHITE_LABEL'];
 
 class AdminHubScreen extends ConsumerWidget {
   const AdminHubScreen({super.key});
@@ -513,7 +514,7 @@ class _SubscriptionState extends ConsumerState<SubscriptionScreen> {
           final usage = mapOf(s['usage']), limits = mapOf(s['limits']), plans = mapOf(s['plans']);
           String lim(Object? v) => v == null ? '∞' : '$v';
           return ListView(padding: const EdgeInsets.all(16), children: [
-            StatCard(title: '${t('plan')}: ${str(s['plan'])}', rows: [
+            StatCard(title: '${t('plan')}: ${str(s['planName'] ?? s['plan'])}', rows: [
               (l.t('common.status'), str(s['status'])),
               if (s['trialEndsAt'] != null) (t('trialEnds'), day(context, s['trialEndsAt'])),
               if (s['currentPeriodEnd'] != null) (t('renews'), day(context, s['currentPeriodEnd'])),
@@ -522,10 +523,11 @@ class _SubscriptionState extends ConsumerState<SubscriptionScreen> {
               (t('storage'), '${numOf(usage['storageMb']).round()} / ${lim(limits['storageMb'])} MB'),
             ]),
             SectionHeader(t('plans')),
-            for (final p in _plans)
+            // Plans come from the Control Center (public, active, in display order).
+            for (final p in plans.keys)
               if (plans[p] != null)
                 StatCard(
-                  title: p,
+                  title: str(mapOf(plans[p])['name'] ?? p),
                   trailing: !canRequest || s['plan'] == p
                       ? null
                       : TextButton(

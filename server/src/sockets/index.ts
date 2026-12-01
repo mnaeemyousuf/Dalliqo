@@ -1,7 +1,6 @@
 import type { Server as HttpServer } from 'node:http';
 import { Server, type Socket } from 'socket.io';
 import { SOCKET_EVENTS, type ChangeNotice } from '@recrm/shared';
-import { corsOrigins } from '../config/env';
 import { logger } from '../config/logger';
 import { resolveAuthContext } from '../services/authContextService';
 import { tokenService } from '../services/tokenService';
@@ -9,6 +8,9 @@ import type { AuthContext } from '../types/context';
 import { AppError } from '../utils/AppError';
 import { eventBus, type DomainEvent } from '../utils/eventBus';
 import { tenantService } from '../services/tenantService';
+import mongoose from 'mongoose';
+import { createAdapter } from '@socket.io/mongo-adapter';
+import { corsOrigins, env } from '../config/env';
 
 export const businessRoom = (businessId: string) => `business:${businessId}`;
 export const userRoom = (userId: string) => `user:${userId}`;
@@ -34,6 +36,19 @@ export function createSocketServer(httpServer: HttpServer): Server {
       pingTimeout: 20_000,
     },
   );
+
+  // Several API instances: relay room events through MongoDB so a change on one instance reaches
+  // sockets connected to another. Needs a replica set (Atlas). Events expire after an hour.
+  if (env.SOCKET_ADAPTER === 'mongo') {
+    const collection = mongoose.connection.db!.collection('socketEvents');
+    collection
+      .createIndex({ createdAt: 1 }, { expireAfterSeconds: 3600 })
+      .then(() => {
+        io.adapter(createAdapter(collection as never, { addCreatedAtField: true }));
+        logger.info('Socket.IO MongoDB adapter enabled');
+      })
+      .catch((err) => logger.error({ err }, 'Socket.IO MongoDB adapter failed; staying single-instance'));
+  }
 
   io.use(async (socket, next) => {
     try {

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/api/client';
+import type { PlatformSupport, PublicBranding } from '@/api/platform';
 
 /** Which agency this web address belongs to (SaaS mode: agency.<base domain>). */
 export interface TenantInfo {
@@ -9,6 +10,9 @@ export interface TenantInfo {
   subdomain: string | null;
   /** The agency at this subdomain; null on the shared address or when no agency uses it. */
   tenant: { name: string; subdomain: string; url: string } | null;
+  /** The agency's sign-in branding (filled only on white-label plans). */
+  branding?: PublicBranding | null;
+  platform?: PlatformSupport;
 }
 
 export const tenantApi = {

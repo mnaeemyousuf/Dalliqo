@@ -1,0 +1,44 @@
+name: CI
+
+# Every push and pull request: type checks, server tests (in-memory MongoDB replica set),
+# web tests and a production build. Render deploys main only after you merge; keep this green.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['mobile/**', 'docs/**', '**/*.md']
+  pull_request:
+    paths-ignore: ['mobile/**', 'docs/**', '**/*.md']
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --include=dev
+      - run: npm run build -w @recrm/shared
+      - name: Type check
+        run: |
+          npm run typecheck -w @recrm/server
+          npx tsc --noEmit -p web
+      - name: Server tests
+        run: npm test -w @recrm/server
+      - name: Web tests
+        run: npx vitest run
+        working-directory: web
+      - name: Production build
+        run: |
+          npm run build -w @recrm/web
+          npm run build -w @recrm/server
+      - name: Dependency audit (production, high+)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true

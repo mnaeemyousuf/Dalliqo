@@ -98,6 +98,18 @@ export const ERROR_CODES = {
   LEAD_PROTECTED: 'LEAD_PROTECTED',
   /** A unit with this number already exists in the block. */
   UNIT_DUPLICATE: 'UNIT_DUPLICATE',
+  /** The business was suspended or closed by the platform. Nobody in it can use the app. */
+  TENANT_SUSPENDED: 'TENANT_SUSPENDED',
+  /** A record quota of the plan / licence is reached (properties, clients, projects, API calls). */
+  QUOTA_EXCEEDED: 'QUOTA_EXCEEDED',
+  /** Platform (super admin) permission missing. */
+  PLATFORM_FORBIDDEN: 'PLATFORM_FORBIDDEN',
+  /** A feature flag switched this off. */
+  FEATURE_DISABLED: 'FEATURE_DISABLED',
+  /** New self-service sign-ups are closed by the platform. */
+  SIGNUPS_CLOSED: 'SIGNUPS_CLOSED',
+  /** The custom domain's DNS verification record was not found. */
+  DOMAIN_NOT_VERIFIED: 'DOMAIN_NOT_VERIFIED',
 } as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES];

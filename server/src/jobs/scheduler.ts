@@ -1,3 +1,4 @@
+import { licenseJobs } from '../platform/licenseJobs';
 import { projectService } from '../services/projectService';
 import { maintenanceService } from '../services/maintenanceService';
 import { buyerToolsService } from '../services/buyerToolsService';
@@ -53,6 +54,8 @@ export const JOBS: Job[] = [
   { name: 'unit-holds', everyMs: 15 * 60_000, run: () => projectService.releaseExpiredHolds() },
   { name: 'maintenance-overdue', everyMs: 60 * 60_000, run: () => maintenanceService.alertOverdue() },
   { name: 'buyer-alerts', everyMs: 6 * 60 * 60_000, run: () => buyerToolsService.sendAlerts() },
+  { name: 'license-expiry', everyMs: 60 * 60_000, run: () => licenseJobs.expire() },
+  { name: 'license-reminders', everyMs: 6 * 60 * 60_000, run: () => licenseJobs.renewalReminders() },
   { name: 'data-retention', everyMs: 24 * 60 * 60_000, run: () => retentionService.purgeAll() },
 ];
 

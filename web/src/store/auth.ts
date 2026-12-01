@@ -1,5 +1,7 @@
 import { create } from 'zustand';
-import type { Entitlements, Module, Permission } from '@recrm/shared';
+import type { Entitlements, Module, Permission, PlatformPermission, PlatformRole } from '@recrm/shared';
+import type { Announcement, PlatformSupport, PublicBranding } from '@/api/platform';
+import { applyBranding } from '@/lib/branding';
 import { authApi } from '@/api/endpoints';
 import { refreshAccessToken, tokenStore, branchSelection } from '@/api/client';
 import type { Business, Membership, Session, User } from '@/api/types';
@@ -15,6 +17,10 @@ interface AuthState {
   membership: Membership | null;
   entitlements: Entitlements | null;
   platformAdmin: boolean;
+  platform: { role: PlatformRole; permissions: PlatformPermission[] } | null;
+  branding: PublicBranding | null;
+  announcements: Announcement[];
+  support: PlatformSupport | null;
   refreshEntitlements(): Promise<void>;
   /** Restores the session on page load using the httpOnly refresh cookie. */
   bootstrap(): Promise<void>;
@@ -38,11 +44,16 @@ export const useAuth = create<AuthState>((set, get) => ({
   membership: null,
   entitlements: null,
   platformAdmin: false,
+  platform: null,
+  branding: null,
+  announcements: [],
+  support: null,
 
   async refreshEntitlements() {
     try {
       const me = await authApi.me();
-      set({ entitlements: me.entitlements ?? null, platformAdmin: !!me.platformAdmin });
+      applyBranding(me.branding);
+      set({ entitlements: me.entitlements ?? null, platformAdmin: !!me.platformAdmin, platform: me.platform ?? null, branding: me.branding ?? null, announcements: me.announcements ?? [], support: me.support ?? null });
     } catch {
       /* the next page load retries */
     }
@@ -75,7 +86,12 @@ export const useAuth = create<AuthState>((set, get) => ({
       business: session.business,
       membership: session.membership,
       ...(session.entitlements ? { entitlements: session.entitlements, platformAdmin: !!session.platformAdmin } : {}),
+      ...(session.branding !== undefined ? { branding: session.branding ?? null } : {}),
+      ...(session.platform !== undefined ? { platform: session.platform ?? null } : {}),
+      ...(session.announcements ? { announcements: session.announcements } : {}),
+      ...(session.support ? { support: session.support } : {}),
     });
+    if (session.branding !== undefined) applyBranding(session.branding);
   },
 
   patchUser(user) {
@@ -93,7 +109,8 @@ export const useAuth = create<AuthState>((set, get) => ({
     // The next person on this browser starts with all their branches, not this user's pick.
     branchSelection.set(null);
     setRegion({});
-    set({ status: 'anonymous', user: null, business: null, membership: null, entitlements: null, platformAdmin: false });
+    applyBranding(null);
+    set({ status: 'anonymous', user: null, business: null, membership: null, entitlements: null, platformAdmin: false, platform: null, branding: null, announcements: [] });
   },
 }));
 
@@ -111,4 +128,9 @@ export function useModule(module: Module): boolean {
 export function useCan(...perms: Permission[]): boolean {
   const granted = useAuth((s) => s.membership?.permissions);
   return !!granted && perms.every((p) => granted.includes(p));
+}
+
+/** UI hint only: whether the signed-in platform staff member holds a Control Center permission. */
+export function usePlatformCan(perm: PlatformPermission): boolean {
+  return useAuth((s) => !!s.platform?.permissions.includes(perm));
 }

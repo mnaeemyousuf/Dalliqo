@@ -7,6 +7,8 @@ import type { AuthContext, RequestMeta } from '../types/context';
 import { badRequest, forbidden, notFound, unauthorized } from '../utils/AppError';
 import { auditService } from './auditService';
 import { subscriptionService } from './subscriptionService';
+import { licenseService } from '../platform/licenseService';
+import { dayKey, usageService } from '../platform/usageService';
 
 const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 const view = (k: ApiKeyDoc) => ({
@@ -76,7 +78,12 @@ export const apiKeyService = {
     const userId = key.userId.toString();
     const [member, user] = await Promise.all([memberRepository.findActiveForAuth(businessId, key.memberId.toString(), userId), userRepository.findById(userId)]);
     if (!member || !user || user.status !== 'ACTIVE') throw denied();
+    await licenseService.assertTenantActive(businessId);
     await subscriptionService.assertModule({ businessId, userId }, 'api');
+    // Daily API quota of the plan / licence, then count this request.
+    await licenseService.assertQuota({ businessId, userId }, 'apiRequestsPerDay');
+    usageService.track(businessId, dayKey('api'));
+    usageService.request(businessId);
     if (!API_KEY_PATHS.some((p) => path === p || path.startsWith(`${p}/`))) throw forbidden(ERROR_CODES.FORBIDDEN, 'API keys cannot call this endpoint');
     const held = resolvePermissions(member.role, member.permissions);
     const restricted = member.role !== ROLES.OWNER && member.branchAccess === 'SELECTED';

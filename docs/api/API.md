@@ -196,3 +196,39 @@ the web and mobile user editors.
 ### Socket events
 `branch.created|updated`, `deal.created|updated|deleted`, `transaction.created|updated|deleted`, `agreement.created|updated|deleted`
 (web invalidates the matching queries; the app schedules a pull).
+
+## Platform (Control Center)
+
+All routes are also available under `/api/v1`. Staff only (`PLATFORM_ADMIN_EMAILS` or a `platformAdmins` row);
+each route checks the listed platform permission and writes the platform audit log.
+
+| Method & path | Permission | Purpose |
+| --- | --- | --- |
+| `GET /platform/me` | any staff | Own role and permissions |
+| `GET /platform/dashboard` | `platform:dashboard` | Tenants, subscriptions, users, estimated MRR, renewals in 14 days, busiest tenants, system |
+| `GET /platform/system` | `system:read` | Per-instance metrics: DB ping, requests, p95/p99, 5xx, event loop, memory |
+| `GET /platform/tenants?q&status&plan&page&limit` | `tenants:read` | Tenant list |
+| `GET /platform/tenants/:id` | `tenants:read` | Detail: effective licence, usage, 30-day requests, members, history, audit |
+| `POST /platform/tenants` | `tenants:manage` | Provision `{businessName, subdomain?, ownerName, ownerEmail, ownerMobile?, plan, status: TRIAL\|ACTIVE, trialDays?, currentPeriodEnd?, cycle?, branding?, sendInvite?}` → temporary password (once) |
+| `PATCH /platform/tenants/:id` | `tenants:manage` | Name, contact, currency, time zone, subdomain |
+| `POST /platform/tenants/:id/status` | `tenants:manage` (CLOSED: `tenants:delete`) | `{status: ACTIVE\|SUSPENDED\|CLOSED, reason?}`; non-active revokes sessions |
+| `POST /platform/tenants/:id/purge` | `tenants:delete` | `{confirmName}`; CLOSED tenants only; deletes all tenant data |
+| `PUT /platform/tenants/:id/branding` | `tenants:manage` | Branding fields |
+| `PUT /platform/tenants/:id/domain` · `POST …/domain/verify` | `tenants:manage` | Set custom domain / verify DNS TXT |
+| `PUT /platform/tenants/:id/license` | `billing:manage` | `{addModules, removeModules, limits, addOns, customPriceMonthly, note}` |
+| `PUT /platform/tenants/:id/subscription` | `billing:manage` | `{plan, status, cycle, currentPeriodEnd, trialEndsAt, amount, reference, note}` |
+| `PUT /platform/tenants/:id/flags/:key` | `flags:manage` | `{enabled: true\|false\|null}` (null = follow platform) |
+| `POST /platform/tenants/:id/users/:userId/reset-password` | `tenant-users:manage` | New temporary password, sessions ended |
+| `POST /platform/tenants/:id/members/:memberId/status` · `…/make-owner` | `tenant-users:manage` | Enable/disable member, transfer ownership |
+| `GET/POST /platform/plans`, `PUT/DELETE /platform/plans/:key` | read: dashboard; write: `billing:manage` | Plans CRUD (delete refused while tenants use it) |
+| `GET /platform/flags`, `PUT/DELETE /platform/flags/:key` | write: `flags:manage` | Feature flags |
+| `GET/POST /platform/announcements`, `PUT/DELETE /platform/announcements/:id` | write: `announcements:manage` | Announcements (target plans / tenants, time window) |
+| `GET/PUT /platform/settings` | write: `settings:manage` | Product name, support, sign-up plan and trial, sign-ups open, reminder days, maintenance message |
+| `GET/PUT /platform/staff` | `staff:manage` | Staff roles |
+| `GET /platform/audit?action&actor&businessId` | `audit:read` | Platform audit log |
+
+Tenant side (signed-in members): `GET /announcements`, `GET /branding`, `PUT /branding` (`business:manage`,
+white-label plans), `PUT /branding/domain`, `POST /branding/domain/verify`. Public:
+`GET /public/tenant` now includes `branding` (white-label only) and `platform` (product name, support,
+maintenance message). `GET /auth/me` now includes `platform`, `branding`, `announcements`, `support` and
+`entitlements.{planName, whiteLabel, features}`.

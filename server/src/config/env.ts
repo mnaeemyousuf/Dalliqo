@@ -13,6 +13,13 @@ const schema = z
     PORT: z.coerce.number().int().positive().default(4000),
     MONGO_URI: z.string().min(1, 'MONGO_URI is required'),
     MONGO_AUTO_INDEX: bool.default(true),
+    /** Connections per API instance (Atlas M10 allows 1,500 in total; keep instances × max below that). */
+    MONGO_MAX_POOL_SIZE: z.coerce.number().int().min(5).max(500).default(50),
+    MONGO_MIN_POOL_SIZE: z.coerce.number().int().min(0).max(100).default(2),
+    /** Where rate-limit counters for sign-in and public forms live: per instance (memory) or shared (mongo). */
+    RATE_LIMIT_STORE: z.enum(['memory', 'mongo']).default('memory'),
+    /** Socket.IO across several API instances: 'mongo' relays events through MongoDB (replica set required). */
+    SOCKET_ADAPTER: z.enum(['none', 'mongo']).default('none'),
 
     JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
     /** Used as the HMAC key for hashing opaque refresh / reset tokens at rest. */
@@ -62,6 +69,8 @@ const schema = z
     ANTHROPIC_API_KEY: optional,
     AI_MODEL: z.string().default('claude-opus-5-5'),
     /** Provider calls per business per calendar month. */
+    /** How long each instance caches plans, licences, flags and platform roles (changes reach every instance within this). */
+    PLATFORM_CACHE_MS: z.coerce.number().int().min(0).max(300_000).default(30_000),
     AI_MONTHLY_LIMIT: z.coerce.number().int().min(0).default(3000),
 
     WHATSAPP_ACCESS_TOKEN: optional,

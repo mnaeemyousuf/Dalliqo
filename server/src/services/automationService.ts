@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import { hasModule, type AutomationSettings } from '@recrm/shared';
+import { type AutomationSettings } from '@recrm/shared';
 import { logger } from '../config/logger';
 import { Agreement } from '../models/Agreement';
 import { Business, type BusinessDoc } from '../models/Business';
@@ -63,10 +63,9 @@ export const automationService = {
   async runForBusiness(b: Pick<BusinessDoc, '_id' | 'ownerUserId' | 'subscription'>, now = new Date()): Promise<number> {
     const businessId = b._id.toString();
     const ctx: TenantContext = { businessId, userId: b.ownerUserId.toString() };
-    const state = await subscriptionService.state(businessId);
     // Listing expiry is part of the listing lifecycle and runs on every plan.
     let raised = await this.expireListings(ctx, now);
-    if (!hasModule(state, 'automation')) return raised;
+    if (!(await subscriptionService.hasModule(businessId, 'automation'))) return raised;
     const rules = (await settingsService.get(ctx)).automation;
     const managers = await managerIds(businessId);
     const alerts: Alert[] = [

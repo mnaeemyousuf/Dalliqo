@@ -18,12 +18,20 @@ async function main() {
   process.env.JWT_REFRESH_SECRET ??= 'demo-only-refresh-secret-change-me-012345678';
   process.env.NODE_ENV ??= 'development';
   process.env.CORS_ORIGINS ??= 'http://localhost:5173';
+  // A separate platform-staff account opens the Control Center (super admin of this demo only).
+  process.env.PLATFORM_ADMIN_EMAILS ??= 'platform@demo.recrm.test';
 
   // Imported only after the environment is set, because config is read at import time.
   const { connectDatabase } = await import('../config/database');
   const { seed, DEMO } = await import('./seed');
   await connectDatabase();
   const counts = await seed();
+  const { runMigrations } = await import('../migrations');
+  await runMigrations();
+  const { authService } = await import('../services/authService');
+  await authService
+    .register({ fullName: 'Platform Admin', email: 'platform@demo.recrm.test', password: DEMO.password, businessName: 'Stateown HQ (demo)', mobileNumber: '03000000000' }, { clientType: 'web' })
+    .catch(() => undefined);
   console.log('\nDemo data:', counts);
   console.log(`Sign in at http://localhost:5173 (password ${DEMO.password}) as:`);
   console.log(`  owner    ${DEMO.ownerEmail}\n  member   ${DEMO.sonEmail}\n  manager  ${DEMO.managerEmail}`);

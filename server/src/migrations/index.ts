@@ -9,6 +9,7 @@ import { migrateRentals } from './006-rentals';
 import { migrateMarketing } from './007-marketing';
 import { migrateSubdomains } from './008-subdomains';
 import { migrateStakeholders } from './009-stakeholders';
+import { migratePlatform } from './010-platform';
 
 /** One row per migration run (history; every migration is also idempotent on its own). */
 const MigrationRun = model(
@@ -27,6 +28,7 @@ const MIGRATIONS: { name: string; run: () => Promise<unknown> }[] = [
   { name: '007-marketing', run: migrateMarketing },
   { name: '008-subdomains', run: migrateSubdomains },
   { name: '009-stakeholders', run: migrateStakeholders },
+  { name: '010-platform', run: migratePlatform },
 ];
 
 /**

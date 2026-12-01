@@ -6,6 +6,7 @@ import { logger } from './config/logger';
 import { startScheduler } from './jobs/scheduler';
 import { runMigrations } from './migrations';
 import { createSocketServer } from './sockets';
+import { usageService } from './platform/usageService';
 
 async function main(): Promise<void> {
   // Listen at once: some hosts (Hostinger) restart an app that has not called listen() within
@@ -40,6 +41,8 @@ async function main(): Promise<void> {
     stopJobs();
     io.close();
     httpServer.close(async () => {
+      await usageService.flush().catch(() => undefined);
+      usageService.stop();
       await disconnectDatabase();
       process.exit(0);
     });

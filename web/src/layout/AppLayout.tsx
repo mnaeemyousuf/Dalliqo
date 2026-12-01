@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import clsx from 'clsx';
 import { Bell, Building2, CalendarCheck, ChevronsLeft, CornerDownLeft, FileText, FolderOpen, Handshake, Home, LayoutDashboard, Languages, LogOut, Menu, Moon, Plus, Search, Settings, ShieldCheck, Sun, SunMoon, UserCog, UserPlus, Users, X, Sparkles, HandCoins, Wallet, FileSignature, CalendarPlus, HousePlus, KeyRound, CalendarRange, Megaphone, Bot, Building, Network, Wrench } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -84,6 +85,7 @@ function Sidebar() {
   const permissions = useAuth((s) => s.membership?.permissions ?? []);
   const entitlements = useAuth((s) => s.entitlements);
   const platformAdmin = useAuth((s) => s.platformAdmin);
+  const brandLogo = useAuth((s) => s.branding?.logoUrl ?? null);
   const business = useAuth((s) => s.business);
   const user = useAuth((s) => s.user);
   const role = useAuth((s) => s.membership?.role);
@@ -100,7 +102,7 @@ function Sidebar() {
       >
         <div className={clsx('flex h-16 items-center gap-2.5 px-4', collapsed && 'lg:justify-center lg:px-0')}>
           <Link to="/" className="flex min-w-0 items-center gap-2.5" title={business?.name ?? t('app.name')}>
-            <BrandLogo variant="mark" className="h-9 w-9 shrink-0 rounded-[10px] shadow-card" />
+            {brandLogo ? <img src={brandLogo} alt="" className="h-9 w-9 shrink-0 rounded-[10px] object-contain shadow-card" /> : <BrandLogo variant="mark" className="h-9 w-9 shrink-0 rounded-[10px] shadow-card" />}
             <span className={clsx('min-w-0', collapsed && 'lg:hidden')}>
               <span className="block truncate text-sm font-bold tracking-tight text-ink">{business?.name ?? t('app.name')}</span>
               <span className="block truncate text-2xs font-medium text-muted">{t('app.name')} · {t(`enums.role.${role ?? 'MEMBER'}`)}</span>
@@ -437,6 +439,7 @@ export function AppLayout() {
           <ErrorBoundary resetKey={location.pathname}>
             {/* Keyed by path so every page enters with the same soft rise. */}
             <div key={location.pathname} className="page-enter">
+              <AnnouncementBanner />
               <Outlet />
             </div>
           </ErrorBoundary>

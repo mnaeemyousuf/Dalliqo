@@ -14,6 +14,7 @@ import { apiLimiter } from './middleware/rateLimiters';
 import { resolveTenant } from './middleware/tenant';
 import { tenantService } from './services/tenantService';
 import apiRoutes from './routes';
+import { metrics } from './platform/metrics';
 
 // Built web app, served by this process when present (WEB_DIST overrides; default: the monorepo's web/dist).
 const WEB_DIST_CANDIDATES = [process.env.WEB_DIST, join(__dirname, '../../web/dist'), join(__dirname, '../../../web/dist')].filter(Boolean) as string[];
@@ -87,8 +88,10 @@ export function createApp(): Express {
   );
   app.use(cookieParser());
 
+  app.use(metrics.middleware);
   app.use(resolveTenant);
-  app.use('/api', apiLimiter, apiRoutes);
+  // /api/v1 is the versioned alias of the same API (integrations should pin it); /api stays for existing clients.
+  app.use(['/api/v1', '/api'], apiLimiter, apiRoutes);
 
   if (webDist) {
     // Hashed build assets are immutable; index.html is always revalidated so new deploys show up.

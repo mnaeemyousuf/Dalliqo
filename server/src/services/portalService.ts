@@ -1,3 +1,5 @@
+import { FEATURE_FLAGS as FF } from '@recrm/shared';
+import { flagService } from '../platform/flagService';
 import { createHash, randomBytes } from 'node:crypto';
 import type { Writable } from 'node:stream';
 import { Types } from 'mongoose';
@@ -357,6 +359,7 @@ export const portalService = {
   async reportMaintenance(token: string, input: { title: string; description?: string; category?: MaintenanceCategory; priority?: MaintenancePriority; leaseId?: string; unitId?: string; propertyId?: string }) {
     const { link, business, party } = await resolve(token);
     const bid = business._id;
+    await flagService.assertEnabled(String(bid), FF.PORTAL_MAINTENANCE, 'Repair requests are switched off');
     const ctx = systemAuth(business);
     const valid = (id?: string) => !!id && Types.ObjectId.isValid(id);
     let target: { propertyId?: string | null; leaseId?: string | null; projectUnitId?: string | null } | null = null;

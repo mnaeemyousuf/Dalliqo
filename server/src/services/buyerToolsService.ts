@@ -1,3 +1,5 @@
+import { FEATURE_FLAGS as FF } from '@recrm/shared';
+import { flagService } from '../platform/flagService';
 import { randomBytes } from 'node:crypto';
 import { Types } from 'mongoose';
 import { ERROR_CODES, approvalStanding, type ClientPurpose, type PropertyType } from '@recrm/shared';
@@ -82,6 +84,7 @@ export const buyerToolsService = {
   /* ───────────── Projects on the agency website ───────────── */
   async projects(slug: string) {
     const b = await siteBySlug(slug);
+    if (!(await flagService.isEnabled(String(b._id), FF.PUBLIC_PROJECTS))) return [];
     const list = await Project.find({ businessId: b._id, deletedAt: null, published: true }).sort({ updatedAt: -1 }).limit(50).lean<ProjectDoc[]>();
     return list.map((p) => {
       const pub = publicProject(p);
@@ -91,6 +94,7 @@ export const buyerToolsService = {
 
   async project(slug: string, projectSlug: string) {
     const b = await siteBySlug(slug);
+    await flagService.assertEnabled(String(b._id), FF.PUBLIC_PROJECTS, 'Project pages are switched off');
     const p = await Project.findOne({ businessId: b._id, deletedAt: null, published: true, slug: projectSlug.toLowerCase() }).lean<ProjectDoc>();
     if (!p) throw notFound(ERROR_CODES.NOT_FOUND, 'This project is not on the website');
     const availability = await ProjectUnit.aggregate<{ _id: string | null; available: number; from: number }>([
@@ -112,6 +116,7 @@ export const buyerToolsService = {
   ) {
     const b = await siteBySlug(slug);
     if (input.website) return { received: true };
+    if (input.alert) await flagService.assertEnabled(String(b._id), FF.BUYER_ALERTS, 'Listing alerts are switched off');
     if (input.alert && !input.email) throw badRequest(ERROR_CODES.VALIDATION_ERROR, 'Enter your e-mail to receive alerts');
     if (input.visitAt && new Date(input.visitAt).getTime() < Date.now() - 3_600_000) throw badRequest(ERROR_CODES.VALIDATION_ERROR, 'Choose a visit time in the future');
     let project: ProjectDoc | null = null;
@@ -178,6 +183,7 @@ export const buyerToolsService = {
         const b = await Business.findOne({ _id: c.businessId, status: 'ACTIVE', 'website.enabled': true }).lean<BusinessDoc>();
         const req = c.requirements?.find((r) => r.active && r.notes === 'From website alert') ?? c.requirements?.find((r) => r.active);
         if (!b || !req || !c.alerts) continue;
+        if (!(await flagService.isEnabled(String(b._id), FF.BUYER_ALERTS))) continue;
         const props = await Property.find(criteriaFilter(b, { purpose: req.purpose, propertyTypes: req.propertyTypes, societies: req.societies, minBudget: req.minBudget, maxBudget: req.maxBudget, bedroomsMin: req.bedroomsMin }, c.alerts.lastSentAt))
           .select('propertyId propertyType society block city askingPrice publicListing.headline')
           .sort({ 'publicListing.publishedAt': -1 })

@@ -1,3 +1,5 @@
+import { FEATURE_FLAGS as FF } from '@recrm/shared';
+import { flagService } from '../platform/flagService';
 import { createHash, randomBytes } from 'node:crypto';
 import { Types } from 'mongoose';
 import { DEFAULT_LEAD_PROTECTION_DAYS, ERROR_CODES, SOLD_UNIT_STATUSES, approvalStanding, type PartnerStatus } from '@recrm/shared';
@@ -93,6 +95,7 @@ async function resolvePortal(token: string): Promise<{ partner: ChannelPartnerDo
   if (partner.status !== 'ACTIVE') throw new AppError(410, ERROR_CODES.LINK_EXPIRED, 'This partner account is suspended. Contact the developer.');
   const business = await Business.findOne({ _id: partner.businessId, status: 'ACTIVE' }).lean<BusinessDoc>();
   if (!business) throw notFound(ERROR_CODES.NOT_FOUND, 'This link is not valid');
+  await flagService.assertEnabled(String(business._id), FF.PARTNER_PORTAL, 'Partner portals are switched off');
   await ChannelPartner.updateOne({ businessId: partner.businessId, _id: partner._id }, { $set: { portalLastOpenedAt: new Date() } });
   return { partner, business };
 }
@@ -190,6 +193,7 @@ export const partnerService = {
 
   /** Creates (or replaces) the partner's portal link. The token is returned once. */
   async createPortal(auth: AuthContext, id: string) {
+    await flagService.assertEnabled(auth.businessId, FF.PARTNER_PORTAL, 'Partner portals are switched off');
     const p = await partnerRepository.getById(auth, id, 'Partner not found');
     const token = randomBytes(32).toString('base64url');
     await ChannelPartner.updateOne({ businessId: auth.businessId, _id: p._id }, { $set: { portalTokenHash: sha(token), portalCreatedAt: new Date() }, $inc: { version: 1 } });

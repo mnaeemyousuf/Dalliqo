@@ -46,6 +46,10 @@ export function subdomainProblem(sub: string): string | null {
 const TTL_MS = 60_000;
 const cache = new Map<string, { tenant: Tenant | null; at: number }>();
 
+/** Verified custom domains → tenant (a white-label agency's own domain, e.g. crm.agency.pk). */
+let customHosts: { at: number; byHost: Map<string, Tenant> } = { at: 0, byHost: new Map() };
+const normHost = (host: string) => host.toLowerCase().replace(/:\d+$/, '').replace(/\.$/, '');
+
 export const tenantService = {
   /** True when the system is sold per subdomain. */
   enabled(): boolean {
@@ -79,6 +83,21 @@ export const tenantService = {
   forget(sub?: string | null): void {
     if (sub) cache.delete(sub);
     else cache.clear();
+    customHosts.at = 0;
+  },
+
+  /** Loads the verified custom domains (cached; a handful of rows even with many tenants). */
+  async refreshCustomHosts(force = false): Promise<Map<string, Tenant>> {
+    if (!force && Date.now() - customHosts.at < TTL_MS) return customHosts.byHost;
+    const rows = await Business.find({ 'customDomain.verifiedAt': { $ne: null }, status: 'ACTIVE' }).select('name subdomain customDomain').lean<{ _id: Types.ObjectId; name: string; subdomain?: string; customDomain: { host: string } }[]>();
+    customHosts = { at: Date.now(), byHost: new Map(rows.map((b) => [b.customDomain.host, { businessId: String(b._id), name: b.name, subdomain: b.subdomain ?? '' }])) };
+    return customHosts.byHost;
+  },
+
+  /** The agency whose verified custom domain this host is. */
+  async byCustomDomain(host: string | undefined): Promise<Tenant | null> {
+    if (!host) return null;
+    return (await this.refreshCustomHosts()).get(normHost(host)) ?? null;
   },
 
   /** The web address of an agency (its subdomain when subdomains are on, else the shared address). */
@@ -117,9 +136,11 @@ export const tenantService = {
   /** Origin check for CORS: any agency subdomain of the base domain (same scheme as APP_WEB_URL). */
   isTenantOrigin(origin: string): boolean {
     const base = env.TENANT_BASE_DOMAIN;
-    if (!base) return false;
     try {
       const u = new URL(origin);
+      // A verified custom domain (https only).
+      if (u.protocol === 'https:' && customHosts.byHost.has(u.hostname)) return true;
+      if (!base) return false;
       const proto = new URL(env.APP_WEB_URL).protocol;
       return u.protocol === proto && !u.port && (u.hostname === base || u.hostname.endsWith(`.${base}`));
     } catch {

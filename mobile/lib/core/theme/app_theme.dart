@@ -11,13 +11,13 @@ import 'brand_tokens.dart';
 class AppTheme {
   static const brand = Brand.primary600;
 
-  static ThemeData light(Locale locale) => _build(Brightness.light, locale);
-  static ThemeData dark(Locale locale) => _build(Brightness.dark, locale);
+  static ThemeData light(Locale locale, {Color? brand}) => _build(Brightness.light, locale, brand);
+  static ThemeData dark(Locale locale, {Color? brand}) => _build(Brightness.dark, locale, brand);
 
-  static ColorScheme scheme(Brightness brightness) {
+  static ColorScheme scheme(Brightness brightness, [Color? brand]) {
     final light = brightness == Brightness.light;
     final base = ColorScheme.fromSeed(seedColor: Brand.primary600, brightness: brightness);
-    return base.copyWith(
+    final scheme = base.copyWith(
       primary: light ? BrandLight.primary : BrandDark.primary,
       onPrimary: light ? BrandLight.onPrimary : BrandDark.onPrimary,
       primaryContainer: light ? BrandLight.primarySoft2 : BrandDark.primarySoft2,
@@ -40,6 +40,13 @@ class AppTheme {
       outlineVariant: light ? BrandLight.line : BrandDark.line,
       shadow: light ? const Color(0xFF0F172A) : Colors.black,
     );
+    if (brand == null) return scheme;
+    // White-label: the business's colour replaces the Stateown blue (both themes).
+    final primary = light ? brand : Color.lerp(brand, Colors.white, 0.35)!;
+    final onPrimary = primary.computeLuminance() > 0.45 ? const Color(0xFF0F172A) : Colors.white;
+    final soft = light ? Color.lerp(brand, Colors.white, 0.86)! : Color.lerp(brand, Colors.black, 0.62)!;
+    final softInk = light ? Color.lerp(brand, Colors.black, 0.35)! : Color.lerp(brand, Colors.white, 0.6)!;
+    return scheme.copyWith(primary: primary, onPrimary: onPrimary, primaryContainer: soft, onPrimaryContainer: softInk, secondaryContainer: soft, onSecondaryContainer: softInk);
   }
 
   /// Soft, layered elevation used by cards and floating surfaces.
@@ -68,8 +75,8 @@ class AppTheme {
         labelSmall: t.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 0.6, color: muted),
       );
 
-  static ThemeData _build(Brightness brightness, Locale locale) {
-    final scheme = AppTheme.scheme(brightness);
+  static ThemeData _build(Brightness brightness, Locale locale, [Color? brand]) {
+    final scheme = AppTheme.scheme(brightness, brand);
     final light = brightness == Brightness.light;
     final urdu = locale.languageCode == 'ur';
     final ink = light ? BrandLight.ink : BrandDark.ink;

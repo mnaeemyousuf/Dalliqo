@@ -128,14 +128,15 @@ class _CrmAppState extends ConsumerState<CrmApp> with WidgetsBindingObserver {
       }
     });
     final prefs = ref.watch(prefsProvider);
+    final brand = ref.watch(authProvider.select((a) => a.brandColor));
     return MaterialApp.router(
       title: Brand.name,
       debugShowCheckedModeBanner: false,
       routerConfig: ref.watch(routerProvider),
       locale: prefs.locale,
       themeMode: prefs.theme,
-      theme: AppTheme.light(prefs.locale),
-      darkTheme: AppTheme.dark(prefs.locale),
+      theme: AppTheme.light(prefs.locale, brand: brand),
+      darkTheme: AppTheme.dark(prefs.locale, brand: brand),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,

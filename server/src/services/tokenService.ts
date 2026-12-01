@@ -1,9 +1,14 @@
+import { createSecretKey } from 'node:crypto';
 import jwt, { type JwtPayload } from 'jsonwebtoken';
 import { ERROR_CODES } from '@recrm/shared';
 import { env } from '../config/env';
 import { unauthorized } from '../utils/AppError';
 import { hashToken, randomToken } from '../utils/crypto';
 import { JWT_AUDIENCE as AUDIENCE, JWT_ISSUER as ISSUER } from '../constants';
+
+// A KeyObject made once: given a plain string, jsonwebtoken first tries (and fails) to parse it as a
+// public key on every call, which throws and builds a stack trace — the costliest step of a request.
+const accessKey = createSecretKey(Buffer.from(env.JWT_SECRET));
 
 
 export interface AccessClaims {
@@ -17,7 +22,7 @@ export const tokenService = {
   accessTtlSeconds: env.JWT_ACCESS_TTL_SECONDS,
 
   signAccessToken(claims: AccessClaims): string {
-    return jwt.sign({ bid: claims.bid, mid: claims.mid, sid: claims.sid }, env.JWT_SECRET, {
+    return jwt.sign({ bid: claims.bid, mid: claims.mid, sid: claims.sid }, accessKey, {
       algorithm: 'HS256',
       subject: claims.sub,
       issuer: ISSUER,
@@ -29,7 +34,7 @@ export const tokenService = {
   verifyAccessToken(token: string): AccessClaims {
     let payload: JwtPayload;
     try {
-      payload = jwt.verify(token, env.JWT_SECRET, {
+      payload = jwt.verify(token, accessKey, {
         algorithms: ['HS256'],
         issuer: ISSUER,
         audience: AUDIENCE,
