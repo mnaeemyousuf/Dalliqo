@@ -232,3 +232,18 @@ white-label plans), `PUT /branding/domain`, `POST /branding/domain/verify`. Publ
 `GET /public/tenant` now includes `branding` (white-label only) and `platform` (product name, support,
 maintenance message). `GET /auth/me` now includes `platform`, `branding`, `announcements`, `support` and
 `entitlements.{planName, whiteLabel, features}`.
+
+## v3.1 operating modules
+
+All under `/api/v1` too. Permissions in brackets; module gating per [PERMISSION_ARCHITECTURE](../architecture/PERMISSION_ARCHITECTURE.md).
+
+| Area | Endpoints |
+| --- | --- |
+| Tasks (every member) | `GET/POST /tasks` (scope=mine|created|all, overdue, linkType+linkId), `GET /tasks/summary`, `GET/PATCH/DELETE /tasks/:id`, `POST /tasks/:id/complete` |
+| Action plans | `GET /task-templates`, `POST/PUT/DELETE /task-templates[/:id]` [settings:manage], `POST /task-templates/:id/apply` |
+| Approvals | `GET/POST /approvals` (scope=to_decide|mine|all), `GET /approvals/pending-count`, `GET/PUT /approvals/policies` [settings:manage], `GET /approvals/:id`, `POST /approvals/:id/decide` [approvals:decide], `POST /approvals/:id/cancel` |
+| Construction (module projects) | `GET/POST/PATCH /contractors`, `GET/POST /site-reports`, `PATCH /site-reports/:id`, `GET/POST /change-orders`, `POST /change-orders/:id/submit|complete`, `GET /construction/:projectId/summary` [construction:read/manage] |
+| Portfolio (module portfolio) | `GET/POST /portfolio`, `GET/PATCH/DELETE /portfolio/:id`, `POST /portfolio/:id/valuations`, `POST /portfolio/:id/entries`, `DELETE /portfolio/:id/entries/:entryId` [portfolio:read/manage] |
+| Association (module association) | `GET/PUT /association/settings`, `GET /association/summary`, `GET/POST /association/members`, `GET/PATCH /association/members/:id`, `POST …/activate|status|renew`, `POST /association/dues/:id/pay`, events (`/association/events`, registrations, check-in), committees, complaints [association:read/manage]; public: `GET /public/sites/:slug/members`, `POST /public/sites/:slug/membership-applications` (rate limited) |
+| Webhooks (module api) | `GET/POST /webhooks`, `GET /webhooks/events`, `PATCH/DELETE /webhooks/:id`, `GET /webhooks/:id/deliveries`, `POST /webhooks/:id/test` [settings:manage]. Headers: `X-Stateown-Event`, `X-Stateown-Delivery`, `X-Stateown-Timestamp`, `X-Stateown-Signature: sha256=HMAC(secret, timestamp + "." + body)` |
+| Role templates | `GET/POST /role-templates`, `PUT/DELETE /role-templates/:id`, `POST /role-templates/:id/apply` [members:manage] |

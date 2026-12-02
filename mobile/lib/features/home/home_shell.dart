@@ -182,6 +182,8 @@ class MoreScreen extends ConsumerWidget {
           tile(Icons.notifications_rounded, const Color(0xFFE11D48), context.t('nav.notifications'), '/notifications'),
         ], 2),
         group(context.t('mobile.ui.business'), [
+          tile(Icons.task_alt_rounded, const Color(0xFF2563EB), context.t('nav.tasks'), '/tasks'),
+          tile(Icons.verified_rounded, const Color(0xFFD97706), context.t('nav.approvals'), '/approvals'),
           if (auth.can('deals:read')) tile(Icons.handshake_rounded, const Color(0xFF7C3AED), context.t('nav.deals'), '/deals'),
           if (auth.can('agreements:read')) tile(Icons.description_rounded, const Color(0xFF4F46E5), context.t('nav.agreements'), '/agreements'),
           if (auth.can('projects:read')) tile(Icons.apartment_rounded, const Color(0xFF0284C7), context.t('nav.projects'), '/projects'),

@@ -11,6 +11,7 @@ import { BranchAccessEditor, BranchSettings, useBranchName } from '@/components/
 import { Badge, Button, Card, Checkbox, ConfirmDialog, EmptyState, ErrorState, Input, Modal, PageHeader, PageLoader, Pagination, Select, Tabs, Avatar } from '@/components/ui';
 import { AutomationSettings, SubscriptionSettings } from '@/pages/Phase3Pages';
 import { TenantBrandingSettings } from '@/pages/PlatformPages';
+import { ApprovalPoliciesCard, RolesCard, TaskTemplatesCard, WebhooksCard } from '@/pages/OperationsPages';
 import { formatDate, relativeTime } from '@/lib/format';
 import { useEnumOptions, useOnError, useUrlState } from '@/lib/hooks';
 import { EmailNotificationsSetting } from '@/pages/MarketingPages';
@@ -147,6 +148,7 @@ export function UsersPage() {
           );
         })}
       </div>
+      {canManage && <div className="mt-6"><RolesCard /></div>}
 
       <Modal open={adding} onClose={() => setAdding(false)} title={t('user.add')} size="lg" footer={<Button loading={create.isPending} onClick={() => create.mutate()}>{t('common.save')}</Button>}>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -301,7 +303,7 @@ export function AuditPage() {
 
 /* ═════════════ Settings ═════════════ */
 
-type SettingsTab = 'profile' | 'business' | 'branches' | 'categories' | 'matching' | 'automation' | 'subscription' | 'branding' | 'security' | 'appearance' | 'about';
+type SettingsTab = 'profile' | 'business' | 'branches' | 'categories' | 'matching' | 'automation' | 'subscription' | 'branding' | 'workflow' | 'security' | 'appearance' | 'about';
 
 function ProfileSettings() {
   const { t } = useTranslation();
@@ -518,7 +520,7 @@ export function SettingsPage() {
       <Tabs<SettingsTab>
         value={tab}
         onChange={setTab}
-        tabs={(['profile', 'business', 'branches', 'categories', 'matching', 'automation', 'subscription', 'branding', 'security', 'appearance', 'about'] as const).map((v) => ({ value: v, label: t(`settings.${v}`) }))}
+        tabs={(['profile', 'business', 'branches', 'categories', 'matching', 'automation', 'subscription', 'branding', 'workflow', 'security', 'appearance', 'about'] as const).map((v) => ({ value: v, label: t(`settings.${v}`) }))}
       />
       <div className="mt-4">
         {tab === 'profile' && (
@@ -540,10 +542,17 @@ export function SettingsPage() {
         {tab === 'automation' && <AutomationTab />}
         {tab === 'subscription' && <SubscriptionSettings />}
         {tab === 'branding' && <TenantBrandingSettings />}
+        {tab === 'workflow' && (
+          <div className="space-y-4">
+            <ApprovalPoliciesCard />
+            <TaskTemplatesCard />
+          </div>
+        )}
         {tab === 'security' && (
           <div className="space-y-4">
             <SecuritySettings />
             <ApiKeysCard />
+            <WebhooksCard />
             <RetentionCard />
           </div>
         )}

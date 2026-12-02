@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import clsx from 'clsx';
-import { Bell, Building2, CalendarCheck, ChevronsLeft, CornerDownLeft, FileText, FolderOpen, Handshake, Home, LayoutDashboard, Languages, LogOut, Menu, Moon, Plus, Search, Settings, ShieldCheck, Sun, SunMoon, UserCog, UserPlus, Users, X, Sparkles, HandCoins, Wallet, FileSignature, CalendarPlus, HousePlus, KeyRound, CalendarRange, Megaphone, Bot, Building, Network, Wrench } from 'lucide-react';
+import { Bell, Building2, CalendarCheck, ChevronsLeft, CornerDownLeft, FileText, FolderOpen, Handshake, Home, LayoutDashboard, Languages, LogOut, Menu, Moon, Plus, Search, Settings, ShieldCheck, Sun, SunMoon, UserCog, UserPlus, Users, X, Sparkles, HandCoins, Wallet, FileSignature, CalendarPlus, HousePlus, KeyRound, CalendarRange, Megaphone, Bot, Building, Network, Wrench, ListChecks, BadgeCheck, HardHat, PieChart, Landmark } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -37,6 +37,8 @@ function useNav(): { label: string; items: NavItem[] }[] {
         { to: '/', label: t('nav.dashboard'), icon: <LayoutDashboard className={i} /> },
         { to: '/assistant', label: t('nav.assistant'), icon: <Bot className={i} />, module: 'ai' },
         { to: '/my-day', label: t('nav.myDay'), icon: <Sparkles className={i} /> },
+        { to: '/tasks', label: t('nav.tasks'), icon: <ListChecks className={i} /> },
+        { to: '/approvals', label: t('nav.approvals'), icon: <BadgeCheck className={i} /> },
       ],
     },
     {
@@ -56,11 +58,14 @@ function useNav(): { label: string; items: NavItem[] }[] {
         { to: '/deals', label: t('nav.deals'), icon: <HandCoins className={i} />, perm: PERMISSIONS.DEALS_READ, module: 'deals' },
         { to: '/agreements', label: t('nav.agreements'), icon: <FileSignature className={i} />, perm: PERMISSIONS.AGREEMENTS_READ, module: 'agreements' },
         { to: '/projects', label: t('nav.projects'), icon: <Building className={i} />, perm: PERMISSIONS.PROJECTS_READ, module: 'projects' },
+        { to: '/construction', label: t('nav.construction'), icon: <HardHat className={i} />, perm: PERMISSIONS.CONSTRUCTION_READ, module: 'projects' },
         { to: '/partners', label: t('nav.partners'), icon: <Network className={i} />, perm: PERMISSIONS.PARTNERS_MANAGE, module: 'projects' },
         { to: '/leases', label: t('nav.rentals'), icon: <KeyRound className={i} />, perm: PERMISSIONS.RENTALS_READ, module: 'rentals' },
         { to: '/maintenance', label: t('nav.maintenance'), icon: <Wrench className={i} />, perm: PERMISSIONS.MAINTENANCE_READ, module: 'rentals' },
         { to: '/installments', label: t('nav.installments'), icon: <CalendarRange className={i} />, perm: PERMISSIONS.FINANCE_READ, module: 'finance' },
         { to: '/finance', label: t('nav.finance'), icon: <Wallet className={i} />, perm: PERMISSIONS.FINANCE_READ, module: 'finance' },
+        { to: '/portfolio', label: t('nav.portfolio'), icon: <PieChart className={i} />, perm: PERMISSIONS.PORTFOLIO_READ, module: 'portfolio' },
+        { to: '/association', label: t('nav.association'), icon: <Landmark className={i} />, perm: PERMISSIONS.ASSOCIATION_READ, module: 'association' },
         { to: '/marketing', label: t('nav.marketing'), icon: <Megaphone className={i} />, perm: PERMISSIONS.CLIENTS_READ },
         { to: '/documents', label: t('nav.documents'), icon: <FolderOpen className={i} />, perm: PERMISSIONS.DOCUMENTS_READ },
         { to: '/reports', label: t('nav.reports'), icon: <FileText className={i} />, perm: PERMISSIONS.REPORTS_READ, module: 'reports' },

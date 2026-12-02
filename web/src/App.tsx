@@ -42,6 +42,12 @@ const NotificationsPage = page(admin, 'NotificationsPage');
 const AuditPage = page(admin, 'AuditPage');
 const SettingsPage = page(admin, 'SettingsPage');
 const ControlCenterPage = page(() => import('@/pages/PlatformPages'), 'ControlCenterPage');
+const ops = () => import('@/pages/OperationsPages');
+const TasksPage = page(ops, 'TasksPage');
+const ApprovalsPage = page(ops, 'ApprovalsPage');
+const ConstructionPage = page(ops, 'ConstructionPage');
+const PortfolioPage = page(ops, 'PortfolioPage');
+const AssociationPage = page(ops, 'AssociationPage');
 const TenantDetailPage = page(() => import('@/pages/PlatformPages'), 'TenantDetailPage');
 const VerificationsPage = page(() => import('@/pages/Phase4Pages'), 'VerificationsPage');
 const rentals = () => import('@/pages/RentalPages');
@@ -138,6 +144,11 @@ export function AppRoutes() {
         <Route path="audit" element={<AuditPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="platform" element={<ControlCenterPage />} />
+        <Route path="tasks" element={<TasksPage />} />
+        <Route path="approvals" element={<ApprovalsPage />} />
+        <Route path="construction" element={<ConstructionPage />} />
+        <Route path="portfolio" element={<PortfolioPage />} />
+        <Route path="association" element={<AssociationPage />} />
         <Route path="platform/tenants/:id" element={<TenantDetailPage />} />
         <Route path="verifications" element={<VerificationsPage />} />
         <Route path="leases" element={<RentalsPage />} />

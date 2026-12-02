@@ -1,3 +1,4 @@
+import { approvalApi, taskApi } from '@/api/ops';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -32,10 +33,42 @@ function Answer({ text }: { text: string }) {
 
 /* ═════════════ Assistant page ═════════════ */
 
-type Proposal = { kind: 'FOLLOW_UP'; clientId: string; clientName: string; type: string; dueAt: string; notes: string } | { kind: 'NOTE'; clientId: string; clientName: string; content: string };
+type Proposal =
+  | { kind: 'FOLLOW_UP'; clientId: string; clientName: string; type: string; dueAt: string; notes: string }
+  | { kind: 'NOTE'; clientId: string; clientName: string; content: string }
+  | { kind: 'TASK'; title: string; dueAt: string | null; priority: string; assigneeId: string | null; clientId: string | null; clientName: string | null }
+  | { kind: 'APPROVAL'; approvalKind: string; title: string; description: string; amount: number | null };
 type Turn = { role: 'user' | 'assistant'; content: string; tools?: string[]; proposals?: Proposal[] };
 
+/** Task / approval suggestions: nothing is saved or sent until the user confirms. */
+function WorkProposalCard({ p }: { p: Extract<Proposal, { kind: 'TASK' | 'APPROVAL' }> }) {
+  const { t } = useTranslation();
+  const onError = useOnError();
+  const qc = useQueryClient();
+  const save = useMutation({
+    mutationFn: (): Promise<unknown> =>
+      p.kind === 'TASK'
+        ? taskApi.create({ title: p.title, dueAt: p.dueAt, priority: p.priority, assigneeId: p.assigneeId ?? undefined, link: p.clientId ? { type: 'client', id: p.clientId, label: p.clientName } : undefined })
+        : approvalApi.create({ kind: p.approvalKind, title: p.title, description: p.description || null, amount: p.amount }),
+    onSuccess: () => (toast.success(t('ai.saved')), void qc.invalidateQueries({ queryKey: [p.kind === 'TASK' ? 'tasks' : 'approvals'] })),
+    onError,
+  });
+  return (
+    <div className="mt-2 rounded-lg border border-line bg-surface p-3 text-sm">
+      <p className="text-2xs font-semibold uppercase tracking-wider text-muted">{p.kind === 'TASK' ? t('ops.ai.task') : t('ops.ai.approval')}{p.kind === 'TASK' && p.clientName ? ` · ${p.clientName}` : ''}</p>
+      <p className="mt-1 font-medium">{p.title}</p>
+      {p.kind === 'TASK' ? <p className="text-xs text-muted">{t(`ops.priority.${p.priority}`, p.priority)}{p.dueAt ? <> · <span className="ltr-nums">{formatDate(p.dueAt, true)}</span></> : ''}</p> : <p className="text-xs text-muted">{t(`ops.approvalKind.${p.approvalKind}`, p.approvalKind)}{p.amount != null ? ` · ${p.amount.toLocaleString()}` : ''}{p.description ? ` — ${p.description}` : ''}</p>}
+      <div className="mt-2">{save.isSuccess ? <Badge color="green">{t('ai.saved')}</Badge> : <Button size="sm" loading={save.isPending} onClick={() => save.mutate()}>{t('ai.confirm')}</Button>}</div>
+    </div>
+  );
+}
+
 function ProposalCard({ p }: { p: Proposal }) {
+  if (p.kind === 'TASK' || p.kind === 'APPROVAL') return <WorkProposalCard p={p} />;
+  return <ClientProposalCard p={p} />;
+}
+
+function ClientProposalCard({ p }: { p: Extract<Proposal, { kind: 'FOLLOW_UP' | 'NOTE' }> }) {
   const { t } = useTranslation();
   const onError = useOnError();
   const qc = useQueryClient();
