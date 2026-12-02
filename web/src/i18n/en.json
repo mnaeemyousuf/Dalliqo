@@ -3705,6 +3705,12 @@
     "actionPrefix": "Action (e.g. tenant.)",
     "actorEmail": "Staff e-mail",
     "brandingLocked": "Custom branding is part of the white-label plans",
-    "brandingLockedHint": "Your own logo, colours, sign-in page and domain. Ask us to upgrade your plan."
+    "brandingLockedHint": "Your own logo, colours, sign-in page and domain. Ask us to upgrade your plan.",
+    "mobileApp": "Mobile app versions",
+    "minBuild": "Minimum build",
+    "minBuildHint": "Older apps must update before signing in",
+    "latestBuild": "Latest build",
+    "downloadUrl": "Download / store link (https)",
+    "releaseNotes": "What’s new"
   }
 }

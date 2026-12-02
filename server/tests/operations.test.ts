@@ -273,3 +273,24 @@ describe('AI assistant operating tools', () => {
     }
   });
 });
+
+describe('mobile support endpoints', () => {
+  it('accepts site photos (images only) and publishes the app version policy', async () => {
+    const owner = await registerOwner(app);
+    const pid = await project(owner, 'Photo Tower');
+    const rep = (await request(app).post('/api/site-reports').set(auth(owner)).send({ projectId: pid, date: new Date().toISOString().slice(0, 10), workDone: 'Brickwork level 2' }).expect(201)).body.data;
+    // Minimal valid JPEG header bytes.
+    const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(200, 1)]);
+    const up = await request(app).post(`/api/site-reports/${rep._id}/photos`).set(auth(owner)).attach('files', jpeg, { filename: 'site.jpg', contentType: 'image/jpeg' }).expect(200);
+    expect(up.body.data.photoUrls).toHaveLength(1);
+    expect(up.body.data.photoUrls[0]).toMatch(/\/site\/[0-9a-f-]+\.jpg$/);
+    const html = Buffer.from('<html><script>alert(1)</script></html>');
+    await request(app).post(`/api/site-reports/${rep._id}/photos`).set(auth(owner)).attach('files', html, { filename: 'x.jpg', contentType: 'image/jpeg' }).expect(400);
+
+    const v0 = (await request(app).get('/api/public/app-version').expect(200)).body.data;
+    expect(v0).toMatchObject({ minBuild: 0, latestBuild: 0 });
+    const { PlatformSettings } = await import('../src/platform/models');
+    await PlatformSettings.updateOne({ _id: 'global' }, { $set: { mobileMinBuild: 24, mobileLatestBuild: 26, mobileDownloadUrl: 'https://example.com/app.apk' } }, { upsert: true });
+    expect((await request(app).get('/api/public/app-version').expect(200)).body.data).toMatchObject({ minBuild: 24, latestBuild: 26, downloadUrl: 'https://example.com/app.apk' });
+  });
+});

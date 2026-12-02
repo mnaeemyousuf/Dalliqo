@@ -1,4 +1,9 @@
+import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
+import multer from 'multer';
+import { env } from '../../config/env';
+import { storage } from '../../services/storage/storage';
+import { sniffFileType } from '../../utils/fileSniff';
 import { Schema, model, type Types } from 'mongoose';
 import { z } from 'zod';
 import { CHANGE_ORDER_STATUSES, CONTRACTOR_TRADES, ERROR_CODES, PERMISSIONS, WEATHER_CONDITIONS, type ChangeOrderStatus, type ContractorTrade, type WeatherCondition } from '@recrm/shared';
@@ -182,6 +187,21 @@ export const constructionService = {
       throw err;
     }
   },
+  /** Site photos straight from the phone camera: images only (sniffed), stored under the tenant's key. */
+  async addPhotos(auth: AuthContext, id: string, files: { buffer: Buffer; originalname: string }[]) {
+    const r = found(await SiteReport.findOne({ businessId: auth.businessId, _id: id }).lean(), 'Report');
+    if (!files.length) throw badRequest(ERROR_CODES.VALIDATION_ERROR, 'Choose at least one photo');
+    if (r.photoUrls.length + files.length > 30) throw badRequest(ERROR_CODES.VALIDATION_ERROR, 'A site report can hold up to 30 photos');
+    const urls: string[] = [];
+    for (const file of files) {
+      const t = sniffFileType(file.buffer);
+      if (!t || !t.mime.startsWith('image/')) throw badRequest(ERROR_CODES.INVALID_FILE, `Not a photo: ${file.originalname}`);
+      const stored = await storage().put(`${auth.businessId}/site/${randomUUID()}.${t.ext}`, file.buffer, { mimeType: t.mime, isPrivate: false, resourceType: 'image' });
+      if (stored.url) urls.push(stored.url);
+    }
+    return found(await SiteReport.findOneAndUpdate({ businessId: auth.businessId, _id: r._id }, { $push: { photoUrls: { $each: urls } }, $set: { updatedBy: oid(auth.userId) } }, { new: true }).lean(), 'Report');
+  },
+
   async updateReport(auth: AuthContext, id: string, input: Partial<SiteReportDoc> & { contractorIds?: string[] }) {
     if (input.contractorIds) await assertContractors(auth, input.contractorIds);
     const { contractorIds, date: _d, projectId: _p, ...rest } = input as Record<string, unknown>;
@@ -291,6 +311,8 @@ r.get('/site-reports', read, validate({ query: reportList }), h(async (req, res)
   paged(res, x.page, x.limit, await constructionService.listReports(authOf(req), x));
 }));
 r.post('/site-reports', manage, validate({ body: reportBody }), h(async (req, res) => sendSuccess(res, await constructionService.createReport(authOf(req), req.body as never), { status: 201, message: 'Site report saved' })));
+const photoUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: env.MAX_IMAGE_MB * 1024 * 1024, files: 10, fields: 5 } });
+r.post('/site-reports/:id/photos', manage, validate({ params: idParams }), photoUpload.array('files', 10), h(async (req, res) => sendSuccess(res, await constructionService.addPhotos(authOf(req), req.params.id, (req.files as { buffer: Buffer; originalname: string }[]) ?? []), { message: 'Photos added' })));
 r.patch('/site-reports/:id', manage, validate({ params: idParams, body: reportBody.omit({ projectId: true, date: true }).partial() }), h(async (req, res) => sendSuccess(res, await constructionService.updateReport(authOf(req), req.params.id, req.body as never))));
 
 r.get('/change-orders', read, validate({ query: z.object({ projectId: objectId.optional(), status: z.enum(CHANGE_ORDER_STATUSES).optional() }) }), h(async (req, res) => sendSuccess(res, await constructionService.listChangeOrders(authOf(req), req.query as never))));

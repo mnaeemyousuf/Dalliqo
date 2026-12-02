@@ -92,7 +92,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) => _AuthScaffold(
         title: context.t('auth.signInTitle'),
         subtitle: context.t('auth.signInSubtitle'),
-        footer: TextButton(onPressed: () => context.push('/register'), child: Text('${context.t('auth.noAccount')} ${context.t('auth.register')}')),
+        footer: Column(mainAxisSize: MainAxisSize.min, children: [
+          TextButton(onPressed: () => context.push('/register'), child: Text('${context.t('auth.noAccount')} ${context.t('auth.register')}')),
+          TextButton.icon(onPressed: () => context.push('/portal'), icon: const Icon(Icons.person_pin_circle_outlined), label: Text(context.t('portalApp.entry'))),
+        ]),
         child: AutofillGroup(
           child: Form(
             key: _form,

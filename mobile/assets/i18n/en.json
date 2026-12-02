@@ -123,7 +123,10 @@
     "partners": "Channel partners",
     "maintenance": "Maintenance",
     "tasks": "Tasks",
-    "approvals": "Approvals"
+    "approvals": "Approvals",
+    "construction": "Construction",
+    "portfolio": "Portfolio",
+    "association": "Association"
   },
   "topbar": {
     "searchPlaceholder": "Search clients, properties, owners…",
@@ -2287,7 +2290,10 @@
       "costImpact": "Cost impact (+/−)",
       "timeImpact": "Time impact (days)",
       "reason": "Reason",
-      "company": "Company"
+      "company": "Company",
+      "camera": "Camera",
+      "gallery": "Gallery",
+      "photosAdded": "Photos added"
     },
     "coStatus": {
       "DRAFT": "Draft",
@@ -3592,5 +3598,36 @@
     "rentPerMonth": "Rent / month",
     "vacant": "Vacant",
     "portfolioHint": "Value is the current asking price; yield is yearly rent divided by value."
+  },
+  "portalApp": {
+    "entry": "I am a customer — open my portal",
+    "title": "My portal",
+    "intro": "Paste the portal link your agency sent you (by WhatsApp, SMS or e-mail). It shows only your own bookings, payments, leases and requests.",
+    "link": "Portal link",
+    "open": "Open",
+    "invalid": "This does not look like a portal link",
+    "hello": "Hello {{name}}",
+    "message": "Message the agency",
+    "send": "Send",
+    "sent": "Sent — the agency has been told",
+    "maintenance": "Report a problem",
+    "problem": "What is the problem?",
+    "details": "Details",
+    "units": "My units",
+    "payments": "Payment schedules",
+    "outstanding": "Outstanding",
+    "overdue": "Overdue",
+    "leases": "My leases",
+    "month": "month",
+    "nextDue": "Next due",
+    "deals": "My deals",
+    "properties": "My properties",
+    "requests": "My requests"
+  },
+  "version": {
+    "required": "A newer version of the app is required to continue.",
+    "available": "A new version of the app is available.",
+    "update": "Update now",
+    "later": "Later"
   }
 }

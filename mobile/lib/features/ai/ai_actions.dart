@@ -9,7 +9,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/repositories.dart';
 import '../auth/auth_controller.dart';
 
-bool _hasAi(WidgetRef ref) => ((ref.watch(authProvider).business?['entitlements'] as Map?)?['modules'] as List?)?.contains('ai') ?? true;
+bool _hasAi(WidgetRef ref) => ref.watch(authProvider).hasModule('ai');
 
 /// Lead brief (online): summary, next step, risks and a WhatsApp message ready to send.
 class ClientBriefButton extends ConsumerWidget {

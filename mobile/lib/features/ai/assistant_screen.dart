@@ -62,7 +62,11 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   Future<void> _confirm(int key, Map<String, dynamic> p) async {
     final api = ref.read(onlineRepositoryProvider).api;
     try {
-      if (p['kind'] == 'NOTE') {
+      if (p['kind'] == 'TASK') {
+        await api.post<Map<String, dynamic>>('/tasks', {'title': p['title'], 'priority': p['priority'] ?? 'MEDIUM', if (p['dueAt'] != null) 'dueAt': p['dueAt'], if (p['assigneeId'] != null) 'assigneeId': p['assigneeId'], if (p['clientId'] != null) 'link': {'type': 'client', 'id': p['clientId'], 'label': p['clientName']}});
+      } else if (p['kind'] == 'APPROVAL') {
+        await api.post<Map<String, dynamic>>('/approvals', {'kind': p['approvalKind'], 'title': p['title'], if ((p['description'] as String?)?.isNotEmpty ?? false) 'description': p['description'], if (p['amount'] != null) 'amount': p['amount']});
+      } else if (p['kind'] == 'NOTE') {
         await api.post<Map<String, dynamic>>('/notes', {'entityType': 'client', 'entityId': p['clientId'], 'content': p['content']});
       } else {
         await api.post<Map<String, dynamic>>('/followups', {'uuid': const Uuid().v4(), 'clientId': p['clientId'], 'type': p['type'], 'dueAt': p['dueAt'], if ((p['notes'] as String?)?.isNotEmpty ?? false) 'notes': p['notes']});
@@ -111,14 +115,16 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                             Card(
                               margin: const EdgeInsets.only(top: 8),
                               child: ListTile(
-                                title: Text(p['kind'] == 'NOTE' ? l.t('ai.proposeNote') : l.t('ai.proposeFollowUp')),
-                                subtitle: Text(p['kind'] == 'NOTE'
+                                title: Text(switch (p['kind']) { 'NOTE' => l.t('ai.proposeNote'), 'TASK' => l.t('ops.ai.task'), 'APPROVAL' => l.t('ops.ai.approval'), _ => l.t('ai.proposeFollowUp') }),
+                                subtitle: Text(p['kind'] == 'TASK' || p['kind'] == 'APPROVAL'
+                                    ? '${p['title']}${p['dueAt'] != null ? ' · ${formatDate(parseDate(p['dueAt']), locale: l.locale.languageCode)}' : ''}${p['amount'] != null ? ' · ${p['amount']}' : ''}'
+                                    : p['kind'] == 'NOTE'
                                     ? '${p['clientName']}: ${p['content']}'
                                     : '${p['clientName']} · ${l.enumLabel('followUpType', p['type'] as String?)} · ${formatDate(parseDate(p['dueAt']), locale: l.locale.languageCode)}${(p['notes'] as String?)?.isNotEmpty ?? false ? ' — ${p['notes']}' : ''}'),
                                 trailing: _saved.contains(i * 100 + j)
                                     ? const Icon(Icons.check_circle, color: Colors.green)
                                     : FilledButton(onPressed: () => _confirm(i * 100 + j, p), child: Text(l.t('ai.confirm'))),
-                                onTap: () => context.push('/clients/${p['clientId']}'),
+                                onTap: p['clientId'] == null ? null : () => context.push('/clients/${p['clientId']}'),
                               ),
                             ),
                         ]),

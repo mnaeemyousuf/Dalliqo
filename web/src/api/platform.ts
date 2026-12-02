@@ -193,6 +193,10 @@ export interface PlatformSettings {
   signupsOpen: boolean;
   renewalReminderDays: number[];
   maintenanceMessage: string | null;
+  mobileMinBuild: number;
+  mobileLatestBuild: number;
+  mobileDownloadUrl: string | null;
+  mobileReleaseNotes: string | null;
 }
 
 export interface StaffRow {

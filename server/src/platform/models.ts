@@ -221,6 +221,11 @@ export interface PlatformSettingsDoc {
   renewalReminderDays: number[];
   /** Shown on the sign-in page of every tenant (planned maintenance etc.). */
   maintenanceMessage?: string | null;
+  /** Mobile app versions (build numbers): below min the app must update; below latest it offers to. */
+  mobileMinBuild: number;
+  mobileLatestBuild: number;
+  mobileDownloadUrl?: string | null;
+  mobileReleaseNotes?: string | null;
   updatedBy?: Types.ObjectId | null;
   updatedAt?: Date;
 }
@@ -235,6 +240,10 @@ const settingsSchema = new Schema<PlatformSettingsDoc>(
     signupsOpen: { type: Boolean, default: true },
     renewalReminderDays: { type: [Number], default: [7, 3, 1] },
     maintenanceMessage: { type: String, maxlength: 500, default: null },
+    mobileMinBuild: { type: Number, min: 0, default: 0 },
+    mobileLatestBuild: { type: Number, min: 0, default: 0 },
+    mobileDownloadUrl: { type: String, maxlength: 500, default: null },
+    mobileReleaseNotes: { type: String, maxlength: 1000, default: null },
     updatedBy: { type: Schema.Types.ObjectId, ref: 'User', default: null },
   },
   { timestamps: { createdAt: false, updatedAt: true }, versionKey: false },

@@ -192,6 +192,10 @@ const settingsSchema = z
     signupsOpen: z.boolean().optional(),
     renewalReminderDays: z.array(z.number().int().min(1).max(90)).max(5).optional(),
     maintenanceMessage: nullable(500),
+    mobileMinBuild: z.number().int().min(0).max(1_000_000).optional(),
+    mobileLatestBuild: z.number().int().min(0).max(1_000_000).optional(),
+    mobileDownloadUrl: z.string().trim().url().startsWith('https://').max(500).nullable().optional(),
+    mobileReleaseNotes: nullable(1000),
   })
   .strict();
 r.get('/settings', requirePlatform(PP.DASHBOARD), h(async (_req, res) => sendSuccess(res, await platformService.settings())));

@@ -30,6 +30,8 @@ import '../../features/more/marketing_screens.dart';
 import '../../features/more/record_tools.dart';
 import '../../features/more/reports_screens.dart';
 import '../../features/work/work_screens.dart';
+import '../../features/ops/ops_screens.dart';
+import '../../features/portal/portal_screens.dart';
 
 /// Bridges auth state to GoRouter so redirects re-run when it changes.
 class _AuthListenable extends ChangeNotifier {
@@ -55,6 +57,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final auth = ref.read(authProvider);
       final loc = state.uri.path;
+      // Customer portal links (buyers, sellers, tenants) work without a staff account.
+      if (loc.startsWith('/portal') && auth.status != AuthStatus.unknown) return null;
       const public = {'/login', '/register', '/forgot-password'};
       switch (auth.status) {
         case AuthStatus.unknown:
@@ -118,6 +122,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/partners/:id', builder: (_, s) => PartnerDetailScreen(id: s.pathParameters['id']!)),
       GoRoute(path: '/maintenance', builder: (_, _) => const MaintenanceScreen()),
       GoRoute(path: '/tasks', builder: (_, _) => const TasksScreen()),
+      GoRoute(path: '/construction', builder: (_, _) => const ConstructionScreen()),
+      GoRoute(path: '/portfolio', builder: (_, _) => const PortfolioScreen()),
+      GoRoute(path: '/association', builder: (_, _) => const AssociationScreen()),
+      GoRoute(path: '/portal', builder: (_, _) => const PortalEntryScreen()),
+      GoRoute(path: '/portal/:token', builder: (_, s) => PortalEntryScreen(token: s.pathParameters['token'])),
       GoRoute(path: '/approvals', builder: (_, _) => const ApprovalsScreen()),
       GoRoute(path: '/leases/:id', builder: (_, s) => LeaseDetailScreen(id: s.pathParameters['id']!)),
       GoRoute(path: '/installments', builder: (_, _) => const InstallmentsScreen()),

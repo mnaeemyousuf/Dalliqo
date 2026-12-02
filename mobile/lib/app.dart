@@ -15,6 +15,7 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/brand_tokens.dart';
 import 'features/auth/auth_controller.dart';
+import 'features/portal/portal_screens.dart';
 
 final Provider<PushService> pushServiceProvider = Provider<PushService>((ref) => PushService(
       ref.watch(apiClientProvider),
@@ -133,6 +134,7 @@ class _CrmAppState extends ConsumerState<CrmApp> with WidgetsBindingObserver {
       title: Brand.name,
       debugShowCheckedModeBanner: false,
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) => VersionGate(child: child ?? const SizedBox.shrink()),
       locale: prefs.locale,
       themeMode: prefs.theme,
       theme: AppTheme.light(prefs.locale, brand: brand),

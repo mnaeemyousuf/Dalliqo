@@ -963,7 +963,7 @@ function SettingsTab() {
 function SettingsForm({ initial, plans, canEdit, onError }: { initial: PlatformSettings; plans: Plan[]; canEdit: boolean; onError: (e: unknown) => void }) {
   const { t } = useTranslation();
   const qc = useQueryClient();
-  const [f, setF] = useState({ ...initial, supportEmail: initial.supportEmail ?? '', supportPhone: initial.supportPhone ?? '', maintenanceMessage: initial.maintenanceMessage ?? '', reminders: initial.renewalReminderDays.join(', ') });
+  const [f, setF] = useState({ ...initial, supportEmail: initial.supportEmail ?? '', supportPhone: initial.supportPhone ?? '', maintenanceMessage: initial.maintenanceMessage ?? '', reminders: initial.renewalReminderDays.join(', '), minBuild: String(initial.mobileMinBuild ?? 0), latestBuild: String(initial.mobileLatestBuild ?? 0), downloadUrl: initial.mobileDownloadUrl ?? '', releaseNotes: initial.mobileReleaseNotes ?? '' });
   const save = useMutation({
     mutationFn: () =>
       platformApi.saveSettings({
@@ -975,6 +975,10 @@ function SettingsForm({ initial, plans, canEdit, onError }: { initial: PlatformS
         signupsOpen: f.signupsOpen,
         renewalReminderDays: f.reminders.split(',').map((s) => Number(s.trim())).filter((n) => n > 0),
         maintenanceMessage: f.maintenanceMessage || null,
+        mobileMinBuild: Number(f.minBuild) || 0,
+        mobileLatestBuild: Number(f.latestBuild) || 0,
+        mobileDownloadUrl: f.downloadUrl || null,
+        mobileReleaseNotes: f.releaseNotes || null,
       }),
     onSuccess: () => { toast.success(t('common.saved')); void qc.invalidateQueries({ queryKey: ['cc', 'settings'] }); },
     onError,
@@ -990,6 +994,11 @@ function SettingsForm({ initial, plans, canEdit, onError }: { initial: PlatformS
         <Input label={t('cc.reminderDays')} dir="ltr" value={f.reminders} disabled={!canEdit} onChange={(e) => setF({ ...f, reminders: e.target.value })} hint="7, 3, 1" />
         <Textarea wrapperClassName="sm:col-span-2" rows={2} label={t('cc.maintenanceMessage')} value={f.maintenanceMessage} disabled={!canEdit} onChange={(e) => setF({ ...f, maintenanceMessage: e.target.value })} />
         <Switch label={t('cc.signupsOpen')} checked={f.signupsOpen} disabled={!canEdit} onChange={(v) => setF({ ...f, signupsOpen: v })} />
+        <p className="text-sm font-semibold sm:col-span-2">{t('cc.mobileApp')}</p>
+        <Input label={t('cc.minBuild')} type="number" min={0} value={f.minBuild} disabled={!canEdit} onChange={(e) => setF({ ...f, minBuild: e.target.value })} hint={t('cc.minBuildHint')} />
+        <Input label={t('cc.latestBuild')} type="number" min={0} value={f.latestBuild} disabled={!canEdit} onChange={(e) => setF({ ...f, latestBuild: e.target.value })} />
+        <Input wrapperClassName="sm:col-span-2" label={t('cc.downloadUrl')} dir="ltr" value={f.downloadUrl} disabled={!canEdit} onChange={(e) => setF({ ...f, downloadUrl: e.target.value })} />
+        <Textarea wrapperClassName="sm:col-span-2" rows={2} label={t('cc.releaseNotes')} value={f.releaseNotes} disabled={!canEdit} onChange={(e) => setF({ ...f, releaseNotes: e.target.value })} />
       </div>
       {canEdit && <Button className="mt-4" loading={save.isPending} onClick={() => save.mutate()}>{t('common.save')}</Button>}
     </Card>

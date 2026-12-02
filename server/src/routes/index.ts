@@ -18,6 +18,7 @@ import { platformRouter, tenantPlatformRouter } from '../platform/routes';
 import { tenantSide } from '../platform/tenantSide';
 import { metrics } from '../platform/metrics';
 import mongoose from 'mongoose';
+import { PlatformSettings } from '../platform/models';
 import { entitlementGuard, requireModule } from '../middleware/entitlements';
 import { apiKeyRoutes } from './apiKeyRoutes';
 import { marketingRoutes, publicRoutes } from './marketingRoutes';
@@ -70,6 +71,17 @@ api.get('/public/tenant', async (req, res, next) => {
         platform: support,
       },
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Mobile app version policy (public: the app checks it before sign-in).
+api.get('/public/app-version', async (_req, res, next) => {
+  try {
+    const s = await PlatformSettings.findById('global').select('mobileMinBuild mobileLatestBuild mobileDownloadUrl mobileReleaseNotes').lean();
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.json({ success: true, data: { minBuild: s?.mobileMinBuild ?? 0, latestBuild: s?.mobileLatestBuild ?? 0, downloadUrl: s?.mobileDownloadUrl ?? null, releaseNotes: s?.mobileReleaseNotes ?? null } });
   } catch (err) {
     next(err);
   }

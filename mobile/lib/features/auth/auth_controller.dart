@@ -18,6 +18,7 @@ class AuthState {
     this.membership,
     this.branding,
     this.announcements = const [],
+    this.modules,
   });
 
   final AuthStatus status;
@@ -30,6 +31,12 @@ class AuthState {
 
   /// Platform announcements for this business (shown on My Day).
   final List<Map<String, dynamic>> announcements;
+
+  /// Modules in the business's licence (null until /auth/me has loaded: then nothing is hidden).
+  final List<String>? modules;
+
+  /// Whether the plan includes a module. The server enforces it; this only keeps menus focused.
+  bool hasModule(String m) => modules == null || modules!.contains(m);
 
   String? get userId => user?['_id'] as String?;
   bool get mustChangePassword => user?['mustChangePassword'] == true;
@@ -47,6 +54,7 @@ class AuthState {
     Map<String, dynamic>? membership,
     Map<String, dynamic>? branding,
     List<Map<String, dynamic>>? announcements,
+    List<String>? modules,
   }) =>
       AuthState(
         status: status ?? this.status,
@@ -55,6 +63,7 @@ class AuthState {
         membership: membership ?? this.membership,
         branding: branding ?? this.branding,
         announcements: announcements ?? this.announcements,
+        modules: modules ?? this.modules,
       );
 }
 
@@ -120,6 +129,7 @@ class AuthController extends StateNotifier<AuthState> {
       business: Map<String, dynamic>.from(d['business'] as Map),
       membership: Map<String, dynamic>.from(d['membership'] as Map),
       branding: branding is Map ? Map<String, dynamic>.from(branding) : null,
+      modules: ((d['entitlements'] as Map?)?['modules'] as List?)?.map((e) => '$e').toList(),
       announcements: announcements is List ? announcements.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList() : null,
     );
   }
