@@ -15,6 +15,8 @@ export interface BusinessMemberDoc {
   /** ALL (default; every existing member) or SELECTED = only branchIds. Owners always see all. */
   branchAccess: BranchAccess;
   branchIds: Types.ObjectId[];
+  /** Tenant role template the permissions came from (edits to the template re-apply). */
+  roleTemplateId?: Types.ObjectId | null;
   status: MemberStatus;
   joinedAt: Date;
   createdBy: Types.ObjectId;
@@ -31,6 +33,7 @@ const memberSchema = new Schema<BusinessMemberDoc>(
     permissions: { type: [{ type: String, enum: ALL_PERMISSIONS }], default: [] },
     branchAccess: { type: String, enum: BRANCH_ACCESS, default: 'ALL' },
     branchIds: { type: [{ type: Schema.Types.ObjectId, ref: 'Branch' }], default: [] },
+    roleTemplateId: { type: Schema.Types.ObjectId, default: null },
     status: { type: String, enum: MEMBER_STATUSES, default: 'ACTIVE' },
     joinedAt: { type: Date, default: () => new Date() },
   },

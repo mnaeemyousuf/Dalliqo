@@ -56,7 +56,7 @@ describe('Mistral provider', () => {
     expect(sent[0].headers.Authorization).toBe('Bearer test-mistral-key');
     expect(sent[0].body.model).toBe(env.MISTRAL_MODEL);
     const tools = (sent[0].body.tools as { function: { name: string } }[]).map((t) => t.function.name);
-    expect(tools).toEqual(['search_clients', 'get_client']);
+    expect(tools).toEqual(['search_clients', 'get_client', 'my_tasks', 'propose_task', 'pending_approvals', 'propose_approval_request']);
     const toolMsg = (sent[1].body.messages as { role: string; tool_call_id?: string; content: string }[]).at(-1)!;
     expect(toolMsg).toMatchObject({ role: 'tool', tool_call_id: 'call_1' });
     expect(toolMsg.content).toContain('Hamza Riaz');

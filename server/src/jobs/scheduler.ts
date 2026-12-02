@@ -1,3 +1,6 @@
+import { taskService } from '../modules/work/service';
+import { webhookService } from '../modules/integrations/webhooks';
+import { associationService } from '../modules/association';
 import { licenseJobs } from '../platform/licenseJobs';
 import { projectService } from '../services/projectService';
 import { maintenanceService } from '../services/maintenanceService';
@@ -56,6 +59,9 @@ export const JOBS: Job[] = [
   { name: 'buyer-alerts', everyMs: 6 * 60 * 60_000, run: () => buyerToolsService.sendAlerts() },
   { name: 'license-expiry', everyMs: 60 * 60_000, run: () => licenseJobs.expire() },
   { name: 'license-reminders', everyMs: 6 * 60 * 60_000, run: () => licenseJobs.renewalReminders() },
+  { name: 'task-overdue', everyMs: 15 * 60_000, run: () => taskService.notifyOverdue() },
+  { name: 'webhook-retry', everyMs: 60_000, run: () => webhookService.retryDue() },
+  { name: 'association-lapse', everyMs: 6 * 60 * 60_000, run: () => associationService.lapseExpired() },
   { name: 'data-retention', everyMs: 24 * 60 * 60_000, run: () => retentionService.purgeAll() },
 ];
 

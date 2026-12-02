@@ -131,7 +131,7 @@ describe('AI layer', () => {
     expect(r.answer).toContain('Bilal Khan');
     expect(r.toolsUsed).toEqual(['search_clients']);
     const toolNames = (calls[0].tools ?? []).map((t) => (t as { name: string }).name);
-    expect(toolNames).toEqual(['search_clients', 'get_client']); // no deals, finance, properties, follow-ups
+    expect(toolNames).toEqual(['search_clients', 'get_client', 'my_tasks', 'propose_task', 'pending_approvals', 'propose_approval_request']); // no deals, finance, properties, follow-ups
     const toolResult = JSON.stringify(calls[1].messages.at(-1));
     expect(toolResult).toContain('Bilal Khan');
     expect((calls[0].system as { cache_control?: unknown }[])[0].cache_control).toEqual({ type: 'ephemeral' });

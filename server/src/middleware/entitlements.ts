@@ -10,6 +10,13 @@ import { unauthorized } from '../utils/AppError';
  */
 export const MODULE_PREFIXES: [string, Module][] = [
   ['/deals', 'deals'],
+  ['/contractors', 'projects'],
+  ['/site-reports', 'projects'],
+  ['/change-orders', 'projects'],
+  ['/construction', 'projects'],
+  ['/portfolio', 'portfolio'],
+  ['/association', 'association'],
+  ['/webhooks', 'api'],
   ['/leases', 'rentals'],
   ['/maintenance', 'rentals'],
   ['/vendors', 'rentals'],

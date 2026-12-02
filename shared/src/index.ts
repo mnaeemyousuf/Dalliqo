@@ -19,3 +19,4 @@ export * from './pipeline';
 export * from './apiKeys';
 export * from './projects';
 export * from './platform';
+export * from './ops';

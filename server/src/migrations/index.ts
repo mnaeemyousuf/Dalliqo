@@ -10,6 +10,7 @@ import { migrateMarketing } from './007-marketing';
 import { migrateSubdomains } from './008-subdomains';
 import { migrateStakeholders } from './009-stakeholders';
 import { migratePlatform } from './010-platform';
+import { migrateOperatingModules } from './011-operating-modules';
 
 /** One row per migration run (history; every migration is also idempotent on its own). */
 const MigrationRun = model(
@@ -29,6 +30,7 @@ const MIGRATIONS: { name: string; run: () => Promise<unknown> }[] = [
   { name: '008-subdomains', run: migrateSubdomains },
   { name: '009-stakeholders', run: migrateStakeholders },
   { name: '010-platform', run: migratePlatform },
+  { name: '011-operating-modules', run: migrateOperatingModules },
 ];
 
 /**

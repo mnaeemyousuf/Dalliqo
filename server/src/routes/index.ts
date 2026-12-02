@@ -23,6 +23,12 @@ import { apiKeyRoutes } from './apiKeyRoutes';
 import { marketingRoutes, publicRoutes } from './marketingRoutes';
 import { projectPublicRoutes, projectRoutes } from './projectRoutes';
 import { aiRoutes } from './aiRoutes';
+import { workRoutes } from '../modules/work/routes';
+import { constructionRoutes } from '../modules/construction';
+import { portfolioRoutes } from '../modules/portfolio';
+import { associationPublicRoutes, associationRoutes } from '../modules/association';
+import { webhookRoutes } from '../modules/integrations/webhooks';
+import { roleRoutes } from '../modules/roles';
 import { timingSafeEqual } from 'node:crypto';
 import { env } from '../config/env';
 import { runDueJobs } from '../jobs/scheduler';
@@ -90,6 +96,7 @@ api.use('/files', fileRoutes);
 // Agency websites, portals and provider webhooks (no sign-in; each route checks its own token / slug).
 api.use('/public', publicRoutes);
 api.use('/public', projectPublicRoutes);
+api.use('/public', associationPublicRoutes);
 
 // Everything below requires a signed-in user with a non-temporary password.
 // Each router enforces its own permissions; tenant scoping happens in repositories.
@@ -114,11 +121,20 @@ const CRM_PREFIXES = [
   '/verifications', '/saved-views', '/leases', '/installments', '/receipts',
   '/website', '/inquiries', '/campaigns', '/portal-links', '/portal-settings', '/whatsapp', '/ai', '/vouchers',
   '/projects', '/units', '/partners', '/partner-leads', '/maintenance', '/vendors',
+  // v3.1 modules (server/src/modules/*)
+  '/tasks', '/task-templates', '/approvals', '/contractors', '/site-reports', '/change-orders', '/construction',
+  '/portfolio', '/association', '/webhooks', '/role-templates',
 ];
 api.use(CRM_PREFIXES, ...secured, entitlementGuard);
 api.use(marketingRoutes);
 api.use(projectRoutes);
 api.use(aiRoutes);
+api.use(workRoutes);
+api.use(constructionRoutes);
+api.use(portfolioRoutes);
+api.use(associationRoutes);
+api.use(webhookRoutes);
+api.use(roleRoutes);
 api.use(crmRoutes);
 
 export default api;

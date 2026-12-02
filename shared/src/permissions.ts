@@ -102,6 +102,19 @@ export const PERMISSIONS = {
   BUSINESS_MANAGE: 'business:manage',
   SETTINGS_MANAGE: 'settings:manage',
   AUDIT_READ: 'audit:read',
+  /** See and reassign everyone's tasks (everyone sees and works their own). */
+  TASKS_READ_ALL: 'tasks:read_all',
+  /** Decide approval requests routed to this member (discounts, refunds, payouts, change orders…). */
+  APPROVALS_DECIDE: 'approvals:decide',
+  /** Construction: daily site reports, contractors, change orders. */
+  CONSTRUCTION_READ: 'construction:read',
+  CONSTRUCTION_MANAGE: 'construction:manage',
+  /** Investment portfolio: holdings, valuations, income and expenses. */
+  PORTFOLIO_READ: 'portfolio:read',
+  PORTFOLIO_MANAGE: 'portfolio:manage',
+  /** Association: members, dues, events, committees, complaints. */
+  ASSOCIATION_READ: 'association:read',
+  ASSOCIATION_MANAGE: 'association:manage',
 } as const;
 
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -114,6 +127,10 @@ export function isPermission(value: string): value is Permission {
 
 /** Grouping used by permission editors in the web and mobile UIs. */
 export const PERMISSION_GROUPS: Record<string, readonly Permission[]> = {
+  work: [PERMISSIONS.TASKS_READ_ALL, PERMISSIONS.APPROVALS_DECIDE],
+  construction: [PERMISSIONS.CONSTRUCTION_READ, PERMISSIONS.CONSTRUCTION_MANAGE],
+  portfolio: [PERMISSIONS.PORTFOLIO_READ, PERMISSIONS.PORTFOLIO_MANAGE],
+  association: [PERMISSIONS.ASSOCIATION_READ, PERMISSIONS.ASSOCIATION_MANAGE],
   clients: [PERMISSIONS.CLIENTS_READ, PERMISSIONS.CLIENTS_CREATE, PERMISSIONS.CLIENTS_UPDATE, PERMISSIONS.CLIENTS_DELETE],
   properties: [
     PERMISSIONS.PROPERTIES_READ,

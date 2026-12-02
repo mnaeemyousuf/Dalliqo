@@ -7,6 +7,7 @@ import { startScheduler } from './jobs/scheduler';
 import { runMigrations } from './migrations';
 import { createSocketServer } from './sockets';
 import { usageService } from './platform/usageService';
+import { startWebhookBridge } from './modules/integrations/webhooks';
 
 async function main(): Promise<void> {
   // Listen at once: some hosts (Hostinger) restart an app that has not called listen() within
@@ -25,6 +26,7 @@ async function main(): Promise<void> {
   await runMigrations();
 
   app = createApp();
+  startWebhookBridge();
   const io = createSocketServer(httpServer);
 
   const stopJobs = env.JOBS_ENABLED ? startScheduler() : () => undefined;

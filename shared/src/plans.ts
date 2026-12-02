@@ -3,7 +3,7 @@
  * (enforcement) and the apps (hiding modules a plan does not include).
  */
 
-export const MODULES = ['crm', 'matching', 'deals', 'reports', 'agreements', 'finance', 'branches', 'automation', 'marketing', 'rentals', 'projects', 'ai', 'api'] as const;
+export const MODULES = ['crm', 'matching', 'deals', 'reports', 'agreements', 'finance', 'branches', 'automation', 'marketing', 'rentals', 'projects', 'ai', 'api', 'portfolio', 'association'] as const;
 export type Module = (typeof MODULES)[number];
 
 /** The plans every installation starts with. Platform staff can add any number of others (stored in the database). */
