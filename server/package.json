@@ -15,7 +15,7 @@
     "migrate": "tsx src/scripts/migrate.ts",
     "premigrate": "cd ../shared && npm run build",
     "preseed": "cd ../shared && npm run build",
-    "demo": "tsx src/scripts/demo.ts",
+    "demo": "node --max-old-space-size=200 --import tsx src/scripts/demo.ts",
     "predemo": "cd ../shared && npm run build",
     "backup": "tsx src/scripts/backup.ts backup",
     "restore": "tsx src/scripts/backup.ts restore",

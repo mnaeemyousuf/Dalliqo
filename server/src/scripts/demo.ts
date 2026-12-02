@@ -10,7 +10,11 @@
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 
 async function main() {
-  const replSet = await MongoMemoryReplSet.create({ replSet: { count: 1, storageEngine: 'wiredTiger' } });
+  // Small WiredTiger cache: the free demo host has 512 MB for Node and mongod together.
+  const replSet = await MongoMemoryReplSet.create({
+    replSet: { count: 1, storageEngine: 'wiredTiger' },
+    instanceOpts: [{ args: ['--wiredTigerCacheSizeGB', '0.25'] }],
+  });
   process.env.MONGO_URI = replSet.getUri('recrm_demo');
   // `npm run demo --api-port=4100` when 4000 is busy.
   if (process.env.npm_config_api_port) process.env.PORT = process.env.npm_config_api_port;

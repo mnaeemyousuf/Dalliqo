@@ -6,6 +6,10 @@
  * gallery working through the normal upload pipeline.
  */
 import sharp from 'sharp';
+
+// The demo host is small (512 MB): no libvips cache, one thread.
+sharp.cache(false);
+sharp.concurrency(1);
 import type { PropertyType } from '@recrm/shared';
 
 const SKIES = [['#bfe3ff', '#f5fbff'], ['#ffd9b3', '#fff4e6'], ['#c7d2fe', '#eef2ff'], ['#a7f3d0', '#ecfdf5']] as const;
