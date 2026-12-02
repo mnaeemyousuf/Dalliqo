@@ -140,3 +140,50 @@ the demo platform account is `platform@demo.recrm.test` with the demo password.
 * The public demo resets on every restart (in-memory) and its platform account is shared by everyone who knows the
   demo password — a visitor can change demo data until the next restart.
 * Load figures are from a laptop; repeat `npm run loadtest` against staging on the target plan before launch.
+
+---
+
+# Addendum — v3.1 operating modules (2 December 2026)
+
+Deployed to **production on Hostinger (https://dalliqo.naiqlabs.com)** — the owner's chosen target from this cycle on
+(Render is no longer the deploy target). Commit `8bea81e`, Hostinger build `01a2353f` (completed in 1 m 9 s).
+
+## Delivered
+
+| Area | What |
+| --- | --- |
+| Product research | `docs/product/`: industry research (sourced), persona & workflow matrix (35+ personas), competitive feature analysis, master requirements (classified, prioritised, status), roadmap & tracker |
+| Work engine | Tasks (assign, due, priority, recurring, linked records, overdue reminders), action plans (task templates), approvals (policies by kind/amount, 1–3 distinct approvers, requester can't decide, idempotent requests, module callbacks) |
+| Construction | Daily site reports (one per project per day), contractors, change orders through approvals, project construction summary |
+| Investment portfolio | Holdings, ownership & partners, valuations, income/expense entries, transparent formulas, no forecast/guarantee language |
+| Associations | Public application form & member directory (consent-based, no phone numbers), verification/activation with member numbers, dues & renewals, lapse job, events with capacity, committees, complaints |
+| Integrations | Webhooks: HMAC-signed, retries with backoff, delivery log, test button, SSRF protection (https only, private/metadata addresses refused, re-checked at delivery) |
+| Roles | Tenant role templates; cannot exceed creator's rights; edits re-apply to members |
+| AI | Mistral provider; 10 new tools (tasks, approvals, overdue installments, unit availability, construction, portfolio, association, team); writes only as user-confirmed proposals; every tool call audited; prompt-injection rule |
+| Web | Tasks, Approvals, Construction, Portfolio, Association pages; Settings → Workflow; Security → Webhooks; Users → Roles; AI proposal cards for tasks/approvals |
+| Mobile | Tasks and Approvals screens (More menu) |
+| Data | Migration 011: grants new permissions from equivalent existing rights; adds portfolio/association modules to Enterprise & White-label (and portfolio to Business) |
+
+## Verified
+
+| Check | Result |
+| --- | --- |
+| Server tests | **354 passed**, 1 skipped (incl. `operations.test.ts` 8 scenarios, `mistral.test.ts`) |
+| Web tests | **49 passed** |
+| Security scripts on fresh local demo | 191 checks, **0 issues** |
+| Live: `/api/health`, `/api/v1/health`, `/api/health/ready` | 200, database up |
+| Live: new endpoints without a token (`/tasks`, `/approvals`, `/portfolio`, `/association`, `/construction`, `/role-templates`, `/webhooks`) | 401 (protected) |
+| Live: web routes `/tasks`, `/approvals`, `/construction`, `/portfolio`, `/association` | 200, served bundle matches the build |
+| Live: production cron | runs the new jobs (`task-overdue`, `webhook-retry`, `association-lapse`) |
+| Local end-to-end (browser) | all new pages render for the demo owner; settings Workflow tab loads |
+
+Not done by the agent: signing in on the production site (owner's accounts; the agent does not enter passwords on
+hosted sites). Mistral not exercised live (no key configured on Hostinger yet).
+
+## Remaining (owner)
+
+1. Add `AI_PROVIDER=mistral` and `MISTRAL_API_KEY` in Hostinger → Node.js → Environment variables (the agent does not
+   edit them: the API replaces the whole set and would wipe MONGO_URI/SMTP).
+2. Sign in and try: Settings → Workflow (approval rules, an action plan), Users → Roles, Tasks, Approvals.
+3. Associations: enable the module for an association tenant (Control Center → licence) and its website slug.
+4. Later roadmap: OCR/RAG, voice, visual workflow builder, report builder, owner statements, procurement, payment/SMS/e-sign providers.
