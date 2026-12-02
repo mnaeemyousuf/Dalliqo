@@ -65,7 +65,10 @@ const schema = z
      * built-in templates; forecasts and price estimates never need it.
      */
     /** Which registered provider handles AI calls (services/ai/providers). */
-    AI_PROVIDER: z.enum(['anthropic']).default('anthropic'),
+    AI_PROVIDER: z.enum(['anthropic', 'mistral']).default('anthropic'),
+    MISTRAL_API_KEY: optional,
+    MISTRAL_MODEL: z.string().default('mistral-large-latest'),
+    MISTRAL_BASE_URL: z.string().url().default('https://api.mistral.ai'),
     ANTHROPIC_API_KEY: optional,
     AI_MODEL: z.string().default('claude-opus-5-5'),
     /** Provider calls per business per calendar month. */

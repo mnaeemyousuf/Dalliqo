@@ -1,5 +1,6 @@
 import { env } from '../../../config/env';
 import { anthropicProvider } from './anthropic';
+import { mistralProvider } from './mistral';
 import type { AiProvider } from './types';
 
 /**
@@ -8,6 +9,7 @@ import type { AiProvider } from './types';
  */
 export const AI_PROVIDERS: Record<string, AiProvider> = {
   anthropic: anthropicProvider,
+  mistral: mistralProvider,
 };
 
 export function activeProvider(): AiProvider {
