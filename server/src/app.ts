@@ -66,6 +66,11 @@ export function createApp(): Express {
   } else {
     app.use(apiHelmet);
   }
+  // Browser features the app never needs are switched off for the page and anything it embeds.
+  app.use((_req, res, next) => {
+    res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=(self), payment=(), usb=(), serial=(), bluetooth=(), interest-cohort=()');
+    next();
+  });
   app.use(
     cors({
       // Agency subdomains (SaaS) are allowed alongside the configured origins.
@@ -94,6 +99,8 @@ export function createApp(): Express {
   app.use(['/api/v1', '/api'], apiLimiter, apiRoutes);
 
   if (webDist) {
+    // Source maps stay on the server (error tracking) and are never published.
+    app.use((req, res, next) => (req.path.endsWith('.map') ? notFoundHandler(req, res) : next()));
     // Hashed build assets are immutable; index.html is always revalidated so new deploys show up.
     app.use('/assets', express.static(join(webDist, 'assets'), { immutable: true, maxAge: '1y', fallthrough: false }));
     app.use(express.static(webDist, { index: false, maxAge: '1h' }));

@@ -8,6 +8,9 @@ import { ChangeTemporaryPasswordPage, ForgotPasswordPage, LoginPage, RegisterPag
 import { connectRealtime } from '@/realtime/socket';
 import { useAuth } from '@/store/auth';
 import { ApiError } from '@/api/client';
+import { PERMISSIONS, type Module, type Permission } from '@recrm/shared';
+import { useTranslation } from 'react-i18next';
+import { EmptyState } from '@/components/ui';
 
 // Each area is its own chunk, loaded on first visit.
 const page = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, name: K) =>
@@ -107,6 +110,17 @@ function PublicOnly({ children }: { children: ReactNode }) {
   return status === 'authenticated' ? <Navigate to="/" replace /> : <>{children}</>;
 }
 
+
+const NO_PERMISSIONS: readonly Permission[] = [];
+/** Same rule as the sidebar: a page opened by URL needs its permission and its plan module. */
+export function Guard({ perm, module, children }: { perm?: Permission; module?: Module; children: ReactNode }) {
+  const { t } = useTranslation();
+  const permissions = useAuth((s) => s.membership?.permissions ?? NO_PERMISSIONS);
+  const entitlements = useAuth((s) => s.entitlements);
+  const allowed = (!perm || permissions.includes(perm)) && (!module || !entitlements || entitlements.modules.includes(module));
+  return allowed ? <>{children}</> : <EmptyState title={t('common.noAccessTitle')} hint={t('common.noAccessHint')} />;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
@@ -124,44 +138,44 @@ export function AppRoutes() {
       <Route element={<Protected><AppLayout /></Protected>}>
         <Route index element={<DashboardPage />} />
         <Route path="my-day" element={<MyDayPage />} />
-        <Route path="clients" element={<ClientsPage />} />
-        <Route path="clients/:id" element={<ClientDetailPage />} />
-        <Route path="properties" element={<PropertiesPage />} />
-        <Route path="properties/:id" element={<PropertyDetailPage />} />
-        <Route path="deals" element={<DealsPage />} />
-        <Route path="deals/:id" element={<DealDetailPage />} />
-        <Route path="finance" element={<FinancePage />} />
-        <Route path="agreements" element={<AgreementsPage />} />
-        <Route path="agreements/:id" element={<AgreementDetailPage />} />
-        <Route path="owners" element={<OwnersPage />} />
-        <Route path="owners/:id" element={<OwnerDetailPage />} />
-        <Route path="matches" element={<MatchesPage />} />
-        <Route path="followups" element={<FollowUpsPage />} />
-        <Route path="documents" element={<DocumentsPage />} />
-        <Route path="reports" element={<ReportsPage />} />
-        <Route path="users" element={<UsersPage />} />
+        <Route path="clients" element={<Guard perm={PERMISSIONS.CLIENTS_READ}><ClientsPage /></Guard>} />
+        <Route path="clients/:id" element={<Guard perm={PERMISSIONS.CLIENTS_READ}><ClientDetailPage /></Guard>} />
+        <Route path="properties" element={<Guard perm={PERMISSIONS.PROPERTIES_READ}><PropertiesPage /></Guard>} />
+        <Route path="properties/:id" element={<Guard perm={PERMISSIONS.PROPERTIES_READ}><PropertyDetailPage /></Guard>} />
+        <Route path="deals" element={<Guard perm={PERMISSIONS.DEALS_READ} module="deals"><DealsPage /></Guard>} />
+        <Route path="deals/:id" element={<Guard perm={PERMISSIONS.DEALS_READ} module="deals"><DealDetailPage /></Guard>} />
+        <Route path="finance" element={<Guard perm={PERMISSIONS.FINANCE_READ} module="finance"><FinancePage /></Guard>} />
+        <Route path="agreements" element={<Guard perm={PERMISSIONS.AGREEMENTS_READ} module="agreements"><AgreementsPage /></Guard>} />
+        <Route path="agreements/:id" element={<Guard perm={PERMISSIONS.AGREEMENTS_READ} module="agreements"><AgreementDetailPage /></Guard>} />
+        <Route path="owners" element={<Guard perm={PERMISSIONS.OWNERS_READ}><OwnersPage /></Guard>} />
+        <Route path="owners/:id" element={<Guard perm={PERMISSIONS.OWNERS_READ}><OwnerDetailPage /></Guard>} />
+        <Route path="matches" element={<Guard perm={PERMISSIONS.MATCHES_READ}><MatchesPage /></Guard>} />
+        <Route path="followups" element={<Guard perm={PERMISSIONS.FOLLOWUPS_READ}><FollowUpsPage /></Guard>} />
+        <Route path="documents" element={<Guard perm={PERMISSIONS.DOCUMENTS_READ}><DocumentsPage /></Guard>} />
+        <Route path="reports" element={<Guard perm={PERMISSIONS.REPORTS_READ} module="reports"><ReportsPage /></Guard>} />
+        <Route path="users" element={<Guard perm={PERMISSIONS.MEMBERS_READ}><UsersPage /></Guard>} />
         <Route path="notifications" element={<NotificationsPage />} />
-        <Route path="audit" element={<AuditPage />} />
+        <Route path="audit" element={<Guard perm={PERMISSIONS.AUDIT_READ}><AuditPage /></Guard>} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="platform" element={<ControlCenterPage />} />
         <Route path="tasks" element={<TasksPage />} />
         <Route path="approvals" element={<ApprovalsPage />} />
-        <Route path="construction" element={<ConstructionPage />} />
-        <Route path="portfolio" element={<PortfolioPage />} />
-        <Route path="association" element={<AssociationPage />} />
+        <Route path="construction" element={<Guard perm={PERMISSIONS.CONSTRUCTION_READ} module="projects"><ConstructionPage /></Guard>} />
+        <Route path="portfolio" element={<Guard perm={PERMISSIONS.PORTFOLIO_READ} module="portfolio"><PortfolioPage /></Guard>} />
+        <Route path="association" element={<Guard perm={PERMISSIONS.ASSOCIATION_READ} module="association"><AssociationPage /></Guard>} />
         <Route path="platform/tenants/:id" element={<TenantDetailPage />} />
-        <Route path="verifications" element={<VerificationsPage />} />
-        <Route path="leases" element={<RentalsPage />} />
-        <Route path="leases/:id" element={<LeaseDetailPage />} />
-        <Route path="installments" element={<InstallmentsPage />} />
-        <Route path="installments/:id" element={<InstallmentDetailPage />} />
+        <Route path="verifications" element={<Guard perm={PERMISSIONS.VERIFICATION_SUBMIT}><VerificationsPage /></Guard>} />
+        <Route path="leases" element={<Guard perm={PERMISSIONS.RENTALS_READ} module="rentals"><RentalsPage /></Guard>} />
+        <Route path="leases/:id" element={<Guard perm={PERMISSIONS.RENTALS_READ} module="rentals"><LeaseDetailPage /></Guard>} />
+        <Route path="installments" element={<Guard perm={PERMISSIONS.FINANCE_READ} module="finance"><InstallmentsPage /></Guard>} />
+        <Route path="installments/:id" element={<Guard perm={PERMISSIONS.FINANCE_READ} module="finance"><InstallmentDetailPage /></Guard>} />
         <Route path="marketing" element={<MarketingPage />} />
-        <Route path="projects" element={<ProjectsPage />} />
-        <Route path="projects/:id" element={<ProjectDetailPage />} />
-        <Route path="partners" element={<PartnersPage />} />
-        <Route path="partners/:id" element={<PartnerDetailPage />} />
-        <Route path="maintenance" element={<MaintenancePage />} />
-        <Route path="assistant" element={<AssistantPage />} />
+        <Route path="projects" element={<Guard perm={PERMISSIONS.PROJECTS_READ} module="projects"><ProjectsPage /></Guard>} />
+        <Route path="projects/:id" element={<Guard perm={PERMISSIONS.PROJECTS_READ} module="projects"><ProjectDetailPage /></Guard>} />
+        <Route path="partners" element={<Guard perm={PERMISSIONS.PARTNERS_MANAGE} module="projects"><PartnersPage /></Guard>} />
+        <Route path="partners/:id" element={<Guard perm={PERMISSIONS.PARTNERS_MANAGE} module="projects"><PartnerDetailPage /></Guard>} />
+        <Route path="maintenance" element={<Guard perm={PERMISSIONS.MAINTENANCE_READ} module="rentals"><MaintenancePage /></Guard>} />
+        <Route path="assistant" element={<Guard module="ai"><AssistantPage /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

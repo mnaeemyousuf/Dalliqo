@@ -26,7 +26,9 @@ export default defineConfig({
     },
   },
   build: {
-    sourcemap: true,
+    // 'hidden': maps are written for error tracking but not referenced from the bundles; the server
+    // also refuses to serve *.map files, so the app's source is not published.
+    sourcemap: 'hidden',
     rollupOptions: {
       output: { manualChunks: { react: ['react', 'react-dom', 'react-router-dom'] } },
     },

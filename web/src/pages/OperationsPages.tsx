@@ -26,6 +26,9 @@ import { useMembers, useOnError } from '@/lib/hooks';
 import { useAuth, useCan } from '@/store/auth';
 import { toast } from '@/store/toast';
 
+/** Stable fallback: a new [] in a store selector would re-render forever. */
+const NO_PERMISSIONS: readonly string[] = [];
+
 const PRIORITY_COLOR: Record<TaskPriority, BadgeColor> = { LOW: 'gray', MEDIUM: 'blue', HIGH: 'amber', URGENT: 'red' };
 const APPROVAL_COLOR: Record<string, BadgeColor> = { PENDING: 'amber', APPROVED: 'green', REJECTED: 'red', CANCELLED: 'gray' };
 const num = (v: string) => (v.trim() === '' ? null : Number(v));
@@ -53,9 +56,9 @@ export function TasksPage() {
     <div>
       <PageHeader title={t('ops.task.title')} subtitle={t('ops.task.subtitle')} actions={<div className="flex gap-2"><Button variant="secondary" onClick={() => setPlanOpen(true)}>{t('ops.task.startPlan')}</Button><Button onClick={() => setAdding(true)}><Plus className="h-4 w-4" />{t('ops.task.new')}</Button></div>} />
       <div className="mb-4 grid grid-cols-3 gap-3 sm:max-w-xl">
-        <MetricTile label={t('ops.task.open')} value={summary.data?.open ?? '—'} tone="brand" />
-        <MetricTile label={t('ops.task.overdue')} value={summary.data?.overdue ?? '—'} tone={summary.data?.overdue ? 'bad' : 'default'} />
-        <MetricTile label={t('ops.task.next24')} value={summary.data?.dueNext24h ?? '—'} />
+        <MetricTile label={t('ops.task.mineOpen')} value={summary.data?.open ?? '—'} tone="brand" />
+        <MetricTile label={t('ops.task.mineOverdue')} value={summary.data?.overdue ?? '—'} tone={summary.data?.overdue ? 'bad' : 'default'} />
+        <MetricTile label={t('ops.task.mineNext24')} value={summary.data?.dueNext24h ?? '—'} />
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <Tabs tabs={[{ value: 'mine', label: t('ops.task.mine') }, { value: 'created', label: t('ops.task.created') }, ...(canAll ? [{ value: 'all' as const, label: t('ops.task.all') }] : [])]} value={scope} onChange={(v) => { setScope(v); setPage(1); }} />
@@ -620,7 +623,7 @@ export function RolesCard() {
   const { t } = useTranslation();
   const qc = useQueryClient();
   const onError = useOnError();
-  const myPerms = useAuth((s) => s.membership?.permissions ?? []);
+  const myPerms = useAuth((s) => s.membership?.permissions ?? NO_PERMISSIONS);
   const roles = useQuery({ queryKey: ['role-templates'], queryFn: roleApi.list });
   const members = useQuery({ queryKey: ['members'], queryFn: () => memberApi.list() });
   const [edit, setEdit] = useState<null | { id: string | null; name: string; description: string; permissions: Permission[] }>(null);

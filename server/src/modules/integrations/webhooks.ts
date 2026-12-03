@@ -212,6 +212,7 @@ export const webhookService = {
   },
 
   async deliveries(auth: AuthContext, id: string) {
+    found(await Webhook.exists({ businessId: auth.businessId, _id: id }), 'Webhook');
     return WebhookDelivery.find({ businessId: auth.businessId, webhookId: oid(id) }).sort({ createdAt: -1 }).limit(50).lean();
   },
 

@@ -266,7 +266,7 @@ export const approvalService = {
    * One approver's decision. Segregation of duties: the requester can never decide; each approver
    * counts once; a single rejection rejects; the request is approved when enough distinct approvals arrive.
    */
-  async decide(auth: AuthContext, id: string, decision: 'APPROVED' | 'REJECTED', note?: string | null) {
+  async decide(auth: AuthContext, id: string, decision: 'APPROVED' | 'REJECTED', note?: string | null, retry = 0): Promise<unknown> {
     if (!can(auth, PERMISSIONS.APPROVALS_DECIDE)) throw forbidden(ERROR_CODES.FORBIDDEN, 'You cannot decide approvals');
     const a = found(await Approval.findOne({ businessId: auth.businessId, _id: id }).lean(), 'Approval');
     if (a.status !== 'PENDING') throw badRequest(ERROR_CODES.VALIDATION_ERROR, 'This request is already decided');
@@ -276,11 +276,17 @@ export const approvalService = {
     const approvals = a.decisions.filter((d) => d.decision === 'APPROVED').length + (decision === 'APPROVED' ? 1 : 0);
     const status = decision === 'REJECTED' ? 'REJECTED' : approvals >= a.requiredApprovals ? 'APPROVED' : 'PENDING';
     const updated = await Approval.findOneAndUpdate(
-      { businessId: auth.businessId, _id: a._id, status: 'PENDING', 'decisions.userId': { $ne: oid(auth.userId) } },
+      // The decision count must still be what this status was computed from: two approvers deciding at the
+      // same moment would otherwise both write PENDING and leave a fully approved request stuck.
+      { businessId: auth.businessId, _id: a._id, status: 'PENDING', 'decisions.userId': { $ne: oid(auth.userId) }, decisions: { $size: a.decisions.length } },
       { $push: { decisions: { userId: oid(auth.userId), decision, note: note ?? null, at: new Date() } }, $set: { status, updatedBy: oid(auth.userId), ...(status !== 'PENDING' ? { decidedAt: new Date() } : {}) } },
       { new: true },
     ).lean();
-    if (!updated) throw new AppError(409, ERROR_CODES.VERSION_CONFLICT, 'This request changed meanwhile; reload it');
+    if (!updated) {
+      // Another approver decided at the same moment: decide again against the fresh state (bounded).
+      if (retry < 3) return this.decide(auth, id, decision, note, retry + 1);
+      throw new AppError(409, ERROR_CODES.VERSION_CONFLICT, 'This request changed meanwhile; reload it');
+    }
     await auditService.record(auth, { action: `approval.${decision.toLowerCase()}`, entityType: 'approval', entityId: a._id, entityLabel: a.title });
     if (status !== 'PENDING') {
       await notificationService.notify(auth, { userIds: [String(a.requestedBy)], category: 'SYSTEM', title: status === 'APPROVED' ? 'Request approved' : 'Request rejected', body: `${a.title}${note ? ` — ${note}` : ''}`, deepLink: `/approvals?approval=${a._id}` }).catch(() => undefined);
@@ -301,8 +307,9 @@ export const approvalService = {
     if (String(a.requestedBy) !== auth.userId) throw forbidden(ERROR_CODES.FORBIDDEN, 'Only the requester can cancel');
     if (a.status !== 'PENDING') throw badRequest(ERROR_CODES.VALIDATION_ERROR, 'Only pending requests can be cancelled');
     const h = a.subjectType ? handlers.get(a.subjectType) : undefined;
-    const updated = await Approval.findOneAndUpdate({ businessId: auth.businessId, _id: a._id }, { $set: { status: 'CANCELLED', decidedAt: new Date() } }, { new: true }).lean();
-    await h?.onRejected?.(auth, updated!).catch(() => undefined);
+    const updated = await Approval.findOneAndUpdate({ businessId: auth.businessId, _id: a._id, status: 'PENDING' }, { $set: { status: 'CANCELLED', decidedAt: new Date() } }, { new: true }).lean();
+    if (!updated) throw new AppError(409, ERROR_CODES.VERSION_CONFLICT, 'This request was decided meanwhile; reload it');
+    await h?.onRejected?.(auth, updated).catch(() => undefined);
     return updated;
   },
 

@@ -17,6 +17,9 @@ import { useAuth, useCan } from '@/store/auth';
 import { useUi } from '@/store/ui';
 import { BranchSwitcher } from '@/components/branches';
 
+/** Stable fallback: a new [] in a store selector would re-render forever. */
+const NO_PERMISSIONS: readonly string[] = [];
+
 interface NavItem {
   to: string;
   label: string;
@@ -87,7 +90,7 @@ function useNav(): { label: string; items: NavItem[] }[] {
 function Sidebar() {
   const { t } = useTranslation();
   const groups = useNav();
-  const permissions = useAuth((s) => s.membership?.permissions ?? []);
+  const permissions = useAuth((s) => s.membership?.permissions ?? NO_PERMISSIONS);
   const entitlements = useAuth((s) => s.entitlements);
   const platformAdmin = useAuth((s) => s.platformAdmin);
   const brandLogo = useAuth((s) => s.branding?.logoUrl ?? null);

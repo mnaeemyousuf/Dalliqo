@@ -5,6 +5,8 @@
     "description": "Real Estate CRM & Business Management Platform"
   },
   "common": {
+    "noAccessTitle": "You don’t have access to this page",
+    "noAccessHint": "Ask your business owner or manager to give you access.",
     "save": "Save",
     "cancel": "Cancel",
     "delete": "Delete",
@@ -2325,6 +2327,9 @@
       "open": "Open",
       "overdue": "Overdue",
       "next24": "Due in 24 h",
+      "mineOpen": "My open tasks",
+      "mineOverdue": "My overdue",
+      "mineNext24": "Mine due in 24 h",
       "mine": "Assigned to me",
       "created": "Created by me",
       "all": "Everyone",
