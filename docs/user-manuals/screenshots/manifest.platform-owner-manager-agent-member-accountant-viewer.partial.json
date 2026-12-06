@@ -1,0 +1,279 @@
+{
+  "capturedAt": "2026-12-06T11:15:24.118Z",
+  "baseUrl": "http://localhost:4301",
+  "shots": [
+    {
+      "role": "platform",
+      "id": "cc-overview",
+      "file": "screenshots/platform/cc-overview.jpg",
+      "url": "/platform?tab=overview",
+      "ok": true
+    },
+    {
+      "role": "platform",
+      "id": "cc-tenants",
+      "file": "screenshots/platform/cc-tenants.jpg",
+      "url": "/platform?tab=tenants",
+      "ok": true
+    },
+    {
+      "role": "platform",
+      "id": "cc-plans",
+      "file": "screenshots/platform/cc-plans.jpg",
+      "url": "/platform?tab=plans",
+      "ok": true
+    },
+    {
+      "role": "platform",
+      "id": "cc-flags",
+      "file": "screenshots/platform/cc-flags.jpg",
+      "url": "/platform?tab=flags",
+      "ok": true
+    },
+    {
+      "role": "platform",
+      "id": "cc-announcements",
+      "file": "screenshots/platform/cc-announcements.jpg",
+      "url": "/platform?tab=announcements",
+      "ok": true
+    },
+    {
+      "role": "platform",
+      "id": "cc-settings",
+      "file": "screenshots/platform/cc-settings.jpg",
+      "url": "/platform?tab=settings",
+      "ok": true
+    },
+    {
+      "role": "platform",
+      "id": "cc-staff",
+      "file": "screenshots/platform/cc-staff.jpg",
+      "url": "/platform?tab=staff",
+      "ok": true
+    },
+    {
+      "role": "platform",
+      "id": "cc-audit",
+      "file": "screenshots/platform/cc-audit.jpg",
+      "url": "/platform?tab=audit",
+      "ok": true
+    },
+    {
+      "role": "platform",
+      "id": "cc-tenant",
+      "file": "screenshots/platform/cc-tenant.jpg",
+      "url": "/platform/tenants/6b1543ad39af0884434860fb",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "g-tasks",
+      "file": "screenshots/owner/g-tasks.jpg",
+      "url": "/tasks",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "g-approvals",
+      "file": "screenshots/owner/g-approvals.jpg",
+      "url": "/approvals",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "g-approval-request",
+      "file": "screenshots/owner/g-approval-request.jpg",
+      "url": "/approvals",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "g-construction",
+      "file": "screenshots/owner/g-construction.jpg",
+      "url": "/construction",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "g-portfolio",
+      "file": "screenshots/owner/g-portfolio.jpg",
+      "url": "/portfolio",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "g-association",
+      "file": "screenshots/owner/g-association.jpg",
+      "url": "/association",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "g-workflow",
+      "file": "screenshots/owner/g-workflow.jpg",
+      "url": "/settings?tab=workflow",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "g-branding",
+      "file": "screenshots/owner/g-branding.jpg",
+      "url": "/settings?tab=branding",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "g-webhooks",
+      "file": "screenshots/owner/g-webhooks.jpg",
+      "url": "/settings?tab=security",
+      "ok": true
+    },
+    {
+      "role": "owner",
+      "id": "g-roles",
+      "file": "screenshots/owner/g-roles.jpg",
+      "url": "/users",
+      "ok": true
+    },
+    {
+      "role": "member",
+      "id": "g-tasks",
+      "file": "screenshots/member/g-tasks.jpg",
+      "url": "/tasks",
+      "ok": true
+    },
+    {
+      "role": "member",
+      "id": "g-approvals",
+      "file": "screenshots/member/g-approvals.jpg",
+      "url": "/approvals",
+      "ok": true
+    },
+    {
+      "role": "member",
+      "id": "g-approval-request",
+      "file": "screenshots/member/g-approval-request.jpg",
+      "url": "/approvals",
+      "ok": true
+    },
+    {
+      "role": "member",
+      "id": "g-construction",
+      "file": "screenshots/member/g-construction.jpg",
+      "url": "/construction",
+      "ok": true
+    },
+    {
+      "role": "member",
+      "id": "g-portfolio",
+      "file": "screenshots/member/g-portfolio.jpg",
+      "url": "/portfolio",
+      "ok": true
+    },
+    {
+      "role": "manager",
+      "id": "g-tasks",
+      "file": "screenshots/manager/g-tasks.jpg",
+      "url": "/tasks",
+      "ok": true
+    },
+    {
+      "role": "manager",
+      "id": "g-approvals",
+      "file": "screenshots/manager/g-approvals.jpg",
+      "url": "/approvals",
+      "ok": true
+    },
+    {
+      "role": "manager",
+      "id": "g-approval-request",
+      "file": "screenshots/manager/g-approval-request.jpg",
+      "url": "/approvals",
+      "ok": true
+    },
+    {
+      "role": "manager",
+      "id": "g-construction",
+      "file": "screenshots/manager/g-construction.jpg",
+      "url": "/construction",
+      "ok": true
+    },
+    {
+      "role": "manager",
+      "id": "g-portfolio",
+      "file": "screenshots/manager/g-portfolio.jpg",
+      "url": "/portfolio",
+      "ok": true
+    },
+    {
+      "role": "agent",
+      "id": "g-tasks",
+      "file": "screenshots/agent/g-tasks.jpg",
+      "url": "/tasks",
+      "ok": true
+    },
+    {
+      "role": "agent",
+      "id": "g-approvals",
+      "file": "screenshots/agent/g-approvals.jpg",
+      "url": "/approvals",
+      "ok": true
+    },
+    {
+      "role": "agent",
+      "id": "g-approval-request",
+      "file": "screenshots/agent/g-approval-request.jpg",
+      "url": "/approvals",
+      "ok": true
+    },
+    {
+      "role": "accountant",
+      "id": "g-tasks",
+      "file": "screenshots/accountant/g-tasks.jpg",
+      "url": "/tasks",
+      "ok": true
+    },
+    {
+      "role": "accountant",
+      "id": "g-approvals",
+      "file": "screenshots/accountant/g-approvals.jpg",
+      "url": "/approvals",
+      "ok": true
+    },
+    {
+      "role": "accountant",
+      "id": "g-approval-request",
+      "file": "screenshots/accountant/g-approval-request.jpg",
+      "url": "/approvals",
+      "ok": true
+    },
+    {
+      "role": "accountant",
+      "id": "g-portfolio",
+      "file": "screenshots/accountant/g-portfolio.jpg",
+      "url": "/portfolio",
+      "ok": true
+    },
+    {
+      "role": "viewer",
+      "id": "g-tasks",
+      "file": "screenshots/viewer/g-tasks.jpg",
+      "url": "/tasks",
+      "ok": true
+    },
+    {
+      "role": "viewer",
+      "id": "g-approvals",
+      "file": "screenshots/viewer/g-approvals.jpg",
+      "url": "/approvals",
+      "ok": true
+    },
+    {
+      "role": "viewer",
+      "id": "g-approval-request",
+      "file": "screenshots/viewer/g-approval-request.jpg",
+      "url": "/approvals",
+      "ok": true
+    }
+  ]
+}

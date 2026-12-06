@@ -297,7 +297,7 @@ function ProvisionModal({ open, onClose, plans }: { open: boolean; onClose(): vo
           <Select label={t('subscription.plan')} options={plans.filter((p) => p.active).map((p) => ({ value: p.key, label: p.name }))} value={f.plan} onChange={set('plan')} />
           <Select label={t('common.status')} options={[{ value: 'TRIAL', label: t('subscription.status.TRIAL') }, { value: 'ACTIVE', label: t('subscription.status.ACTIVE') }]} value={f.status} onChange={set('status')} />
           {f.status === 'TRIAL' ? (
-            <Input label={t('cc.trialDays')} type="number" min={0} max={365} placeholder={String(plans.find((p) => p.key === f.plan)?.trialDays ?? 14)} value={f.trialDays} onChange={set('trialDays')} />
+            <Input label={t('cc.trialDays')} type="number" min={0} max={365} placeholder={String(plans.find((p) => p.key === f.plan)?.trialDays ?? 30)} value={f.trialDays} onChange={set('trialDays')} />
           ) : (
             <>
               <Select label={t('subscription.billing')} options={BILLING_CYCLES.map((c) => ({ value: c, label: t(`subscription.cycle.${c}`) }))} value={f.cycle} onChange={set('cycle')} />
@@ -739,7 +739,7 @@ const toForm = (p?: Plan): PlanForm => ({
   limits: Object.fromEntries(QUOTA_KINDS.map((k) => [k, p?.limits[k] == null ? '' : String(p.limits[k])])),
   priceMonthly: String(p?.priceMonthly ?? 0),
   priceAnnual: String(p?.priceAnnual ?? 0),
-  trialDays: String(p?.trialDays ?? 14),
+  trialDays: String(p?.trialDays ?? 30),
   graceDays: String(p?.graceDays ?? 7),
   whiteLabel: p?.whiteLabel ?? false,
   isPublic: p?.isPublic ?? true,

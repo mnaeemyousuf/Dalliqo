@@ -215,5 +215,5 @@ void main() {
   testWidgets('construction change orders', (t) => render(t, 'm-change-orders', const ConstructionScreen(), tab: 1));
   testWidgets('portfolio', (t) => render(t, 'm-portfolio', const PortfolioScreen()));
   testWidgets('association', (t) => render(t, 'm-association', const AssociationScreen()));
-  testWidgets('tasks urdu', (t) => render(t, 'm-tasks-ur', const TasksScreen(), locale: const Locale('ur')));
+
 }

@@ -59,7 +59,7 @@ export const PLANS: Record<DefaultPlanKey, PlanDefinition> = {
 };
 
 /** New businesses get the full product for this many days. */
-export const TRIAL_DAYS = 14;
+export const TRIAL_DAYS = 30;
 export const TRIAL_PLAN: PlanKey = 'ENTERPRISE';
 /** Days after the paid period ends during which the account stays usable (PAST_DUE). */
 export const GRACE_DAYS = 7;

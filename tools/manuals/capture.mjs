@@ -11,6 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { BASE, go, launch, settle, signIn, setLanguage } from './lib.mjs';
+import { makeV31 } from './capture-v31.mjs';
 
 // Role templates come from the shared package, so a screen is only captured for roles that can open it.
 const { ROLE_PRESETS, ALL_PERMISSIONS } = createRequire(import.meta.url)('../../shared/dist/index.js');
@@ -633,10 +634,12 @@ const CAN = {
 // Realistic (synthetic) names for the buyer each role adds during capture.
 const NEW_CLIENT = { owner: 'Rizwan Akhtar', member: 'Asif Mehmood', manager: 'Farah Naz', agent: 'Waqas Javed', accountant: '', viewer: '' };
 
+const { v31, controlCenter } = makeV31({ PRESET, step, shot, closeOverlays });
 const only = process.argv.slice(2);
 const browser = await launch();
 try {
   if (!only.length || only.includes('common')) await publicPages(browser);
+  if (!only.length || only.includes('platform')) await controlCenter(browser);
   for (const [role, email] of Object.entries(ROLES)) {
     if (only.length && !only.includes(role)) continue;
     console.log(`\n${role} (${email})`);
@@ -645,6 +648,7 @@ try {
     await workflows(page, role, CAN[role], NEW_CLIENT[role]);
     await phase2(page, role, CAN[role]);
     await newer(page, role);
+    await v31(page, role);
     if (role === 'owner') await admin(page, role);
     if (CAN[role].reports) await reports(page, role);
     if (role === 'owner' || role === 'manager') await audit(page, role);

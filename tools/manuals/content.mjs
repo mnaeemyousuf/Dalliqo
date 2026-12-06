@@ -2,17 +2,24 @@
 // enforces (docs/ROLE_PERMISSION_MATRIX.md); figures use screenshots captured as that role.
 
 import { mobileExtras, newerChapters } from './content-newer.mjs';
+import { mobileV31, platformChapters, supportTable, v31Chapters } from './content-v31.mjs';
 
 export const PRODUCT = 'Stateown';
 export const TAGLINE = 'Every Property. Every Lead. One Platform.';
-export const VERSION = '2.2';
-export const REVISION = 'Rev. F';
+export const VERSION = '3.1';
+export const REVISION = 'Rev. G';
 
 // What each documented access level may do (mirrors shared/src/roles.ts templates).
 const ALL = { deals: true, dealsAll: true, deleteDeals: true, commissions: true, finance: true, editFinance: true, deleteFinance: true, agreements: true, editAgreements: true, deleteAgreements: true, templates: true, branches: true, reports: true, exports: true, createClients: true, editClients: true, deleteClients: true, createProperties: true, editProperties: true, deleteProperties: true, createOwners: true, deleteOwners: true, manageMatches: true, createFollowUps: true, deleteFollowUps: true, notes: true, manageAllNotes: true, uploadDocuments: true, deleteDocuments: true, members: true, manageMembers: true, settings: true, audit: true };
 const NONE = Object.fromEntries(Object.keys(ALL).map((k) => [k, false]));
 
 export const MANUALS = [
+  {
+    key: 'platform', file: 'Control_Center_Admin_Manual.pdf', title: 'Control Center Administrator Manual', role: 'Platform staff of the system provider (NaiqLabs)',
+    access: 'Platform staff (Control Center)', demoUser: 'platform@demo.recrm.test', can: {},
+    summary: 'You run Stateown as a service: you create businesses (tenants) and their free trials, manage plans and licences, switch features on, publish announcements and watch the health of the platform.',
+    duties: ['Create tenants and start their 30-day trials', 'Change plans, licences and renewal dates', 'Publish announcements and roll out features', 'Set the minimum and latest mobile app versions', 'Review the platform audit log'],
+  },
   {
     key: 'owner', file: 'Business_Owner_User_Manual.pdf', title: 'Business Owner User Manual', role: 'Business Owner / Organization Administrator',
     access: 'Owner (full access)', demoUser: 'owner@demo.recrm.test', can: { ...ALL },
@@ -85,6 +92,7 @@ function feature({ purpose, where, prereq, steps, required, optional, enter, aft
 // figure if that role has the screenshot; it returns '' (and the text still stands) otherwise.
 
 export function chapters(m, fig, has) {
+  if (m.key === 'platform') return platformChapters(m, fig);
   const c = m.can;
   const out = [];
   const isOwner = m.key === 'owner';
@@ -340,9 +348,10 @@ export function chapters(m, fig, has) {
 
   // Features added since the first edition (leads, verification, rentals, marketing, AI, reports, settings).
   out.push(...newerChapters(m, fig));
+  out.push(...v31Chapters(m, fig, has));
 
   // 12. Mobile app
-  out.push({ title: 'The mobile app', sections: [{ title: 'Using Stateown on your phone', html: p('The Android/iOS app has the same clients, properties, owners, matches, follow-ups, notes and documents, with the same permissions. It is designed for field work:') + ul(['<b>Works offline.</b> Add or edit clients, properties, owners, follow-ups and notes without internet. Changes wait in a queue and send automatically when you are back online. The sync chip shows “All data synced” or how many changes are waiting.', '<b>Conflicts.</b> If a colleague changed the same price or status while you were offline, the app shows both versions and lets you choose “Keep mine” or “Keep latest”.', '<b>PIN and fingerprint/face lock.</b> Set a 4-digit PIN (and biometrics, if your phone supports it) in Settings → Security so nobody can open the app on your unlocked phone.', '<b>Backup and new phone.</b> Everything is stored in the business’s cloud account. On a new phone, install the app and sign in — your business data is restored automatically. Settings → Backup & restore shows whether all changes are uploaded.', '<b>One-tap + button.</b> Add a client, property, follow-up, note or document in one or two taps.', '<b>Deals, income & expense and agreements.</b> The same modules are in the app’s More menu (when your access allows): deals and payments, income and expense entries and agreement drafts work offline; generating agreement text, PDFs and brochures needs internet.', '<b>Reminders without internet.</b> Follow-up reminders are scheduled on the phone, so they ring on time even offline (and only once, even if a push notification also arrives).', '<b>Brochures and agreements to share.</b> On a property tap the brochure button to share the image or PDF straight to WhatsApp or any app; on an agreement share its PDF.', '<b>The same administration as the web.</b> Settings on the phone has (depending on your access) Users with templates, individual permissions and branch access, Client categories, Income & expense categories, Agreement templates, Business settings, Analytics, the Audit log and the Documents library. These need internet.', '<b>Branches.</b> The branch selector limits the app to one branch; the phone only ever stores the branches you are allowed to see.']) + note('This manual’s screenshots are from the web application. The Android app is installed from the APK your system provider gives you; mobile screenshots are not included yet because the app had not been installed on a test phone when this manual was prepared. Screens use the same names and wording.') }, { title: 'More in the app', html: p('The More menu of the app also has the newer parts of the system:') + mobileExtras(m) }] });
+  out.push({ title: 'The mobile app', sections: [{ title: 'Using Stateown on your phone', html: p('The Android/iOS app has the same clients, properties, owners, matches, follow-ups, notes and documents, with the same permissions. It is designed for field work:') + ul(['<b>Works offline.</b> Add or edit clients, properties, owners, follow-ups and notes without internet. Changes wait in a queue and send automatically when you are back online. The sync chip shows “All data synced” or how many changes are waiting.', '<b>Conflicts.</b> If a colleague changed the same price or status while you were offline, the app shows both versions and lets you choose “Keep mine” or “Keep latest”.', '<b>PIN and fingerprint/face lock.</b> Set a 4-digit PIN (and biometrics, if your phone supports it) in Settings → Security so nobody can open the app on your unlocked phone.', '<b>Backup and new phone.</b> Everything is stored in the business’s cloud account. On a new phone, install the app and sign in — your business data is restored automatically. Settings → Backup & restore shows whether all changes are uploaded.', '<b>One-tap + button.</b> Add a client, property, follow-up, note or document in one or two taps.', '<b>Deals, income & expense and agreements.</b> The same modules are in the app’s More menu (when your access allows): deals and payments, income and expense entries and agreement drafts work offline; generating agreement text, PDFs and brochures needs internet.', '<b>Reminders without internet.</b> Follow-up reminders are scheduled on the phone, so they ring on time even offline (and only once, even if a push notification also arrives).', '<b>Brochures and agreements to share.</b> On a property tap the brochure button to share the image or PDF straight to WhatsApp or any app; on an agreement share its PDF.', '<b>The same administration as the web.</b> Settings on the phone has (depending on your access) Users with templates, individual permissions and branch access, Client categories, Income & expense categories, Agreement templates, Business settings, Analytics, the Audit log and the Documents library. These need internet.', '<b>Branches.</b> The branch selector limits the app to one branch; the phone only ever stores the branches you are allowed to see.']) + note('The Android app is installed from the APK file your system provider (NaiqLabs) sends you. Screens use the same names and wording as the web.') }, { title: 'Phone screens', html: mobileV31(m, fig) }, { title: 'More in the app', html: p('The More menu of the app also has the newer parts of the system:') + mobileExtras(m) }] });
 
   // 13. Language & appearance
   out.push({ title: 'Language, Urdu and appearance', sections: [{ title: 'English and Urdu', html: p('Click the language button (اردو / English) at the top of any page. In Urdu the whole layout switches to right-to-left: the menu moves to the right and text aligns right. Phone numbers and property IDs stay left-to-right so they remain readable. Your choice is saved on your account and used on the mobile app too.') + (has('urdu-dashboard') ? fig('urdu-dashboard', 'The dashboard in Urdu (right-to-left)') + fig('urdu-clients', 'The client list in Urdu') : '') + p('The sun/moon button switches between light and dark theme; the layout also adapts to tablets.') + (has('dark-mode') ? fig('dark-mode', 'Dark theme') + fig('tablet', 'Tablet layout (My Day)') : '') }] });
@@ -354,7 +363,7 @@ export function chapters(m, fig, has) {
   out.push({ title: 'Troubleshooting', sections: [{ title: 'Common problems', html: table(['Problem', 'What to do'], troubleshooting(m)) }] });
   out.push({ title: 'Best practices', sections: [{ title: 'Working habits that keep the data useful', html: ul(bestPractices(m)) }] });
   out.push({ title: 'Frequently asked questions', sections: [{ title: 'FAQ', html: faq(m) }] });
-  out.push({ title: 'Support and escalation', sections: [{ title: 'Getting help', html: p('For questions about how your business uses Stateown, ask your business owner or office manager first.') + table(['Support item', 'Details'], [['Support contact name', '[to be provided by your system provider]'], ['Support e-mail', '[to be provided]'], ['Support phone / WhatsApp', '[to be provided]'], ['Support hours', '[to be provided]'], ['Service level (response times)', '[as agreed in your service contract]']]) + p('When reporting a problem, include: your name and e-mail, what you were doing, the time it happened, the record (e.g. client name or property ID) and a screenshot if possible. Never send your password.') }] });
+  out.push({ title: 'Support and escalation', sections: [{ title: 'Getting help', html: p('For questions about how your business uses Stateown, ask your business owner or office manager first.') + supportTable() + p('When reporting a problem, include: your name and e-mail, what you were doing, the time it happened, the record (e.g. client name or property ID) and a screenshot if possible. Never send your password.') }] });
   return out;
 }
 

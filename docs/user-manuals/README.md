@@ -6,12 +6,13 @@ level**, with synthetic Karachi demo data (no real people or properties).
 
 | File | Intended audience | Access level documented | Pages | Figures |
 |---|---|---|---|---|
-| [Business_Owner_User_Manual.pdf](Business_Owner_User_Manual.pdf) | Business owner / organisation administrator | Owner — full access | 106 | 85 |
-| [Office_Manager_User_Manual.pdf](Office_Manager_User_Manual.pdf) | Office manager / team lead | Member — Manager template | 91 | 67 |
-| [Real_Estate_Agent_User_Manual.pdf](Real_Estate_Agent_User_Manual.pdf) | Field agents and salespeople (includes a note on the narrower Salesperson template) | Member — Agent template | 69 | 49 |
-| [CRM_Operator_User_Manual.pdf](CRM_Operator_User_Manual.pdf) | Office staff / CRM operators, and the family member who helps run the business | Member — Standard member template | 84 | 61 |
-| [Accountant_User_Manual.pdf](Accountant_User_Manual.pdf) | Accounts / reporting staff (commission, income & expense) | Member — Accountant template | 64 | 44 |
-| [Read_Only_User_Manual.pdf](Read_Only_User_Manual.pdf) | Receptionists, trainees, anyone who only looks things up | Member — Read-only viewer template | 55 | 38 |
+| [Business_Owner_User_Manual.pdf](Business_Owner_User_Manual.pdf) | Business owner / organisation administrator | Owner — full access | 122 | 105 |
+| [Office_Manager_User_Manual.pdf](Office_Manager_User_Manual.pdf) | Office manager / team lead | Member — Manager template | 101 | 81 |
+| [Real_Estate_Agent_User_Manual.pdf](Real_Estate_Agent_User_Manual.pdf) | Field agents and salespeople (includes a note on the narrower Salesperson template) | Member — Agent template | 76 | 58 |
+| [CRM_Operator_User_Manual.pdf](CRM_Operator_User_Manual.pdf) | Office staff / CRM operators, and the family member who helps run the business | Member — Standard member template | 95 | 75 |
+| [Accountant_User_Manual.pdf](Accountant_User_Manual.pdf) | Accounts / reporting staff (commission, income & expense) | Member — Accountant template | 73 | 55 |
+| [Read_Only_User_Manual.pdf](Read_Only_User_Manual.pdf) | Receptionists, trainees, anyone who only looks things up | Member — Read-only viewer template | 62 | 47 |
+| [Control_Center_Admin_Manual.pdf](Control_Center_Admin_Manual.pdf) | NaiqLabs / Stateown platform staff (not for customers) | Platform staff — Control Center | 14 | 9 |
 
 Every manual contains: cover page; document control; table of contents with page numbers;
 introduction (what the system does, the reader's role, what they can and cannot do and why);
@@ -32,16 +33,18 @@ history. Sections for actions a role cannot perform are left out of that role's 
 | Finance Manager | Accountant manual | Commission, income and expense, installments and the finance reports. |
 | Marketing Manager, Verification Officer | Office Manager manual | The "Marketing" and "Verification" chapters. |
 | Salesperson | Real Estate Agent manual | Documented as a note (same screens, fewer permissions). |
-| Platform administrator (Stateown staff) | — | An internal screen for managing subscriptions; not a customer role. |
+| Platform administrator (Stateown staff) | Control Center Administrator manual | Internal: tenants, trials, plans, flags, announcements, app versions. Do not give it to customers. |
 
 See `docs/ROLE_PERMISSION_MATRIX.md` for exactly what each access level may do.
 
 ## Known limitations of these manuals
 
-* **No phone screenshots.** The Android app has not been installed on a phone or emulator on the
-  build machine, so the mobile chapter is text-only and says so. Rendered images of the app's
-  sign-in and splash screens are in `docs/branding/mobile-renders/`.
-* **Support contacts are placeholders** (`[to be provided]`) — fill them in before distributing.
+* **Phone screenshots** are drawn by the real app from demo data (`mobile/test_render/manual_render_test.dart`, run in
+  GitHub Actions by `.github/workflows/mobile-renders.yml`), not photographed on a device. They show the newer
+  screens (sign-in, My Day, More, tasks, approvals, construction, change orders, portfolio, association, customer
+  portal entry); older phone screens are still described in text.
+* Support contacts are NaiqLabs (connect@naiqlabs.com, +92 303 0361644). Change `SUPPORT` in
+  `tools/manuals/content-v31.mjs` and rebuild if they change.
 * Screenshots show a demo business; your customer's business names and numbers will differ.
 * Language: the manuals are in English. They explain the Urdu / right-to-left switch and include
   real Urdu screenshots in the owner manual; a translated Urdu edition has not been produced.
@@ -55,7 +58,7 @@ footer with the tagline, version, revision and "Page X of Y"; Midnight `#0B1B4A`
 `#1D4ED8` rules, table headers and note boxes; and Plus Jakarta Sans embedded from
 `mobile/assets/fonts/`. The branding lives in `tools/manuals/build.mjs` (`PRODUCT` / `TAGLINE` in
 `content.mjs`), so every future manual built with this tooling inherits it automatically.
-**Version 2.2, Rev. F** (29 Nov 2026) adds the chapter “Projects, channel partners and maintenance”: project inventory, holds and bookings with payment plans, allotment and possession, the file register and transfers, channel partners with protected buyers, commission and their portal, maintenance requests and vendors, and what buyers, tenants and owners see — with new screenshots for every role that has these screens. **Version 2.1, Rev. E** (22 Nov 2026) adds the agency’s own web address, business currency and time zone, the duplicate-plot warning, price history and listing expiry, recalculating matches, matching weights on the phone, who can see notes and documents, upload limits and clearer field messages, with every screenshot retaken. **Version 2.0, Rev. D** (Stateown rebrand and new features) retook every screenshot from the
+**Version 3.1, Rev. G** (Dec 2026) adds tasks and action plans, approvals, construction, portfolio, association, approval rules, branding and domain, webhooks and custom roles, real phone screenshots, NaiqLabs support contacts, the 30-day free trial, and the new Control Center Administrator manual. **Version 2.2, Rev. F** (29 Nov 2026) adds the chapter “Projects, channel partners and maintenance”: project inventory, holds and bookings with payment plans, allotment and possession, the file register and transfers, channel partners with protected buyers, commission and their portal, maintenance requests and vendors, and what buyers, tenants and owners see — with new screenshots for every role that has these screens. **Version 2.1, Rev. E** (22 Nov 2026) adds the agency’s own web address, business currency and time zone, the duplicate-plot warning, price history and listing expiry, recalculating matches, matching weights on the phone, who can see notes and documents, upload limits and clearer field messages, with every screenshot retaken. **Version 2.0, Rev. D** (Stateown rebrand and new features) retook every screenshot from the
 rebranded application and added the chapters for lead management, verification and listing tools,
 the deal pipeline and negotiation, rental management, installments and finance reports, marketing,
 the assistant, management reports and the newer business settings. The new chapters live in

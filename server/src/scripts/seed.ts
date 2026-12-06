@@ -38,6 +38,10 @@ import { campaignService } from '../services/campaignService';
 import { Client } from '../models/Client';
 import { demoDocumentPdf, demoPropertyImage } from './demoImages';
 import type { AuthContext } from '../types/context';
+import { approvalService, taskService, taskTemplateService } from '../modules/work/service';
+import { constructionService } from '../modules/construction';
+import { portfolioService } from '../modules/portfolio';
+import { associationService } from '../modules/association';
 import { normalizePhone } from '../utils/phone';
 import { projectService } from '../services/projectService';
 import { partnerService } from '../services/partnerService';
@@ -460,6 +464,59 @@ export async function seed(opts: { reset?: boolean } = {}): Promise<Record<strin
   const leak = await maintenanceService.create(father, { leaseId: String(lease._id), title: 'Bathroom tap leaking', category: 'PLUMBING', priority: 'HIGH', reportedBy: 'TENANT', reporterName: tenant.fullName, vendorId: String(plumber._id), chargeTo: 'OWNER' });
   await maintenanceService.close(father, String(leak._id), { actualCost: 3_500, chargeTo: 'OWNER', vendorRating: 5, note: 'Tap washer replaced' });
   await maintenanceService.create(father, { leaseId: String(lease._id), title: 'AC not cooling in bedroom', category: 'AIR_CONDITIONING', priority: 'NORMAL', reportedBy: 'TENANT', reporterName: tenant.fullName });
+
+  // ── v3.1 operating modules: tasks, approvals, construction, portfolio, association ──
+  const manager = await contextFor(DEMO.managerEmail);
+  await taskService.create(father, { title: 'Call Bilal Ahmed about the DHA visit', priority: 'HIGH', dueAt: day(1), assigneeId: agent.userId, link: { type: 'client', id: clients[0]._id.toString(), label: clients[0].fullName } });
+  await taskService.create(father, { title: 'Send the Clifton brochure', priority: 'MEDIUM', dueAt: day(-1), assigneeId: agent.userId });
+  await taskService.create(father, { title: 'Collect token cheque for plot A-12', priority: 'URGENT', dueAt: day(0), assigneeId: father.userId });
+  await taskService.create(father, { title: 'Prepare monthly commission statement', priority: 'MEDIUM', dueAt: day(-3), assigneeId: manager.userId });
+  await taskService.create(father, { title: 'Renew lease with the tenant', priority: 'LOW', dueAt: day(-12), assigneeId: son.userId });
+  await taskTemplateService.save(father, null, { name: 'New booking', description: 'Steps after a unit is booked', steps: [
+    { title: 'Issue token receipt', offsetDays: 0, priority: 'HIGH' }, { title: 'Collect CNIC copies', offsetDays: 1, priority: 'MEDIUM' },
+    { title: 'Send allotment letter', offsetDays: 7, priority: 'MEDIUM' }, { title: 'Welcome call', offsetDays: 2, priority: 'LOW' },
+  ] });
+  await approvalService.savePolicies(father, [
+    { kind: 'DISCOUNT', minAmount: 1_000_000, requiredApprovals: 2 }, { kind: 'DISCOUNT', minAmount: 0, requiredApprovals: 1 },
+    { kind: 'REFUND', minAmount: 0, requiredApprovals: 2 }, { kind: 'EXPENSE', minAmount: 200_000, requiredApprovals: 1 },
+  ]);
+  await approvalService.request(agent, { kind: 'DISCOUNT', title: '3% discount for ' + clients[0].fullName, amount: 1_350_000, description: 'Buyer pays in full within 30 days.' });
+  await approvalService.request(agent, { kind: 'EXPENSE', title: 'Newspaper advertisement, Sunday edition', amount: 260_000 });
+  const small = await approvalService.request(agent, { kind: 'DISCOUNT', title: 'Small discount on 120 yd plot', amount: 150_000 });
+  await approvalService.decide(father, String(small._id), 'APPROVED', 'Fine for a cash buyer');
+
+  const builder = await constructionService.saveContractor(father, null, { name: 'Ali Builders', companyName: 'Ali Builders & Co.', trades: ['CIVIL', 'STRUCTURE'], mobileNumber: '03001239876' } as never);
+  const iso = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
+  for (const [n, work, labour, weather, pct, issues] of [
+    [0, 'Road base and kerb stones on Street 4', 46, 'CLEAR', 38, 'Bitumen delivery delayed by one day'],
+    [1, 'Underground electricity ducts laid on Street 3', 44, 'HEAT', 36, null],
+    [2, 'Boundary wall section C plastered', 39, 'CLOUDY', 35, null],
+  ] as [number, string, number, string, number, string | null][]) {
+    await constructionService.createReport(father, { projectId: pid, date: new Date(iso(n)), workDone: work, labourCount: labour, weather, progressPct: pct, issues, contractorIds: [String(builder._id)] } as never);
+  }
+  const co = await constructionService.createChangeOrder(father, { projectId: pid, title: 'Wider main gate with guard room', reason: 'Residents asked for a guard room at the entrance', costImpact: 850_000, timeImpactDays: 6, contractorId: String(builder._id) });
+  await constructionService.submitChangeOrder(father, String(co._id));
+  await constructionService.createChangeOrder(father, { projectId: pid, title: 'Extra street lights on the park side', costImpact: 180_000, timeImpactDays: 2 });
+
+  const shop = await portfolioService.save(father, null, { name: 'DHA Phase 6, shop 12', acquisitionDate: day(400), acquisitionCost: 54_000_000, capitalCosts: 1_500_000 } as never);
+  await portfolioService.addValuation(father, String(shop._id), { date: day(10), value: 66_000_000, source: 'Agent estimate' });
+  await portfolioService.addEntry(father, String(shop._id), { type: 'INCOME', category: 'Rent', amount: 5_500_000, date: day(30) });
+  await portfolioService.addEntry(father, String(shop._id), { type: 'EXPENSE', category: 'Maintenance', amount: 450_000, date: day(20) });
+  const flat = await portfolioService.save(father, null, { name: 'Clifton Block 5, 3-bed flat', acquisitionDate: day(900), acquisitionCost: 31_000_000, ownershipPct: 60, partners: [{ name: 'Kamran Sheikh', sharePct: 40 }] } as never);
+  await portfolioService.addValuation(father, String(flat._id), { date: day(15), value: 42_000_000, source: 'Bank valuation' });
+  await portfolioService.addEntry(father, String(flat._id), { type: 'INCOME', category: 'Rent', amount: 2_100_000, date: day(25) });
+
+  await associationService.saveSettings(father, { categories: [{ key: 'DEALER', name: 'Dealer', annualFee: 12_000 }, { key: 'BUILDER', name: 'Builder', annualFee: 30_000 }], memberNoPrefix: 'KEAA', publicApplications: true });
+  const members = [];
+  for (const [name, firm, cat, mobile] of [['Tariq Aziz', 'Aziz Properties', 'DEALER', '03001110001'], ['Farah Rizvi', 'Rizvi Realty', 'DEALER', '03001110002'], ['Khurram Hussain', 'KH Builders', 'BUILDER', '03001110003'], ['Usman Qureshi', 'Qureshi Estate', 'DEALER', '03001110004']]) {
+    members.push(await associationService.create(father, { name, firmName: firm, category: cat, mobileNumber: mobile, city: 'Karachi' } as never));
+  }
+  for (const m of members.slice(0, 3)) await associationService.activate(father, String(m._id));
+  const paid = await associationService.get(father, String(members[0]._id));
+  const due = (paid as { dues?: { _id: unknown }[] }).dues?.[0];
+  if (due) await associationService.payDues(father, String(due._id), { reference: 'RCPT-1042' });
+  await associationService.saveEvent(father, null, { title: 'General body meeting', startsAt: day(-8), venue: 'Karachi Gymkhana', capacity: 200 } as never);
+  await associationService.createComplaint(father, { complainantName: 'Tariq Aziz', againstName: 'Unregistered dealer', subject: 'Fake listing using a member name', description: 'A plot was advertised with our firm name and an unknown phone number.' });
 
   return {
     users: 1 + team.length,
