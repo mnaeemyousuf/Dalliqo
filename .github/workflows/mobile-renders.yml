@@ -1,0 +1,47 @@
+name: Mobile screen renders
+
+# Renders real mobile screens to PNG (no phone or emulator) for the user manuals.
+# Push to the mobile-renders branch, or run manually; the PNGs are published as a prerelease zip.
+on:
+  push:
+    branches: [mobile-renders]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Render screens
+        run: |
+          status=0
+          flutter test test_render/manual_render_test.dart --reporter expanded > render.txt 2>&1 || status=$?
+          cat render.txt
+          grep -E 'Error|Exception|Expected' render.txt | head -10 | while IFS= read -r l; do echo "::error title=render::$l"; done
+          ls -la build/manual_renders || true
+          exit $status
+      - name: Package
+        if: always()
+        run: |
+          mkdir -p ../dist
+          if [ -d build/manual_renders ]; then cd build/manual_renders && zip -q "../../../dist/mobile-renders-${GITHUB_RUN_NUMBER}.zip" *.png; fi
+      - name: Publish
+        if: always()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mobile-renders-${{ github.run_number }}
+          name: Mobile screen renders ${{ github.run_number }}
+          prerelease: true
+          files: dist/*.zip
+          fail_on_unmatched_files: false
