@@ -5,6 +5,7 @@ import { Bell, Building2, CalendarCheck, ChevronsLeft, CornerDownLeft, FileText,
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { isPreview, PREVIEW_RELEASE, previewAllows, releaseFor } from '@/preview/config';
 import { PERMISSIONS, type Module, type Permission } from '@recrm/shared';
 import { authApi, dashboardApi, notificationApi } from '@/api/endpoints';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -152,6 +153,7 @@ function Sidebar() {
                             {isActive && <span className="absolute start-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-e-full bg-brand-600 animate-fade-in" />}
                             <span className={clsx('transition-colors', isActive ? 'text-brand-600' : 'text-subtle group-hover:text-ink-2')}>{n.icon}</span>
                             <span className={clsx('truncate', collapsed && 'lg:hidden')}>{n.label}</span>
+                            {!previewAllows(n.to) && <span className={clsx('ms-auto rounded-full bg-ink/[0.06] px-1.5 py-0.5 text-[10px] font-semibold text-subtle dark:bg-white/[0.08]', collapsed && 'lg:hidden')}>{t('preview.soonBadge', { n: releaseFor(n.to) })}</span>}
                           </>
                         )}
                       </NavLink>
@@ -355,7 +357,7 @@ function Topbar() {
       <GlobalSearch />
       <div className="ms-auto flex items-center gap-1">
         <BranchSwitcher />
-        <span
+        {!isPreview && <span
           className={clsx('mx-1 hidden items-center gap-1.5 rounded-full px-2 py-1 text-2xs font-semibold sm:flex', connected ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted')}
           title={connected ? t('topbar.live') : t('topbar.reconnecting')}
         >
@@ -364,7 +366,7 @@ function Topbar() {
             <span className={clsx('relative inline-flex h-2 w-2 rounded-full', connected ? 'bg-emerald-500' : 'bg-subtle')} />
           </span>
           {connected ? t('topbar.live') : t('topbar.reconnecting')}
-        </span>
+        </span>}
         <CreateMenu />
         <button className="btn-ghost !px-2.5" onClick={() => switchLang(lang === 'en' ? 'ur' : 'en')} title={t('topbar.language')}>
           <Languages className="h-4 w-4" />
@@ -419,6 +421,20 @@ function Topbar() {
   );
 }
 
+/** Preview builds: a screen that belongs to a later release. */
+function ComingInRelease({ path }: { path: string }) {
+  const { t } = useTranslation();
+  const n = releaseFor(path);
+  return (
+    <div className="mx-auto mt-16 max-w-lg text-center">
+      <span className="inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">{t('preview.soonBadge', { n })}</span>
+      <h1 className="mt-4 text-2xl font-bold tracking-tight text-ink">{t('preview.soonTitle', { n })}</h1>
+      <p className="mt-3 text-sm text-muted">{t('preview.soonHint', { n, current: PREVIEW_RELEASE })}</p>
+      <Link to="/" className="btn-primary mt-6 inline-flex">{t('preview.back')}</Link>
+    </div>
+  );
+}
+
 export function AppLayout() {
   const { t } = useTranslation();
   const location = useLocation();
@@ -442,13 +458,14 @@ export function AppLayout() {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
+        {isPreview && <div className="border-b border-brand-200 bg-brand-50 px-4 py-2 text-center text-sm font-medium text-brand-800 dark:border-brand-500/20 dark:bg-brand-500/10 dark:text-brand-200">{t('preview.banner', { n: PREVIEW_RELEASE })}</div>}
         {!online && <div className="animate-fade-in border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-sm font-medium text-amber-900 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-200">{t('common.offline')}</div>}
         <main className="mx-auto w-full max-w-[90rem] flex-1 px-4 py-6 md:px-8 md:py-8">
           <ErrorBoundary resetKey={location.pathname}>
             {/* Keyed by path so every page enters with the same soft rise. */}
             <div key={location.pathname} className="page-enter">
               <AnnouncementBanner />
-              <Outlet />
+              {previewAllows(location.pathname) ? <Outlet /> : <ComingInRelease path={location.pathname} />}
             </div>
           </ErrorBoundary>
         </main>

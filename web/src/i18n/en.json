@@ -1322,7 +1322,8 @@
     "TENANT_SUSPENDED": "This business account is suspended or closed. Please contact support.",
     "SIGNUPS_CLOSED": "New sign-ups are closed at the moment. Please contact us.",
     "PLATFORM_FORBIDDEN": "Your platform role does not allow this.",
-    "FEATURE_DISABLED": "This feature is turned off for your account."
+    "FEATURE_DISABLED": "This feature is turned off for your account.",
+    "PREVIEW_READ_ONLY": "This preview runs on sample data, so changes are not saved. Saving is switched on in release 3."
   },
   "branch": {
     "branch": "Branch",
@@ -3717,5 +3718,13 @@
     "latestBuild": "Latest build",
     "downloadUrl": "Download / store link (https)",
     "releaseNotes": "What’s new"
+  },
+  "preview": {
+    "signInHint": "Preview release {{n}}: sign in with any e-mail and password. The screens show sample data.",
+    "banner": "Preview release {{n}} · sample data · changes are not saved",
+    "soonBadge": "R{{n}}",
+    "soonTitle": "Arrives in release {{n}}",
+    "soonHint": "This screen is part of release {{n}} of the Stateown roll-out. Release {{current}} covers the dashboard, My Day, clients, properties, projects, deals and follow-ups.",
+    "back": "Back to the dashboard"
   }
 }

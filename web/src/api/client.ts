@@ -21,6 +21,12 @@ export const tokenStore = {
 
 export const http = axios.create({ baseURL: '/api', withCredentials: true, timeout: 30_000 });
 
+// Release preview build (static, no server): every API call is answered from recorded sample data.
+// The condition is a build-time constant, so normal builds drop this branch and the sample data entirely.
+if (import.meta.env.VITE_PREVIEW_RELEASE) {
+  http.defaults.adapter = async (config) => (await import('@/preview/adapter')).previewAdapter(config);
+}
+
 /**
  * Branch picked in the branch switcher (null = all branches the member can see). Sent as the
  * X-Branch-Id header on every API call; remembered per browser.
@@ -61,6 +67,10 @@ let refreshing: Promise<string | null> | null = null;
 
 /** One refresh at a time: concurrent 401s wait for the same rotation (the server detects token reuse). */
 export function refreshAccessToken(): Promise<string | null> {
+  if (import.meta.env.VITE_PREVIEW_RELEASE) {
+    accessToken = sessionStorage.getItem('stateown.preview.signedIn') === '1' ? 'preview' : null;
+    return Promise.resolve(accessToken);
+  }
   refreshing ??= axios
     .post<ApiSuccess<{ accessToken: string }>>('/api/auth/refresh', {}, { withCredentials: true })
     .then((r) => {

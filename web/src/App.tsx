@@ -92,7 +92,7 @@ export const queryClient = new QueryClient({
 function Realtime() {
   const qc = useQueryClient();
   const status = useAuth((s) => s.status);
-  useEffect(() => (status === 'authenticated' ? connectRealtime(qc) : undefined), [status, qc]);
+  useEffect(() => (status === 'authenticated' && !import.meta.env.VITE_PREVIEW_RELEASE ? connectRealtime(qc) : undefined), [status, qc]);
   return null;
 }
 

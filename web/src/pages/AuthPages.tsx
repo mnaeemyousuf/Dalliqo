@@ -11,6 +11,7 @@ import { agencyUrl, suggestSubdomain, useTenantInfo } from '@/lib/tenant';
 import { useAuth } from '@/store/auth';
 import { toast } from '@/store/toast';
 import { useUi } from '@/store/ui';
+import { isPreview, PREVIEW_RELEASE } from '@/preview/config';
 
 function AuthShell({ title, subtitle, children, footer }: { title: string; subtitle?: string; children: ReactNode; footer?: ReactNode }) {
   const { t } = useTranslation();
@@ -122,8 +123,8 @@ export function LoginPage() {
   const signIn = useAuth((s) => s.signIn);
   const errorText = useErrorText();
   // A new agency arrives here from sign-up with its email filled in.
-  const [email, setEmail] = useState(() => new URLSearchParams(window.location.search).get('email') ?? '');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(() => new URLSearchParams(window.location.search).get('email') ?? (isPreview ? 'demo@stateown.com' : ''));
+  const [password, setPassword] = useState(isPreview ? 'preview' : '');
   const [error, setError] = useState<string>();
   const [loading, setLoading] = useState(false);
   const info = useTenantInfo().data;
@@ -160,6 +161,7 @@ export function LoginPage() {
       }
     >
       {params.get('welcome') && <p className="mb-4 rounded-[10px] bg-emerald-50 px-3.5 py-2.5 text-sm font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">{t('tenant.welcome')}</p>}
+      {isPreview && <p className="mb-4 rounded-[10px] bg-brand-50 px-3.5 py-2.5 text-sm font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">{t('preview.signInHint', { n: PREVIEW_RELEASE })}</p>}
       <form className="space-y-4" onSubmit={submit}>
         <ErrorBox message={error} />
         <Input label={t('auth.email')} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />

@@ -43,3 +43,4 @@ mobile/macos/Flutter/ephemeral/
 # Local runtime data
 server/uploads/
 uploads/
+web/dist-preview/
