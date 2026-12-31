@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import clsx from 'clsx';
-import { Bell, Building2, CalendarCheck, ChevronsLeft, CornerDownLeft, FileText, FolderOpen, Handshake, Home, LayoutDashboard, Languages, LogOut, Menu, Moon, Plus, Search, Settings, ShieldCheck, Sun, SunMoon, UserCog, UserPlus, Users, X, Sparkles, HandCoins, Wallet, FileSignature, CalendarPlus, HousePlus, KeyRound, CalendarRange, Megaphone, Bot, Building, Network, Wrench, ListChecks, BadgeCheck, HardHat, PieChart, Landmark } from 'lucide-react';
+import { Bell, Building2, CalendarCheck, ChevronsLeft, CornerDownLeft, FileText, FolderOpen, Handshake, Home, LayoutDashboard, Languages, LogOut, Menu, Moon, Plus, Search, Settings, ShieldCheck, Sun, SunMoon, UserCog, UserPlus, Users, X, Sparkles, HandCoins, Wallet, FileSignature, CalendarPlus, HousePlus, KeyRound, CalendarRange, Megaphone, Bot, Building, Network, Wrench, ListChecks, BadgeCheck, HardHat, PieChart, Landmark, Store, Calculator, Truck, Map, CalendarDays, Inbox, BarChart3, Trophy, ClipboardCheck, Percent } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -75,6 +75,24 @@ function useNav(): { label: string; items: NavItem[] }[] {
         { to: '/reports', label: t('nav.reports'), icon: <FileText className={i} />, perm: PERMISSIONS.REPORTS_READ, module: 'reports' },
       ],
     },
+    ...(isPreview
+      ? [{
+          label: 'Enterprise suite',
+          items: [
+            { to: '/inbox', label: 'Inbox', icon: <Inbox className={i} />, perm: PERMISSIONS.CLIENTS_READ },
+            { to: '/calendar', label: 'Team calendar', icon: <CalendarDays className={i} /> },
+            { to: '/sales-desk', label: 'Sales desk', icon: <Store className={i} />, perm: PERMISSIONS.PROJECTS_READ },
+            { to: '/commissions', label: 'Commissions', icon: <Percent className={i} />, perm: PERMISSIONS.DEALS_READ },
+            { to: '/books', label: 'Accounts & books', icon: <Calculator className={i} />, perm: PERMISSIONS.FINANCE_READ },
+            { to: '/procurement', label: 'Procurement', icon: <Truck className={i} />, perm: PERMISSIONS.CONSTRUCTION_READ },
+            { to: '/handover', label: 'Possession & handover', icon: <ClipboardCheck className={i} />, perm: PERMISSIONS.PROJECTS_READ },
+            { to: '/land', label: 'Land bank', icon: <Map className={i} />, perm: PERMISSIONS.PROJECTS_READ },
+            { to: '/marketplace-desk', label: 'Marketplace desk', icon: <Store className={i} />, perm: PERMISSIONS.PROPERTIES_READ },
+            { to: '/team-hub', label: 'Team hub', icon: <Trophy className={i} />, perm: PERMISSIONS.MEMBERS_READ },
+            { to: '/report-builder', label: 'Report builder', icon: <BarChart3 className={i} />, perm: PERMISSIONS.REPORTS_READ },
+          ] as NavItem[],
+        }]
+      : []),
     {
       label: t('nav.section.admin'),
       items: [

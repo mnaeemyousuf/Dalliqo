@@ -25,6 +25,18 @@ const deals = () => import('@/pages/DealPages');
 const finance = () => import('@/pages/FinancePages');
 const agreements = () => import('@/pages/AgreementPages');
 const explore = () => import('./marketplace/MarketplacePages');
+const suite = () => import('./suite/SuitePages');
+const SalesDeskPage = page(suite, 'SalesDeskPage');
+const HandoverPage = page(suite, 'HandoverPage');
+const ProcurementPage = page(suite, 'ProcurementPage');
+const LandBankPage = page(suite, 'LandBankPage');
+const BooksPage = page(suite, 'BooksPage');
+const CommissionsPage = page(suite, 'CommissionsPage');
+const CalendarPage = page(suite, 'CalendarPage');
+const InboxPage = page(suite, 'InboxPage');
+const MarketplaceDeskPage = page(suite, 'MarketplaceDeskPage');
+const ReportBuilderPage = page(suite, 'ReportBuilderPage');
+const TeamHubPage = page(suite, 'TeamHubPage');
 const ExploreHomePage = page(explore, 'ExploreHomePage');
 const ExploreSearchPage = page(explore, 'ExploreSearchPage');
 const ExplorePropertyPage = page(explore, 'ExplorePropertyPage');
@@ -163,6 +175,21 @@ export function AppRoutes() {
       )}
       <Route element={<Protected><AppLayout /></Protected>}>
         <Route index element={<DashboardPage />} />
+        {isPreview && (
+          <>
+            <Route path="sales-desk" element={<Guard perm={PERMISSIONS.PROJECTS_READ}><SalesDeskPage /></Guard>} />
+            <Route path="handover" element={<Guard perm={PERMISSIONS.PROJECTS_READ}><HandoverPage /></Guard>} />
+            <Route path="procurement" element={<Guard perm={PERMISSIONS.CONSTRUCTION_READ}><ProcurementPage /></Guard>} />
+            <Route path="land" element={<Guard perm={PERMISSIONS.PROJECTS_READ}><LandBankPage /></Guard>} />
+            <Route path="books" element={<Guard perm={PERMISSIONS.FINANCE_READ}><BooksPage /></Guard>} />
+            <Route path="commissions" element={<Guard perm={PERMISSIONS.DEALS_READ}><CommissionsPage /></Guard>} />
+            <Route path="calendar" element={<CalendarPage />} />
+            <Route path="inbox" element={<Guard perm={PERMISSIONS.CLIENTS_READ}><InboxPage /></Guard>} />
+            <Route path="marketplace-desk" element={<Guard perm={PERMISSIONS.PROPERTIES_READ}><MarketplaceDeskPage /></Guard>} />
+            <Route path="report-builder" element={<Guard perm={PERMISSIONS.REPORTS_READ}><ReportBuilderPage /></Guard>} />
+            <Route path="team-hub" element={<Guard perm={PERMISSIONS.MEMBERS_READ}><TeamHubPage /></Guard>} />
+          </>
+        )}
         <Route path="my-day" element={<MyDayPage />} />
         <Route path="clients" element={<Guard perm={PERMISSIONS.CLIENTS_READ}><ClientsPage /></Guard>} />
         <Route path="clients/:id" element={<Guard perm={PERMISSIONS.CLIENTS_READ}><ClientDetailPage /></Guard>} />
