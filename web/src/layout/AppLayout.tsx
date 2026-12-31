@@ -458,7 +458,7 @@ export function AppLayout() {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
-        {isPreview && <div className="border-b border-brand-200 bg-brand-50 px-4 py-2 text-center text-sm font-medium text-brand-800 dark:border-brand-500/20 dark:bg-brand-500/10 dark:text-brand-200">{t('preview.banner', { n: PREVIEW_RELEASE })}</div>}
+        {isPreview && <div className="border-b border-brand-200 bg-brand-50 px-4 py-2 text-center text-sm font-medium text-brand-800 dark:border-brand-500/20 dark:bg-brand-500/10 dark:text-brand-200">{t('preview.banner', { n: PREVIEW_RELEASE })} · <Link to="/explore" className="underline underline-offset-2">{t('preview.explore')}</Link></div>}
         {!online && <div className="animate-fade-in border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-sm font-medium text-amber-900 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-200">{t('common.offline')}</div>}
         <main className="mx-auto w-full max-w-[90rem] flex-1 px-4 py-6 md:px-8 md:py-8">
           <ErrorBoundary resetKey={location.pathname}>

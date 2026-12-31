@@ -1,0 +1,79 @@
+name: Build preview APK
+
+# The release-preview app: runs on the bundled sample data (no server), installs next to the
+# real app ("Stateown Preview"), one sign-in card per kind of user.
+on:
+  push:
+    branches: [build-apk]
+    paths: ['mobile/**', 'web/src/preview/fixtures/**', 'tools/preview/mobile.mjs', '.github/workflows/preview-apk.yml']
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Preview release number shown in the release name'
+        default: '2'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      PREVIEW_RELEASE: ${{ github.event.inputs.release || '2' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Bundle the sample data
+        run: node tools/preview/mobile.mjs --copy && ls -la mobile/assets/preview
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build preview APK
+        working-directory: mobile
+        env:
+          APP_ID: com.stateown.preview
+          APP_LABEL: Stateown Preview
+          DEEP_LINK_HOST: demo.stateown.com
+        run: |
+          flutter pub get
+          status=0
+          flutter build apk --release --build-number=$GITHUB_RUN_NUMBER --dart-define=PREVIEW=true --dart-define=API_BASE_URL=https://demo.stateown.com --dart-define=APP_BUILD=$GITHUB_RUN_NUMBER > build.txt 2>&1 || status=$?
+          cat build.txt
+          if [ $status -ne 0 ]; then
+            grep -E 'Error:|error:|What went wrong|FAILURE|Could not' -A2 build.txt | grep -v '^--' | head -10 | while IFS= read -r l; do echo "::error title=build::$l"; done
+          fi
+          exit $status
+
+      - name: Rename APK
+        run: |
+          mkdir -p dist
+          cp mobile/build/app/outputs/flutter-apk/app-release.apk "dist/Stateown-Preview-R${PREVIEW_RELEASE}-${GITHUB_RUN_NUMBER}.apk"
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stateown-preview-apk
+          path: dist/*.apk
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: preview-r${{ env.PREVIEW_RELEASE }}-${{ github.run_number }}
+          name: Stateown Preview — release ${{ env.PREVIEW_RELEASE }} (build ${{ github.run_number }})
+          prerelease: true
+          body: |
+            Release-preview Android app built from `${{ github.sha }}`: complete screens with sample data, no server needed.
+            Installs next to the real Stateown app as "Stateown Preview". Sign in by tapping one of the accounts on the sign-in screen (password Demo@2026).
+          files: dist/*.apk

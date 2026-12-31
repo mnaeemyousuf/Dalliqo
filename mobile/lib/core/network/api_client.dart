@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 
 import '../config/env.dart';
+import '../preview/preview_server.dart';
 import '../storage/secure_store.dart';
 
 /// API error carrying the server's stable error code (see shared/src/errorCodes.ts).
@@ -44,6 +45,7 @@ class ApiClient {
               receiveTimeout: const Duration(seconds: 60),
               headers: {'X-Client-Type': 'mobile'},
             )) {
+    if (Preview.enabled && dio == null) this.dio.httpClientAdapter = PreviewServer();
     this.dio.interceptors.add(InterceptorsWrapper(onRequest: _onRequest, onError: _onError));
   }
 
@@ -96,7 +98,7 @@ class ApiClient {
       try {
         final rt = await _store.refreshToken;
         if (rt == null) return null;
-        final r = await Dio(BaseOptions(baseUrl: Env.api, headers: {'X-Client-Type': 'mobile'}))
+        final r = await (Dio(BaseOptions(baseUrl: Env.api, headers: {'X-Client-Type': 'mobile'}))..httpClientAdapter = Preview.enabled ? PreviewServer() : HttpClientAdapter())
             .post<Map<String, dynamic>>('/auth/refresh', data: {'refreshToken': rt});
         final d = r.data!['data'] as Map<String, dynamic>;
         await _store.saveTokens(access: d['accessToken'] as String, refresh: d['refreshToken'] as String);

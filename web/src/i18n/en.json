@@ -3721,10 +3721,11 @@
   },
   "preview": {
     "signInHint": "Preview release {{n}}: sign in with any e-mail and password. The screens show sample data.",
-    "banner": "Preview release {{n}} · sample data · changes are not saved",
+    "banner": "Preview release {{n}} · complete screens with sample data · nothing you change is saved (saving arrives in release 3)",
     "soonBadge": "R{{n}}",
     "soonTitle": "Arrives in release {{n}}",
-    "soonHint": "This screen is part of release {{n}} of the Stateown roll-out. Release {{current}} covers the dashboard, My Day, clients, properties, projects, deals and follow-ups.",
-    "back": "Back to the dashboard"
+    "soonHint": "This screen is part of release {{n}} of the Stateown roll-out. Release {{current}} has every other screen with sample data.",
+    "back": "Back to the dashboard",
+    "explore": "Property marketplace"
   }
 }

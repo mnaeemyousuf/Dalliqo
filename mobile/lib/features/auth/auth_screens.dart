@@ -6,6 +6,7 @@ import 'package:local_auth/local_auth.dart';
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/network/api_client.dart';
+import '../../core/preview/preview_server.dart';
 import '../../core/providers.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -100,6 +101,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           child: Form(
             key: _form,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              if (Preview.enabled) _PreviewAccounts(onPick: (email) {
+                _email.text = email;
+                _password.text = Preview.password;
+                _submit();
+              }),
               if (_error != null) _ErrorBanner(_error!),
               AppTextField(label: context.t('auth.email'), controller: _email, keyboardType: TextInputType.emailAddress, autofillHints: const [AutofillHints.email], validator: (v) => _required(context, v), textDirection: TextDirection.ltr),
               const SizedBox(height: 12),
@@ -110,6 +116,48 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
         ),
       );
+}
+
+/// Preview build: one card per kind of user; a tap signs in as that account.
+class _PreviewAccounts extends StatelessWidget {
+  const _PreviewAccounts({required this.onPick});
+  final void Function(String email) onPick;
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text('PREVIEW · TAP WHO TO SIGN IN AS', style: Theme.of(context).textTheme.labelSmall?.copyWith(letterSpacing: 0.8, color: scheme.onSurfaceVariant)),
+        const SizedBox(height: 8),
+        for (final p in Preview.personas)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Material(
+              color: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
+              borderRadius: BorderRadius.circular(10),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => onPick(p.$2),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  child: Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(p.$3, style: const TextStyle(fontWeight: FontWeight.w600)),
+                        Text(p.$2, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+                      ]),
+                    ),
+                    Icon(Icons.chevron_right, color: scheme.onSurfaceVariant),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        Text('Password for every account: ${Preview.password}. Clients use "Client & owner portal" below.', style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+      ]),
+    );
+  }
 }
 
 class _ErrorBanner extends StatelessWidget {

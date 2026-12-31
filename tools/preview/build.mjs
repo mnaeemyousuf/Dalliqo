@@ -1,7 +1,7 @@
 // Builds a static release preview of the web app (runs on recorded sample data, no server).
 //   node tools/preview/build.mjs 1        -> web/dist-preview (upload its contents to the preview site)
 import { spawnSync } from 'node:child_process';
-import { readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const release = process.argv[2] ?? '1';
 const outDir = 'dist-preview';
@@ -18,7 +18,7 @@ const out = (f) => new URL(`../../web/${outDir}/${f}`, import.meta.url);
 writeFileSync(out('.htaccess'), `Options -Indexes
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow"
-  <FilesMatch "\\.(js|css|woff2?|png|svg|ico)$">
+  <FilesMatch "\\.(js|css|woff2?|png|jpe?g|webp|svg|ico)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "index\\.html$">
@@ -34,6 +34,9 @@ writeFileSync(out('.htaccess'), `Options -Indexes
   RewriteRule . /index.html [L]
 </IfModule>
 `);
+// Photos the sample data points at (downloaded by media.mjs); the preview app loads them from here too.
+const media = new URL('../../web/preview-media/', import.meta.url);
+if (existsSync(media)) cpSync(media, out('preview-media'), { recursive: true });
 writeFileSync(out('robots.txt'), 'User-agent: *\nDisallow: /\n');
 // Source maps are not needed on the preview site.
 for (const f of readdirSync(out('assets'))) if (f.endsWith('.map')) rmSync(out(`assets/${f}`));

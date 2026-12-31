@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/env.dart';
 import '../../core/l10n/app_localizations.dart';
+import '../../core/preview/preview_server.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/app_widgets.dart';
 
@@ -20,7 +21,8 @@ String? portalTokenFrom(String input) {
   return RegExp(r'^[A-Za-z0-9_-]{16,}$').hasMatch(s) ? s : null;
 }
 
-final Dio _public = Dio(BaseOptions(baseUrl: Env.api, connectTimeout: const Duration(seconds: 20), receiveTimeout: const Duration(seconds: 30)));
+final Dio _public = Dio(BaseOptions(baseUrl: Env.api, connectTimeout: const Duration(seconds: 20), receiveTimeout: const Duration(seconds: 30)))
+  ..httpClientAdapter = Preview.enabled ? PreviewServer() : HttpClientAdapter();
 
 Future<Map<String, dynamic>> _get(String path) async {
   final r = await _public.get<Map<String, dynamic>>(path);

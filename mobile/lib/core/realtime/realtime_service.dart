@@ -5,6 +5,7 @@ import 'package:socket_io_client/socket_io_client.dart' as io;
 
 import '../config/env.dart';
 import '../network/api_client.dart';
+import '../preview/preview_server.dart';
 import '../storage/secure_store.dart';
 
 /// Live updates between the father's and son's phones. Every server event is
@@ -37,6 +38,7 @@ class RealtimeService extends ChangeNotifier {
 
   Future<void> connect() async {
     await disconnect();
+    if (Preview.enabled) return; // no server behind the preview build
     final token = await _store.accessToken;
     if (token == null) return;
     final s = io.io(

@@ -44,3 +44,6 @@ mobile/macos/Flutter/ephemeral/
 server/uploads/
 uploads/
 web/dist-preview/
+
+# Preview APK sample data is copied in by CI (tools/preview/mobile.mjs --copy)
+mobile/assets/preview/*.json

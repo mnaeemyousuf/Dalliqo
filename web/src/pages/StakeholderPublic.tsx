@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import axios from 'axios';
+import { previewize } from '@/api/client';
 import { Bell, Building, CalendarClock, Calculator, HardHat, Landmark, MapPin, Send, ShieldAlert, ShieldCheck, UserPlus, Wrench } from 'lucide-react';
 import {
   CLIENT_PURPOSES,
@@ -20,7 +21,7 @@ import { formatDate, formatPkr, setRegion } from '@/lib/format';
 import { useEnumOptions } from '@/lib/hooks';
 import { Missing, Shell } from './PublicPages';
 
-const pub = axios.create({ baseURL: '/api/public', timeout: 30_000 });
+const pub = previewize(axios.create({ baseURL: '/api/public', timeout: 30_000 }));
 const get = async <T,>(url: string) => {
   const data = (await pub.get<{ data: T }>(url)).data.data;
   const c = (data as { business?: { currency?: string } })?.business?.currency;

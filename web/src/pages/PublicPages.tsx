@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import axios from 'axios';
+import { previewize } from '@/api/client';
 import { BadgeCheck, BedDouble, Bath, FileDown, Mail, MapPin, MessageCircle, Phone, Ruler, Search, Send } from 'lucide-react';
 import { LISTING_PURPOSES, PROPERTY_TYPES, whatsappLink } from '@recrm/shared';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -14,7 +15,7 @@ import { useUi } from '@/store/ui';
 import { BuyerRequest, Calculators, PortalPortfolio, PortalRepairs, PortalUnitsCard, ProjectsStrip, type PortalPortfolio as PortfolioRow, type PortalTicket, type PortalUnits } from './StakeholderPublic';
 
 /* Public pages: no session, own API client (no auth headers, no refresh-token handling). */
-const pub = axios.create({ baseURL: '/api/public', timeout: 30_000 });
+const pub = previewize(axios.create({ baseURL: '/api/public', timeout: 30_000 }));
 type Meta = { total: number; totalPages: number; page: number; limit: number };
 const getPage = async <T,>(url: string, params?: Record<string, unknown>) => (await pub.get<{ data: T; meta?: Meta }>(url, { params })).data;
 /** Public pages show prices in the agency's own currency (sent with the site and the portal). */

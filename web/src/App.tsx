@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { isPreview } from '@/preview/config';
 import { Toaster } from '@/components/Toaster';
 import { PageLoader } from '@/components/ui';
 import { AppLayout } from '@/layout/AppLayout';
@@ -23,6 +24,17 @@ const work = () => import('@/pages/WorkPages');
 const deals = () => import('@/pages/DealPages');
 const finance = () => import('@/pages/FinancePages');
 const agreements = () => import('@/pages/AgreementPages');
+const explore = () => import('./marketplace/MarketplacePages');
+const ExploreHomePage = page(explore, 'ExploreHomePage');
+const ExploreSearchPage = page(explore, 'ExploreSearchPage');
+const ExplorePropertyPage = page(explore, 'ExplorePropertyPage');
+const ExploreProjectsPage = page(explore, 'ExploreProjectsPage');
+const ExploreProjectPage = page(explore, 'ExploreProjectPage');
+const ExploreAgenciesPage = page(explore, 'ExploreAgenciesPage');
+const ExploreAgencyPage = page(explore, 'ExploreAgencyPage');
+const ExploreDealersPage = page(explore, 'ExploreDealersPage');
+const ExploreSignInPage = page(explore, 'ExploreSignInPage');
+const ExploreAccountPage = page(explore, 'ExploreAccountPage');
 const DashboardPage = page(dash, 'DashboardPage');
 const MyDayPage = page(dash, 'MyDayPage');
 const ClientsPage = page(clients, 'ClientsPage');
@@ -135,6 +147,20 @@ export function AppRoutes() {
       <Route path="/portal/:token" element={<PortalPage />} />
       <Route path="/w/:slug/projects/:projectSlug" element={<PublicProjectPage />} />
       <Route path="/partner/:token" element={<PartnerPortalPage />} />
+      {isPreview && (
+        <>
+          <Route path="/explore" element={<ExploreHomePage />} />
+          <Route path="/explore/search" element={<ExploreSearchPage />} />
+          <Route path="/explore/property/:id" element={<ExplorePropertyPage />} />
+          <Route path="/explore/projects" element={<ExploreProjectsPage />} />
+          <Route path="/explore/projects/:slug" element={<ExploreProjectPage />} />
+          <Route path="/explore/agencies" element={<ExploreAgenciesPage />} />
+          <Route path="/explore/agencies/:slug" element={<ExploreAgencyPage />} />
+          <Route path="/explore/dealers" element={<ExploreDealersPage />} />
+          <Route path="/explore/signin" element={<ExploreSignInPage />} />
+          <Route path="/explore/account" element={<ExploreAccountPage />} />
+        </>
+      )}
       <Route element={<Protected><AppLayout /></Protected>}>
         <Route index element={<DashboardPage />} />
         <Route path="my-day" element={<MyDayPage />} />
