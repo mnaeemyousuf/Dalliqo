@@ -32,6 +32,7 @@ import '../../features/more/reports_screens.dart';
 import '../../features/work/work_screens.dart';
 import '../../features/ops/ops_screens.dart';
 import '../../features/portal/portal_screens.dart';
+import '../../features/suite/suite_screens.dart';
 
 /// Bridges auth state to GoRouter so redirects re-run when it changes.
 class _AuthListenable extends ChangeNotifier {
@@ -123,6 +124,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/maintenance', builder: (_, _) => const MaintenanceScreen()),
       GoRoute(path: '/tasks', builder: (_, _) => const TasksScreen()),
       GoRoute(path: '/construction', builder: (_, _) => const ConstructionScreen()),
+      GoRoute(path: '/suite/:key', builder: (_, s) => SuiteModuleScreen(moduleKey: s.pathParameters['key']!)),
       GoRoute(path: '/portfolio', builder: (_, _) => const PortfolioScreen()),
       GoRoute(path: '/association', builder: (_, _) => const AssociationScreen()),
       GoRoute(path: '/portal', builder: (_, _) => const PortalEntryScreen()),

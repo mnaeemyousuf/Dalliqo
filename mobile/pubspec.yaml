@@ -54,6 +54,8 @@ flutter:
     - assets/brand/
     # Sample data for the release-preview build only (filled in by tools/preview/mobile.mjs --copy).
     - assets/preview/
+    # Enterprise-suite sample screens (tools/preview/suite-mobile.mjs).
+    - assets/suite/
   # Stateown typeface (Plus Jakarta Sans, OFL) — generated into assets/fonts by tools/brand.
   fonts:
     - family: Plus Jakarta Sans

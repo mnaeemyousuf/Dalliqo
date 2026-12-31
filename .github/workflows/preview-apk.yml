@@ -5,7 +5,7 @@ name: Build preview APK
 on:
   push:
     branches: [build-apk]
-    paths: ['mobile/**', 'web/src/preview/fixtures/**', 'tools/preview/mobile.mjs', '.github/workflows/preview-apk.yml']
+    paths: ['mobile/**', 'web/src/preview/fixtures/**', 'web/src/suite/**', 'tools/preview/mobile.mjs', 'tools/preview/suite-mobile.mjs', '.github/workflows/preview-apk.yml']
   workflow_dispatch:
     inputs:
       release:
@@ -28,7 +28,7 @@ jobs:
           node-version: '22'
 
       - name: Bundle the sample data
-        run: node tools/preview/mobile.mjs --copy && ls -la mobile/assets/preview
+        run: node tools/preview/mobile.mjs --copy && node --experimental-strip-types --no-warnings tools/preview/suite-mobile.mjs && ls -la mobile/assets/preview mobile/assets/suite
 
       - uses: actions/setup-java@v5
         with:

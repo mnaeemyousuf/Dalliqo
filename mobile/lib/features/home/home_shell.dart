@@ -9,6 +9,8 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/providers.dart';
 import '../auth/auth_controller.dart';
 import '../branches/branch_screens.dart';
+import '../../core/preview/preview_server.dart';
+import '../suite/suite_screens.dart';
 
 /// Bottom navigation + the global "+" button. The most common actions are
 /// one or two taps away from every tab.
@@ -201,6 +203,11 @@ class MoreScreen extends ConsumerWidget {
           if (auth.can('verification:submit') || auth.can('verification:decide')) tile(Icons.verified_rounded, const Color(0xFF059669), context.t('mm.pt.queue'), '/verifications'),
           if (auth.can('clients:update') || auth.can('properties:update')) tile(Icons.checklist_rounded, const Color(0xFFD97706), context.t('mm.bulk.title'), '/bulk'),
         ], 3),
+        if (Preview.enabled)
+          group('Enterprise suite', [
+            for (final m in Suite.menu)
+              if (m.$3.isEmpty || auth.can(m.$3)) tile(m.$4, m.$5, m.$2, '/suite/${m.$1}'),
+          ], 4),
         group(context.t('mobile.ui.app'), [
           if (auth.can('branches:manage') || ref.watch(branchScopeProvider).hasChoice)
             tile(Icons.store_mall_directory_rounded, const Color(0xFF0891B2), context.t('settings.branches'), '/branches'),
