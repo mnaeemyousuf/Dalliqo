@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/app_localizations.dart';
-import '../../core/theme/brand_tokens.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/providers.dart';
 import '../auth/auth_controller.dart';
@@ -140,7 +139,7 @@ class MoreScreen extends ConsumerWidget {
         FadeSlideIn(
           child: AppCard(
             border: false,
-            gradient: const LinearGradient(colors: [Brand.gradientFrom, Brand.gradientTo], begin: Alignment.topLeft, end: Alignment.bottomRight),
+            gradient: const LinearGradient(colors: [Color(0xFF1D4ED8), Color(0xFF0D9488), Color(0xFF65A30D)], begin: Alignment.topLeft, end: Alignment.bottomRight),
             padding: const EdgeInsets.all(18),
             child: Row(children: [
               Container(

@@ -31,34 +31,51 @@ class Brand {
   static const radiusXl = 20.0;
 }
 
+/// The Stateown spectrum: blue, green, yellow, black and white, plus the signature gradients.
+class Spectrum {
+  Spectrum._();
+  static const blue = Color(0xFF2563EB);
+  static const sky = Color(0xFF0EA5E9);
+  static const green = Color(0xFF10B981);
+  static const lime = Color(0xFF84CC16);
+  static const yellow = Color(0xFFFACC15);
+  static const amber = Color(0xFFF59E0B);
+  static const black = Color(0xFF0A0B0F);
+  static const white = Color(0xFFFFFFFF);
+  static const ocean = [Color(0xFF2563EB), Color(0xFF10B981)];
+  static const sun = [Color(0xFFF59E0B), Color(0xFFFACC15)];
+  static const night = [Color(0xFF0A0B0F), Color(0xFF1E3A8A)];
+  static const fresh = [Color(0xFF10B981), Color(0xFFFACC15)];
+}
+
 class BrandLight {
   BrandLight._();
-  static const canvas = Color(0xFFF5F7FB);
+  static const canvas = Color(0xFFF6F7F9);
   static const surface = Color(0xFFFFFFFF);
-  static const line = Color(0xFFE2E8F0);
-  static const ink = Color(0xFF0F172A);
-  static const muted = Color(0xFF56657B);
+  static const line = Color(0xFFE4E7EC);
+  static const ink = Color(0xFF0A0B0F);
+  static const muted = Color(0xFF555F6D);
   static const primary = Color(0xFF1D4ED8);
-  static const primaryHover = Color(0xFF1A3FB0);
-  static const primaryFocus = Color(0xFF3B6CF0);
+  static const primaryHover = Color(0xFF1E40AF);
+  static const primaryFocus = Color(0xFF3B82F6);
   static const onPrimary = Color(0xFFFFFFFF);
-  static const primarySoft = Color(0xFFEEF3FF);
-  static const primarySoft2 = Color(0xFFDCE6FE);
-  static const primarySoftInk = Color(0xFF1A3FB0);
+  static const primarySoft = Color(0xFFEEF4FF);
+  static const primarySoft2 = Color(0xFFDBE7FF);
+  static const primarySoftInk = Color(0xFF1E40AF);
 }
 
 class BrandDark {
   BrandDark._();
-  static const canvas = Color(0xFF0A1020);
-  static const surface = Color(0xFF121A2E);
-  static const line = Color(0xFF26324B);
-  static const ink = Color(0xFFE6EBF5);
-  static const muted = Color(0xFF9AA8BF);
-  static const primary = Color(0xFF7FA3FF);
-  static const primaryHover = Color(0xFFA5BFFF);
-  static const primaryFocus = Color(0xFF6E93F6);
-  static const onPrimary = Color(0xFF0B1B4A);
-  static const primarySoft = Color(0xFF17244A);
-  static const primarySoft2 = Color(0xFF1E2E5C);
-  static const primarySoftInk = Color(0xFFA5BFFF);
+  static const canvas = Color(0xFF0A0B0F);
+  static const surface = Color(0xFF14161C);
+  static const line = Color(0xFF272B34);
+  static const ink = Color(0xFFEEF0F4);
+  static const muted = Color(0xFFA0A7B4);
+  static const primary = Color(0xFF7EA6FF);
+  static const primaryHover = Color(0xFFA8C3FF);
+  static const primaryFocus = Color(0xFF5B8CFF);
+  static const onPrimary = Color(0xFF0A0B0F);
+  static const primarySoft = Color(0xFF172033);
+  static const primarySoft2 = Color(0xFF1F2B45);
+  static const primarySoftInk = Color(0xFFA8C3FF);
 }

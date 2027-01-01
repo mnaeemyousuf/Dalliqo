@@ -6,7 +6,7 @@ import mark from '@/assets/brand/stateown-mark.svg';
 import primaryDark from '@/assets/brand/stateown-logo-primary-dark.svg';
 import primaryLight from '@/assets/brand/stateown-logo-primary.svg';
 
-type Variant = 'horizontal' | 'primary' | 'mark';
+type Variant = 'horizontal' | 'primary' | 'mark' | 'white';
 
 /**
  * The Stateown logo. Light/dark artwork switches with the theme (the `dark` class on <html>),
@@ -15,6 +15,8 @@ type Variant = 'horizontal' | 'primary' | 'mark';
 export function BrandLogo({ variant = 'horizontal', className }: { variant?: Variant; className?: string }) {
   const alt = `${BRAND.name} — ${BRAND.tagline}`;
   if (variant === 'mark') return <img src={mark} alt={BRAND.name} className={className} />;
+  // White wordmark for dark or photo backgrounds, whatever the theme.
+  if (variant === 'white') return <img src={horizontalDark} alt={alt} className={className} />;
   const [light, dark] = variant === 'primary' ? [primaryLight, primaryDark] : [horizontalLight, horizontalDark];
   return (
     <>

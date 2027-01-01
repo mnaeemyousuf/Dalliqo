@@ -28,32 +28,60 @@
       "info": "#0369A1"
     },
     "light": {
-      "canvas": "#F5F7FB",
+      "canvas": "#F6F7F9",
       "surface": "#FFFFFF",
-      "line": "#E2E8F0",
-      "ink": "#0F172A",
-      "muted": "#56657B",
+      "line": "#E4E7EC",
+      "ink": "#0A0B0F",
+      "muted": "#555F6D",
       "primary": "#1D4ED8",
-      "primaryHover": "#1A3FB0",
-      "primaryFocus": "#3B6CF0",
+      "primaryHover": "#1E40AF",
+      "primaryFocus": "#3B82F6",
       "onPrimary": "#FFFFFF",
-      "primarySoft": "#EEF3FF",
-      "primarySoft2": "#DCE6FE",
-      "primarySoftInk": "#1A3FB0"
+      "primarySoft": "#EEF4FF",
+      "primarySoft2": "#DBE7FF",
+      "primarySoftInk": "#1E40AF"
     },
     "dark": {
-      "canvas": "#0A1020",
-      "surface": "#121A2E",
-      "line": "#26324B",
-      "ink": "#E6EBF5",
-      "muted": "#9AA8BF",
-      "primary": "#7FA3FF",
-      "primaryHover": "#A5BFFF",
-      "primaryFocus": "#6E93F6",
-      "onPrimary": "#0B1B4A",
-      "primarySoft": "#17244A",
-      "primarySoft2": "#1E2E5C",
-      "primarySoftInk": "#A5BFFF"
+      "canvas": "#0A0B0F",
+      "surface": "#14161C",
+      "line": "#272B34",
+      "ink": "#EEF0F4",
+      "muted": "#A0A7B4",
+      "primary": "#7EA6FF",
+      "primaryHover": "#A8C3FF",
+      "primaryFocus": "#5B8CFF",
+      "onPrimary": "#0A0B0F",
+      "primarySoft": "#172033",
+      "primarySoft2": "#1F2B45",
+      "primarySoftInk": "#A8C3FF"
+    },
+    "spectrum": {
+      "blue": "#2563EB",
+      "sky": "#0EA5E9",
+      "green": "#10B981",
+      "lime": "#84CC16",
+      "yellow": "#FACC15",
+      "amber": "#F59E0B",
+      "black": "#0A0B0F",
+      "white": "#FFFFFF"
+    },
+    "gradient": {
+      "ocean": [
+        "#2563EB",
+        "#10B981"
+      ],
+      "sun": [
+        "#F59E0B",
+        "#FACC15"
+      ],
+      "night": [
+        "#0A0B0F",
+        "#1E3A8A"
+      ],
+      "fresh": [
+        "#10B981",
+        "#FACC15"
+      ]
     }
   },
   "logo": {
@@ -70,9 +98,20 @@
   "typography": {
     "family": "Plus Jakarta Sans",
     "urduFamily": "Noto Nastaliq Urdu",
-    "weights": [400, 500, 600, 700, 800],
+    "weights": [
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
     "wordmarkWeight": 800,
     "taglineWeight": 600
   },
-  "radius": { "sm": 8, "md": 10, "lg": 14, "xl": 20 }
+  "radius": {
+    "sm": 8,
+    "md": 10,
+    "lg": 14,
+    "xl": 20
+  }
 }

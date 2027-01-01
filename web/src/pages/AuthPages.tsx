@@ -32,10 +32,10 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
   return (
     <div className="grid min-h-full lg:grid-cols-[1.05fr_1fr]">
       {/* Brand panel */}
-      <aside className="relative hidden overflow-hidden bg-[#0B1B4A] p-12 text-white lg:flex lg:flex-col">
+      <aside className="hero-spectrum relative hidden overflow-hidden p-12 text-white lg:flex lg:flex-col">
         <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:44px_44px]" />
-        <div className="pointer-events-none absolute -start-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-[#3B6CF0]/40 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-40 end-0 h-[24rem] w-[24rem] rounded-full bg-[#F59E0B]/20 blur-[120px]" />
+        <div className="pointer-events-none absolute -start-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-emerald-400/40 blur-[120px] [animation:blob_16s_ease-in-out_infinite]" />
+        <div className="pointer-events-none absolute -bottom-40 end-0 h-[24rem] w-[24rem] rounded-full bg-yellow-300/35 blur-[120px] [animation:blob_20s_ease-in-out_infinite_reverse]" />
         <div className="relative flex items-center gap-3">
           <Logo className="h-10 w-10 rounded-xl object-contain" />
           <span className="text-lg font-extrabold tracking-tight">{wl?.name ?? 'Stateown'}</span>
@@ -62,7 +62,7 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
             <div key={label} className="rounded-xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur">
               <p className="text-2xs font-semibold uppercase tracking-wider text-white/50">{label}</p>
               <p className="mt-2 text-2xl font-bold tracking-tight">{value}</p>
-              <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#6E93F6] to-[#F59E0B]" /></div>
+              <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full w-2/3 rounded-full grad-fresh" /></div>
             </div>
           ))}
         </div>

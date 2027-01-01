@@ -28,6 +28,13 @@ class Suite {
   ];
 }
 
+/// KPI colour: the row's tone when it has one, otherwise a spectrum hue by position.
+Color _kpiColor(BuildContext context, String? tone, int i) {
+  if (tone != null && tone.isNotEmpty) return _tone(context, tone);
+  const hues = [Color(0xFF2563EB), Color(0xFF059669), Color(0xFFD97706), Color(0xFF0284C7), Color(0xFF65A30D)];
+  return hues[i % hues.length];
+}
+
 Color _tone(BuildContext context, String? tone) {
   final scheme = Theme.of(context).colorScheme;
   switch (tone) {
@@ -128,9 +135,9 @@ class _Header extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+                  gradient: LinearGradient(colors: [_kpiColor(context, k[2] as String?, kpis.indexOf(k)).withValues(alpha: 0.22), _kpiColor(context, k[2] as String?, kpis.indexOf(k)).withValues(alpha: 0.05)], begin: Alignment.topLeft, end: Alignment.bottomRight),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border(left: BorderSide(color: _tone(context, k[2] as String?), width: 3)),
+                  border: Border.all(color: _kpiColor(context, k[2] as String?, kpis.indexOf(k)).withValues(alpha: 0.35)),
                 ),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                   Text((k[0] as String).toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.labelSmall),
@@ -138,7 +145,7 @@ class _Header extends StatelessWidget {
                   Text(k[1] as String,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: _tone(context, k[2] as String?))),
+                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: _kpiColor(context, k[2] as String?, kpis.indexOf(k)))),
                 ]),
               ),
           ],

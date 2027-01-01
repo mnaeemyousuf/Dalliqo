@@ -101,7 +101,7 @@ function gradient(color: string, fade = 0.55) {
 function KpiGroup({ title, children, style }: { title: string; children: React.ReactNode; style?: React.CSSProperties }) {
   return (
     <section className="animate-rise space-y-3" style={style}>
-      <h2 className="text-2xs font-semibold uppercase tracking-[0.08em] text-subtle">{title}</h2>
+      <h2 className="flex items-center gap-2 text-2xs font-bold uppercase tracking-[0.1em] text-muted"><span className="grad-spectrum h-1.5 w-6 rounded-full" />{title}</h2>
       {children}
     </section>
   );
@@ -138,23 +138,24 @@ export function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Hero */}
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-6 shadow-card md:p-8">
-        <div className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 end-40 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
+      <div className="hero-spectrum relative overflow-hidden rounded-3xl p-6 text-white shadow-pop md:p-9">
+        <div className="pointer-events-none absolute -end-16 -top-24 h-80 w-80 rounded-full bg-emerald-400/40 blur-3xl [animation:blob_14s_ease-in-out_infinite]" />
+        <div className="pointer-events-none absolute -bottom-32 end-56 h-72 w-72 rounded-full bg-yellow-300/30 blur-3xl [animation:blob_18s_ease-in-out_infinite_reverse]" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:18px_18px]" />
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-brand-600">{today}</p>
-            <h1 className="mt-1.5 text-2xl font-bold tracking-tight md:text-3xl">{t(`dashboard.greeting.${greetingKey()}`, { name: first })}</h1>
-            <p className="mt-1.5 max-w-xl text-sm text-muted">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-yellow-200">{today}</p>
+            <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight md:text-4xl">{t(`dashboard.greeting.${greetingKey()}`, { name: first })}</h1>
+            <p className="mt-2 max-w-xl text-sm text-white/85">
               {t('dashboard.heroSummary', { today: s.followUps.today, overdue: s.followUps.overdue, matches: s.today.newMatches })}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link to="/my-day" className="btn-primary">
+            <Link to="/my-day" className="btn-accent">
               <Sparkles className="h-4 w-4" /> {t('dashboard.myDay')}
             </Link>
             {s.followUps.overdue > 0 && (
-              <Link to="/followups?tab=overdue" className="btn-secondary text-red-600">
+              <Link to="/followups?tab=overdue" className="btn border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20">
                 <AlarmClock className="h-4 w-4" /> {t('dashboard.overdueFollowUps')} · <span className="ltr-nums">{s.followUps.overdue}</span>
               </Link>
             )}

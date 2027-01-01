@@ -8,6 +8,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/network/api_client.dart';
 import '../../core/preview/preview_server.dart';
 import '../../core/providers.dart';
+import '../../core/theme/brand_tokens.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/brand.dart';
@@ -24,7 +25,15 @@ class _AuthScaffold extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = ref.watch(prefsProvider).locale.languageCode;
     return Scaffold(
-      body: SafeArea(
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Spectrum.blue.withValues(alpha: 0.12), Colors.transparent, Spectrum.green.withValues(alpha: 0.10), Spectrum.yellow.withValues(alpha: 0.08)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: SafeArea(
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
@@ -42,7 +51,16 @@ class _AuthScaffold extends ConsumerWidget {
                 ]),
                 const SizedBox(height: 8),
                 Text(context.t('app.tagline'), style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
-                const SizedBox(height: 28),
+                const SizedBox(height: 12),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Container(
+                    width: 64,
+                    height: 4,
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), gradient: const LinearGradient(colors: [Spectrum.blue, Spectrum.green, Spectrum.yellow])),
+                  ),
+                ),
+                const SizedBox(height: 20),
                 Text(title, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
                 if (subtitle != null) ...[const SizedBox(height: 6), Text(subtitle!, style: Theme.of(context).textTheme.bodyMedium)],
                 const SizedBox(height: 24),
@@ -52,6 +70,7 @@ class _AuthScaffold extends ConsumerWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

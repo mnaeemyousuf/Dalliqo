@@ -33,11 +33,12 @@ class BrandBackdrop extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(colors: [Color(0xFF0E2260), Brand.splashBackground, Color(0xFF070F2B)], begin: Alignment.topCenter, end: Alignment.bottomCenter),
+          gradient: LinearGradient(colors: [Color(0xFF0A0B0F), Color(0xFF10235E), Color(0xFF063B36)], begin: Alignment.topLeft, end: Alignment.bottomRight),
         ),
         child: Stack(fit: StackFit.expand, children: [
           const Positioned(top: -120, left: -80, child: _Orb(320, Brand.primary500, 0.35)),
-          const Positioned(bottom: -140, right: -100, child: _Orb(360, Brand.accent, 0.16)),
+          const Positioned(bottom: -140, right: -100, child: _Orb(360, Spectrum.green, 0.26)),
+          const Positioned(top: 180, right: -80, child: _Orb(220, Spectrum.yellow, 0.16)),
           child,
         ]),
       );

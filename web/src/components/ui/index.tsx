@@ -436,9 +436,9 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { valu
           >
             <span className={clsx('rounded-md px-1.5 py-1 transition-colors', !active && 'group-hover:bg-ink/5')}>{tab.label}</span>
             {tab.count !== undefined && (
-              <span className={clsx('ms-1 rounded-full px-1.5 py-px text-2xs tabular', active ? 'bg-brand-600 text-on-brand' : 'bg-ink/[0.06] text-muted dark:bg-white/10')}>{tab.count}</span>
+              <span className={clsx('ms-1 rounded-full px-1.5 py-px text-2xs tabular', active ? 'grad-ocean text-white' : 'bg-ink/[0.06] text-muted dark:bg-white/10')}>{tab.count}</span>
             )}
-            <span className={clsx('absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-brand-600 transition-all duration-300 ease-out', active ? 'opacity-100' : 'scale-x-50 opacity-0')} />
+            <span className={clsx('grad-ocean absolute inset-x-2 bottom-0 h-[3px] rounded-full transition-all duration-300 ease-out', active ? 'opacity-100' : 'scale-x-50 opacity-0')} />
           </button>
         );
       })}
@@ -585,8 +585,9 @@ export function PageHeader({ title, subtitle, actions, eyebrow }: { title: React
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        {eyebrow && <p className="mb-1 text-xs font-semibold uppercase tracking-[0.08em] text-brand-600">{eyebrow}</p>}
-        <h1 className="text-2xl font-bold tracking-tight text-ink">{title}</h1>
+        {eyebrow && <p className="mb-1 text-xs font-bold uppercase tracking-[0.1em] text-grad">{eyebrow}</p>}
+        <h1 className="text-2xl font-extrabold tracking-tight text-ink md:text-[1.7rem]">{title}</h1>
+        <span className="grad-spectrum mt-2 block h-1 w-14 rounded-full" aria-hidden />
         {subtitle && <p className="mt-1 max-w-2xl text-sm text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -620,8 +621,8 @@ export function MetricTile({ label, value, tone = 'default', className }: { labe
   const accent = { default: 'bg-slate-400', good: 'bg-emerald-500', warn: 'bg-amber-500', bad: 'bg-red-500', brand: 'bg-brand-600' }[tone];
   const text = { default: 'text-ink', good: 'text-emerald-600 dark:text-emerald-400', warn: 'text-amber-600 dark:text-amber-400', bad: 'text-red-600 dark:text-red-400', brand: 'text-brand-600' }[tone];
   return (
-    <div className={clsx('card relative overflow-hidden p-4 animate-rise', className)}>
-      <span className={clsx('absolute inset-y-3 start-0 w-1 rounded-e-full', accent)} aria-hidden />
+    <div data-tone={tone} className={clsx('metric card card-interactive relative overflow-hidden p-4 animate-rise', className)}>
+      <span className={clsx('metric-bar absolute inset-y-3 start-0 w-1 rounded-e-full', tone === 'default' ? '' : accent)} aria-hidden />
       <p className="text-2xs font-semibold uppercase tracking-wider text-muted">{label}</p>
       <div className={clsx('ltr-nums mt-1.5 text-xl font-bold tracking-tight', text)}>{value}</div>
     </div>

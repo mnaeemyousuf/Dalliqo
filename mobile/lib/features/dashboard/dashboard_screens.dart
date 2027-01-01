@@ -121,10 +121,10 @@ class _Hero extends ConsumerWidget {
     return AppCard(
       border: false,
       padding: EdgeInsets.zero,
-      gradient: const LinearGradient(colors: [Brand.gradientFrom, Brand.primary700, Brand.gradientTo], begin: Alignment.topLeft, end: Alignment.bottomRight),
+      gradient: const LinearGradient(colors: [Color(0xFF0B1020), Color(0xFF1D4ED8), Color(0xFF0D9488), Color(0xFF65A30D)], stops: [0, 0.38, 0.78, 1], begin: Alignment.topLeft, end: Alignment.bottomRight),
       child: Stack(children: [
-        PositionedDirectional(top: -40, end: -30, child: _Glow(160, Colors.white.withValues(alpha: 0.10))),
-        PositionedDirectional(bottom: -60, start: -20, child: _Glow(140, Brand.accent.withValues(alpha: 0.18))),
+        PositionedDirectional(top: -40, end: -30, child: _Glow(160, Spectrum.yellow.withValues(alpha: 0.22))),
+        PositionedDirectional(bottom: -60, start: -20, child: _Glow(140, Spectrum.green.withValues(alpha: 0.30))),
         Padding(
           padding: const EdgeInsets.all(20),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -395,6 +395,7 @@ class _KpiTile extends StatelessWidget {
     final v = value ?? 0;
     return AppCard(
       padding: const EdgeInsets.all(14),
+      gradient: LinearGradient(colors: [color.withValues(alpha: theme.brightness == Brightness.dark ? 0.20 : 0.12), theme.colorScheme.surface], begin: Alignment.topLeft, end: Alignment.bottomRight),
       onTap: route == null ? null : () => context.push(route),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
         Row(children: [
@@ -403,9 +404,10 @@ class _KpiTile extends StatelessWidget {
             height: 36,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(11),
-              gradient: LinearGradient(colors: [color.withValues(alpha: 0.20), color.withValues(alpha: 0.08)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+              gradient: LinearGradient(colors: [color, Color.lerp(color, Colors.white, 0.28)!], begin: Alignment.topLeft, end: Alignment.bottomRight),
+              boxShadow: [BoxShadow(color: color.withValues(alpha: 0.35), blurRadius: 10, offset: const Offset(0, 4))],
             ),
-            child: Icon(icon, color: color, size: 20),
+            child: Icon(icon, color: Colors.white, size: 20),
           ),
           const Spacer(),
           if (route != null) Icon(Icons.arrow_outward_rounded, size: 16, color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.6)),

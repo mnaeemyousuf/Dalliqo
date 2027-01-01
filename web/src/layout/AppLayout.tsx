@@ -18,6 +18,9 @@ import { useAuth, useCan } from '@/store/auth';
 import { useUi } from '@/store/ui';
 import { BranchSwitcher } from '@/components/branches';
 
+/** Sidebar icon hues: the Stateown spectrum (blue, green, amber, sky, lime, yellow, violet, rose). */
+const NAV_HUES = ['var(--sp-blue)', 'var(--sp-green)', 'var(--sp-amber)', 'var(--sp-sky)', 'var(--sp-lime)', 'var(--sp-yellow)', '167 139 250', '251 113 133'];
+
 /** Stable fallback: a new [] in a store selector would re-render forever. */
 const NO_PERMISSIONS: readonly string[] = [];
 
@@ -33,7 +36,7 @@ interface NavItem {
 
 function useNav(): { label: string; items: NavItem[] }[] {
   const { t } = useTranslation();
-  const i = 'h-[18px] w-[18px] shrink-0';
+  const i = 'h-4 w-4 shrink-0';
   return [
     {
       label: t('nav.section.overview'),
@@ -122,7 +125,7 @@ function Sidebar() {
       {sidebarOpen && <div className="fixed inset-0 z-30 animate-fade-in bg-slate-950/40 backdrop-blur-[2px] lg:hidden" onClick={() => toggleSidebar(false)} />}
       <aside
         className={clsx(
-          'fixed inset-y-0 start-0 z-40 flex shrink-0 flex-col border-e border-line bg-sidebar transition-[width,transform] duration-300 ease-out lg:sticky lg:top-0 lg:h-screen',
+          'sidebar-night fixed inset-y-0 start-0 z-40 flex shrink-0 flex-col border-e border-white/5 transition-[width,transform] duration-300 ease-out lg:sticky lg:top-0 lg:h-screen',
           collapsed ? 'w-[17rem] lg:w-[4.5rem]' : 'w-[17rem]',
           sidebarOpen ? 'translate-x-0 shadow-pop lg:shadow-none' : 'max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full',
         )}
@@ -140,7 +143,7 @@ function Sidebar() {
           </button>
         </div>
         <nav className="flex-1 space-y-5 overflow-y-auto overflow-x-hidden px-3 pb-4 pt-2">
-          {groups.map((group) => {
+          {groups.map((group, groupIdx) => {
             const items = group.items.filter(
               (n) => (!n.perm || permissions.includes(n.perm)) && (!n.module || !entitlements || entitlements.modules.includes(n.module)) && (!n.platformOnly || platformAdmin),
             );
@@ -149,8 +152,8 @@ function Sidebar() {
               <div key={group.label}>
                 <p className={clsx('mb-1.5 px-3 text-2xs font-semibold uppercase tracking-[0.08em] text-subtle', collapsed && 'lg:invisible lg:h-0 lg:mb-0')}>{group.label}</p>
                 <ul className="space-y-0.5">
-                  {items.map((n) => (
-                    <li key={n.to}>
+                  {items.map((n, idx) => (
+                    <li key={n.to} style={{ ['--i' as string]: idx }}>
                       <NavLink
                         to={n.to}
                         end={n.to === '/'}
@@ -158,18 +161,17 @@ function Sidebar() {
                         onClick={() => toggleSidebar(false)}
                         className={({ isActive }) =>
                           clsx(
-                            'group relative flex h-9 items-center gap-3 rounded-[10px] px-3 text-sm font-medium transition-all duration-150',
+                            'nav-item group relative flex h-10 items-center gap-3 rounded-xl px-2 text-sm font-medium transition-all duration-200',
                             collapsed && 'lg:justify-center lg:px-0',
                             isActive
-                              ? 'bg-surface text-ink shadow-card ring-1 ring-line dark:bg-white/[0.07] dark:ring-white/5'
-                              : 'text-muted hover:bg-ink/[0.04] hover:text-ink dark:hover:bg-white/[0.04]',
+                              ? 'active'
+                              : 'text-muted hover:bg-white/[0.06] hover:text-ink',
                           )
                         }
                       >
                         {({ isActive }) => (
                           <>
-                            {isActive && <span className="absolute start-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-e-full bg-brand-600 animate-fade-in" />}
-                            <span className={clsx('transition-colors', isActive ? 'text-brand-600' : 'text-subtle group-hover:text-ink-2')}>{n.icon}</span>
+                            <span className="nav-chip" style={{ ['--hue' as string]: NAV_HUES[(groupIdx * 3 + idx) % NAV_HUES.length] }}>{n.icon}</span>
                             <span className={clsx('truncate', collapsed && 'lg:hidden')}>{n.label}</span>
                             {!previewAllows(n.to) && <span className={clsx('ms-auto rounded-full bg-ink/[0.06] px-1.5 py-0.5 text-[10px] font-semibold text-subtle dark:bg-white/[0.08]', collapsed && 'lg:hidden')}>{t('preview.soonBadge', { n: releaseFor(n.to) })}</span>}
                           </>
@@ -368,7 +370,7 @@ function Topbar() {
   const ThemeIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : SunMoon;
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-line bg-canvas/75 px-4 backdrop-blur-xl backdrop-saturate-150 md:px-6">
+    <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-line/70 bg-canvas/70 px-4 backdrop-blur-xl backdrop-saturate-150 md:px-6 after:absolute after:inset-x-0 after:-bottom-px after:h-px after:opacity-60 after:grad-spectrum">
       <button className="icon-btn lg:hidden" onClick={() => toggleSidebar(true)} aria-label="menu">
         <Menu className="h-5 w-5" />
       </button>
@@ -476,7 +478,7 @@ export function AppLayout() {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
-        {isPreview && <div className="border-b border-brand-200 bg-brand-50 px-4 py-2 text-center text-sm font-medium text-brand-800 dark:border-brand-500/20 dark:bg-brand-500/10 dark:text-brand-200">{t('preview.banner', { n: PREVIEW_RELEASE })} · <Link to="/explore" className="underline underline-offset-2">{t('preview.explore')}</Link></div>}
+        {isPreview && <div className="grad-spectrum animate-grad px-4 py-2 text-center text-sm font-semibold text-slate-950 [&_a]:font-bold">{t('preview.banner', { n: PREVIEW_RELEASE })} · <Link to="/explore" className="underline underline-offset-2">{t('preview.explore')}</Link></div>}
         {!online && <div className="animate-fade-in border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-sm font-medium text-amber-900 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-200">{t('common.offline')}</div>}
         <main className="mx-auto w-full max-w-[90rem] flex-1 px-4 py-6 md:px-8 md:py-8">
           <ErrorBoundary resetKey={location.pathname}>

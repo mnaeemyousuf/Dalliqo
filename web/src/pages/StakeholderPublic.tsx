@@ -100,7 +100,7 @@ export function PublicProjectPage() {
         <div className="space-y-4 lg:col-span-2">
           {p.coverUrl && <img src={p.coverUrl} alt="" className="h-64 w-full rounded-xl object-cover" />}
           <div>
-            <div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-bold">{p.name}</h1><StandingNote standing={p.standing} /><Badge color="blue">{t(`enums.projectStatus.${p.status}`)}</Badge></div>
+            <div className="flex flex-wrap items-center gap-2"><h1 className="text-3xl font-extrabold tracking-tight">{p.name}</h1><StandingNote standing={p.standing} /><Badge color="blue">{t(`enums.projectStatus.${p.status}`)}</Badge></div>
             <p className="mt-1 text-sm text-muted">{[t(`enums.projectType.${p.type}`), p.developerName, [p.address, p.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}</p>
             {p.description && <p className="mt-3 whitespace-pre-line text-sm">{p.description}</p>}
           </div>
@@ -380,12 +380,16 @@ export function PartnerPortalPage() {
   const paid = v.bookings.reduce((s, b) => s + (b.commission?.status === 'PAID' ? b.commission.amount : 0), 0);
   return (
     <Shell site={{ slug: '', name: v.business.name, tagline: t('partnerPortal.title'), phone: v.business.phone ?? null, whatsapp: null }}>
-      <h1 className="text-xl font-bold">{t('portal.hello', { name: v.partner.name })}</h1>
-      <p className="mb-5 text-sm text-muted">{t('partnerPortal.intro', { business: v.business.name })} <span className="ltr-nums">{v.partner.partnerNo}</span></p>
+      <div className="hero-spectrum relative mb-6 overflow-hidden rounded-[2rem] p-6 text-white shadow-pop sm:p-8">
+        <span className="pointer-events-none absolute -end-10 -top-16 h-56 w-56 rounded-full bg-yellow-300/30 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
+        <p className="relative text-xs font-bold uppercase tracking-[0.14em] text-yellow-200">{t('partnerPortal.title')}</p>
+        <h1 className="relative mt-1 text-3xl font-extrabold">{t('portal.hello', { name: v.partner.name })}</h1>
+        <p className="relative mt-1 text-sm text-white/85">{t('partnerPortal.intro', { business: v.business.name })} <span className="ltr-nums">{v.partner.partnerNo}</span></p>
+      </div>
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <Card bodyClassName="text-center"><p className="text-2xl font-bold">{v.bookings.length}</p><p className="text-xs text-muted">{t('partner.bookings')}</p></Card>
-        <Card bodyClassName="text-center"><p className="ltr-nums text-2xl font-bold">{formatPkr(earned)}</p><p className="text-xs text-muted">{t('partnerPortal.earned')}</p></Card>
-        <Card bodyClassName="text-center"><p className="ltr-nums text-2xl font-bold text-emerald-600">{formatPkr(paid)}</p><p className="text-xs text-muted">{t('partner.paid')}</p></Card>
+        <div className="metric card card-interactive relative overflow-hidden p-5 text-center"><p className="text-2xl font-extrabold">{v.bookings.length}</p><p className="text-xs text-muted">{t('partner.bookings')}</p></div>
+        <div className="metric card card-interactive relative overflow-hidden p-5 text-center"><p className="ltr-nums text-2xl font-extrabold">{formatPkr(earned)}</p><p className="text-xs text-muted">{t('partnerPortal.earned')}</p></div>
+        <div className="metric card card-interactive relative overflow-hidden p-5 text-center"><p className="ltr-nums text-2xl font-extrabold text-emerald-600">{formatPkr(paid)}</p><p className="text-xs text-muted">{t('partner.paid')}</p></div>
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">

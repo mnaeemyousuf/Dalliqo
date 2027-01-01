@@ -291,6 +291,9 @@ const STAT_TONES = {
   purple: 'from-violet-500/15 to-violet-500/5 text-violet-600 ring-violet-500/15 dark:text-violet-400',
 };
 
+/** Tone → spectrum hue on the tile (brand tiles take their hue from their position). */
+const STAT_HUE: Record<keyof typeof STAT_TONES, string | undefined> = { brand: undefined, green: 'good', amber: 'warn', red: 'bad', blue: 'sky', purple: 'violet' };
+
 function AnimatedNumber({ value }: { value: number }) {
   const v = useCountUp(value);
   return <>{v.toLocaleString('en-PK')}</>;
@@ -299,10 +302,10 @@ function AnimatedNumber({ value }: { value: number }) {
 /** KPI tile: icon, label and a value that counts up; links to the matching list. */
 export function Stat({ label, value, icon, tone = 'brand', to, hint, size = 'md' }: { label: string; value: ReactNode; icon?: ReactNode; tone?: keyof typeof STAT_TONES; to?: string; hint?: ReactNode; size?: 'md' | 'lg' }) {
   const body = (
-    <div className={clsx('card group relative flex h-full flex-col gap-3 overflow-hidden p-4', to && 'card-interactive', size === 'lg' && 'p-5')}>
+    <div data-tone={STAT_HUE[tone]} className={clsx('metric card group relative flex h-full flex-col gap-3 overflow-hidden p-4', to && 'card-interactive', size === 'lg' && 'p-5')}>
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs font-semibold text-muted">{label}</p>
-        {icon && <div className={clsx('rounded-[10px] bg-gradient-to-br p-2 ring-1 ring-inset transition-transform duration-300 group-hover:scale-110', STAT_TONES[tone])}>{icon}</div>}
+        {icon && <div className="metric-icon rounded-xl p-2 text-white transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">{icon}</div>}
       </div>
       <div className="mt-auto flex items-end justify-between gap-2">
         <p className={clsx('ltr-nums font-bold tracking-tight text-ink', size === 'lg' ? 'text-3xl' : 'text-2xl')}>{typeof value === 'number' ? <AnimatedNumber value={value} /> : value}</p>

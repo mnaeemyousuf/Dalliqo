@@ -59,24 +59,28 @@ function LangToggle() {
 export function Shell({ site, children }: { site?: Pick<Site, 'slug' | 'name' | 'tagline' | 'phone' | 'whatsapp'> | null; children: ReactNode }) {
   const { t } = useTranslation();
   return (
-    <div className="min-h-screen bg-canvas">
-      <header className="border-b border-line bg-surface">
+    <div className="min-h-screen">
+      <div className="grad-spectrum h-1" />
+      <header className="sticky top-0 z-30 border-b border-line/70 bg-surface/80 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
           {site ? (
-            <Link to={`/w/${site.slug}`} className="min-w-0">
-              <p className="truncate text-lg font-bold">{site.name}</p>
+            <Link to={`/w/${site.slug}`} className="flex min-w-0 items-center gap-3">
+              <span className="hero-spectrum flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold text-white shadow-lg">{site.name[0]}</span>
+              <span className="min-w-0">
+              <p className="truncate text-lg font-extrabold">{site.name}</p>
               {site.tagline && <p className="truncate text-xs text-muted">{site.tagline}</p>}
+              </span>
             </Link>
           ) : <BrandLogo className="h-7" />}
           <span className="ms-auto flex items-center gap-2">
             {site?.phone && <a href={`tel:${site.phone}`} className="hidden items-center gap-1 text-sm text-muted hover:text-brand-600 sm:flex"><Phone className="h-4 w-4" /><span className="ltr-nums">{site.phone}</span></a>}
-            {site?.whatsapp && <a href={whatsappLink(site.whatsapp, t('site.waHello', { name: site.name }))} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
+            {site?.whatsapp && <a href={whatsappLink(site.whatsapp, t('site.waHello', { name: site.name }))} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 [background:linear-gradient(120deg,#059669,#22c55e)]"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
             <LangToggle />
           </span>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
-      <footer className="mx-auto max-w-6xl px-4 pb-8 pt-4 text-center text-xs text-muted">{t('site.poweredBy')} <a className="font-semibold hover:text-brand-600" href="/" target="_blank" rel="noopener">Stateown</a></footer>
+      <footer className="sidebar-night mt-16"><div className="grad-spectrum h-1" /><p className="mx-auto max-w-6xl px-4 py-6 text-center text-xs text-muted">{t('site.poweredBy')} <a className="font-bold text-grad" href="/" target="_blank" rel="noopener">Stateown</a></p></footer>
     </div>
   );
 }
@@ -95,14 +99,14 @@ function ListingCard({ l, slug }: { l: PublicListing; slug: string }) {
   const { t } = useTranslation();
   const size = useSizeLabel();
   return (
-    <Link to={`/w/${slug}/p/${l._id}`} className="card group block overflow-hidden transition hover:shadow-lg">
-      <div className="relative aspect-[4/3] bg-surface-2">
-        {l.coverThumbnailUrl || l.coverImageUrl ? <img src={l.coverThumbnailUrl ?? l.coverImageUrl!} alt="" loading="lazy" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-subtle"><MapPin className="h-8 w-8" /></div>}
+    <Link to={`/w/${slug}/p/${l._id}`} className="card group block overflow-hidden !rounded-2xl transition duration-300 hover:-translate-y-1.5 hover:shadow-pop">
+      <div className="relative aspect-[4/3] overflow-hidden bg-surface-2">
+        {l.coverThumbnailUrl || l.coverImageUrl ? <img src={l.coverThumbnailUrl ?? l.coverImageUrl!} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" /> : <div className="flex h-full items-center justify-center text-subtle"><MapPin className="h-8 w-8" /></div>}
         <span className="absolute start-2 top-2"><Badge color={l.listingPurpose === 'RENT' ? 'purple' : 'blue'}>{t(`enums.listingPurpose.${l.listingPurpose}`)}</Badge></span>
         {l.verified && <span className="absolute end-2 top-2 flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-2xs font-semibold text-emerald-700"><BadgeCheck className="h-3.5 w-3.5" />{t('site.verified')}</span>}
       </div>
       <div className="space-y-1 p-3">
-        <p className="ltr-nums text-lg font-bold text-brand-600">{formatPkr(l.price)}{l.listingPurpose === 'RENT' && <span className="text-xs font-normal text-muted"> / {t('site.month')}</span>}</p>
+        <p className="ltr-nums text-grad text-xl font-extrabold">{formatPkr(l.price)}{l.listingPurpose === 'RENT' && <span className="text-xs font-normal text-muted"> / {t('site.month')}</span>}</p>
         <p className="line-clamp-1 font-medium">{l.headline || `${size(l.size, l.sizeUnit)} ${t(`enums.propertyType.${l.propertyType}`)}`}</p>
         <p className="line-clamp-1 text-xs text-muted">{placeLabel(l.location)}</p>
         <p className="flex flex-wrap gap-3 pt-1 text-xs text-muted">
@@ -133,7 +137,7 @@ export function PublicAgentPage() {
       <Link to={`/w/${slug}`} className="mb-3 inline-block text-sm text-muted hover:text-brand-600">← {t('site.allListings')}</Link>
       <Card className="mb-6">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-600 text-xl font-bold text-white">{initials}</span>
+          <span className="hero-spectrum flex h-20 w-20 items-center justify-center rounded-3xl text-2xl font-extrabold text-white shadow-pop">{initials}</span>
           <div className="min-w-0">
             <h1 className="text-xl font-bold">{agent.fullName}</h1>
             <p className="text-sm text-muted">{t('site.agentAt', { name: site.name })} · {t('site.heroCount', { count: agent.listingCount })}</p>
@@ -148,7 +152,7 @@ export function PublicAgentPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 3 }, (_, i) => <div key={i} className="aspect-[4/3] animate-pulse rounded-xl bg-surface-2" />)}</div>
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{listings.data.data.map((l) => <ListingCard key={l._id} l={l} slug={slug} />)}</div>
+          <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{listings.data.data.map((l, i) => <div key={l._id} style={{ ['--i' as string]: i }}><ListingCard l={l} slug={slug} /></div>)}</div>
           {meta && meta.totalPages > 1 && <div className="mt-4"><Pagination page={meta.page} totalPages={meta.totalPages} total={meta.total} limit={meta.limit} onChange={setPage} /></div>}
         </>
       )}
@@ -181,12 +185,16 @@ export function PublicSitePage() {
   const meta = listings.data?.meta;
   return (
     <Shell site={s}>
-      <section className="mb-6 rounded-2xl bg-brand-600 p-6 text-white sm:p-10">
-        <h1 className="text-2xl font-bold sm:text-3xl">{s.tagline || t('site.heroTitle', { name: s.name })}</h1>
-        <p className="mt-1 text-sm opacity-90">{t('site.heroCount', { count: s.listingCount })}{s.city ? ` · ${s.city}` : ''}</p>
-        <form className="mt-5 flex flex-wrap gap-2" onSubmit={(e) => (e.preventDefault(), set('q', q.trim()))}>
-          <input className="min-w-[14rem] flex-1 rounded-lg border-0 px-3 py-2.5 text-sm text-gray-900" placeholder={t('site.searchPlaceholder')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('site.searchPlaceholder')} />
-          <button className="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-brand-600 hover:bg-brand-50" type="submit">{t('common.search')}</button>
+      <section className="hero-spectrum relative mb-8 overflow-hidden rounded-[2rem] p-7 text-white shadow-pop sm:p-12">
+        <span className="pointer-events-none absolute -end-16 -top-20 h-72 w-72 rounded-full bg-yellow-300/30 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
+        <span className="pointer-events-none absolute -bottom-24 start-10 h-64 w-64 rounded-full bg-emerald-300/30 blur-3xl [animation:blob_20s_ease-in-out_infinite_reverse]" />
+        <span className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
+        <p className="relative text-xs font-bold uppercase tracking-[0.14em] text-yellow-200">{s.name}</p>
+        <h1 className="relative mt-1 max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">{s.tagline || t('site.heroTitle', { name: s.name })}</h1>
+        <p className="relative mt-2 text-sm opacity-90">{t('site.heroCount', { count: s.listingCount })}{s.city ? ` · ${s.city}` : ''}</p>
+        <form className="relative mt-7 flex max-w-2xl flex-wrap gap-2 rounded-2xl border border-white/20 bg-white/10 p-2 backdrop-blur-xl" onSubmit={(e) => (e.preventDefault(), set('q', q.trim()))}>
+          <input className="min-w-[14rem] flex-1 rounded-xl border-0 bg-white px-4 py-3 text-sm text-gray-900 outline-none" placeholder={t('site.searchPlaceholder')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('site.searchPlaceholder')} />
+          <button className="btn-accent !h-auto !rounded-xl !px-6 !py-3" type="submit">{t('common.search')}</button>
         </form>
       </section>
       <div className="mb-4 flex flex-wrap gap-2">
@@ -202,7 +210,7 @@ export function PublicSitePage() {
         <EmptyState title={t('site.noResults')} icon={<Search className="h-6 w-6" />} />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{listings.data.data.map((l) => <ListingCard key={l._id} l={l} slug={slug} />)}</div>
+          <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{listings.data.data.map((l, i) => <div key={l._id} style={{ ['--i' as string]: i }}><ListingCard l={l} slug={slug} /></div>)}</div>
           {meta && meta.totalPages > 1 && <div className="mt-4"><Pagination page={meta.page} totalPages={meta.totalPages} total={meta.total} limit={meta.limit} onChange={(p) => set('page', String(p))} /></div>}
         </>
       )}
@@ -210,7 +218,7 @@ export function PublicSitePage() {
         <div className="mt-8">
           <p className="mb-2 text-sm font-semibold">{t('site.ourAgents')}</p>
           <div className="flex flex-wrap gap-2">
-            {s.agents.map((a) => <Link key={a._id} to={`/w/${slug}/a/${a._id}`} className="chip ring-1 ring-inset ring-line hover:bg-surface-2">{a.fullName}</Link>)}
+            {s.agents.map((a) => <Link key={a._id} to={`/w/${slug}/a/${a._id}`} className="flex items-center gap-2 rounded-full border border-line bg-surface py-1 pe-3 ps-1 text-sm font-semibold shadow-xs transition hover:-translate-y-0.5 hover:shadow-lift"><span className="grad-ocean flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white">{a.fullName[0]}</span>{a.fullName}</Link>)}
           </div>
         </div>
       )}
@@ -507,8 +515,12 @@ export function PortalPage() {
   const b = v.business;
   return (
     <Shell site={{ slug: '', name: b.name, tagline: t('portal.title'), phone: b.phone, whatsapp: b.whatsapp }}>
-      <h1 className="text-xl font-bold">{t('portal.hello', { name: v.party.fullName })}</h1>
-      <p className="mb-5 text-sm text-muted">{v.kind === 'CLIENT' ? t('portal.clientIntro', { business: b.name }) : t('portal.ownerIntro', { business: b.name })} {t('portal.validUntil', { date: formatDate(v.expiresAt) })}</p>
+      <div className="hero-spectrum relative mb-6 overflow-hidden rounded-[2rem] p-6 text-white shadow-pop sm:p-8 [&_.text-muted]:!text-white/85">
+        <span className="pointer-events-none absolute -end-10 -top-16 h-56 w-56 rounded-full bg-yellow-300/30 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
+        <p className="relative text-xs font-bold uppercase tracking-[0.14em] text-yellow-200">{t('portal.title')}</p>
+      <h1 className="relative mt-1 text-3xl font-extrabold">{t('portal.hello', { name: v.party.fullName })}</h1>
+      <p className="relative mt-1 text-sm text-muted">{v.kind === 'CLIENT' ? t('portal.clientIntro', { business: b.name }) : t('portal.ownerIntro', { business: b.name })} {t('portal.validUntil', { date: formatDate(v.expiresAt) })}</p>
+      </div>
       <div className="space-y-4">
         {v.requirement && <PreferencesCard token={token} req={v.requirement} editable={!!v.settings?.allowPreferenceUpdates} onSaved={() => void q.refetch()} />}
         {v.kind === 'CLIENT' && v.settings?.showMatches && <MatchesCard token={token} matches={v.matches ?? []} canVisit={!!v.settings?.allowVisitRequests} onChange={() => void q.refetch()} />}
