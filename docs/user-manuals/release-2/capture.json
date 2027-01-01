@@ -1,0 +1,5594 @@
+{
+ "owner": {
+  "menu": [
+   [
+    "/",
+    "Dashboard"
+   ],
+   [
+    "/assistant",
+    "Assistant"
+   ],
+   [
+    "/my-day",
+    "My Day"
+   ],
+   [
+    "/tasks",
+    "Tasks"
+   ],
+   [
+    "/approvals",
+    "Approvals"
+   ],
+   [
+    "/clients",
+    "Clients"
+   ],
+   [
+    "/properties",
+    "Properties"
+   ],
+   [
+    "/owners",
+    "Owners"
+   ],
+   [
+    "/matches",
+    "Matches"
+   ],
+   [
+    "/followups",
+    "Follow-ups"
+   ],
+   [
+    "/verifications",
+    "Verifications"
+   ],
+   [
+    "/deals",
+    "Deals"
+   ],
+   [
+    "/agreements",
+    "Agreements"
+   ],
+   [
+    "/projects",
+    "Projects"
+   ],
+   [
+    "/construction",
+    "Construction"
+   ],
+   [
+    "/partners",
+    "Channel partners"
+   ],
+   [
+    "/leases",
+    "Rentals"
+   ],
+   [
+    "/maintenance",
+    "Maintenance"
+   ],
+   [
+    "/installments",
+    "Installments"
+   ],
+   [
+    "/finance",
+    "Income & expense"
+   ],
+   [
+    "/portfolio",
+    "Portfolio"
+   ],
+   [
+    "/association",
+    "Association"
+   ],
+   [
+    "/marketing",
+    "Marketing"
+   ],
+   [
+    "/documents",
+    "Documents"
+   ],
+   [
+    "/reports",
+    "Reports"
+   ],
+   [
+    "/network",
+    "Agents & allocation"
+   ],
+   [
+    "/inbox",
+    "Inbox"
+   ],
+   [
+    "/calendar",
+    "Team calendar"
+   ],
+   [
+    "/sales-desk",
+    "Sales desk"
+   ],
+   [
+    "/commissions",
+    "Commissions"
+   ],
+   [
+    "/books",
+    "Accounts & books"
+   ],
+   [
+    "/procurement",
+    "Procurement"
+   ],
+   [
+    "/handover",
+    "Possession & handover"
+   ],
+   [
+    "/land",
+    "Land bank"
+   ],
+   [
+    "/marketplace-desk",
+    "Marketplace desk"
+   ],
+   [
+    "/team-hub",
+    "Team hub"
+   ],
+   [
+    "/report-builder",
+    "Report builder"
+   ],
+   [
+    "/users",
+    "Users"
+   ],
+   [
+    "/notifications",
+    "Notifications"
+   ],
+   [
+    "/audit",
+    "Audit log"
+   ],
+   [
+    "/settings",
+    "Settings"
+   ]
+  ],
+  "screens": {
+   "/": {
+    "label": "Dashboard",
+    "shot": "owner--dashboard.jpg",
+    "title": "Good evening, Muhammad",
+    "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
+    "buttons": [
+     "My Day",
+     "7 days",
+     "30 days",
+     "12 months"
+    ],
+    "tabs": [
+     "7 days",
+     "30 days",
+     "12 months"
+    ]
+   },
+   "/my-day": {
+    "label": "My Day",
+    "shot": "owner--my-day.jpg",
+    "title": "My Day",
+    "subtitle": "Your daily command centre",
+    "buttons": [
+     "Mine",
+     "Everyone",
+     "Mark done"
+    ],
+    "tabs": [
+     "Mine",
+     "Everyone"
+    ]
+   },
+   "/tasks": {
+    "label": "Tasks",
+    "shot": "owner--tasks.jpg",
+    "title": "Tasks",
+    "subtitle": "Your work, your team’s work and action plans",
+    "buttons": [
+     "Start an action plan",
+     "New task",
+     "Assigned to me",
+     "Created by me",
+     "Everyone"
+    ],
+    "tabs": [
+     "Assigned to me",
+     "Created by me",
+     "Everyone"
+    ]
+   },
+   "/approvals": {
+    "label": "Approvals",
+    "shot": "owner--approvals.jpg",
+    "title": "Approvals",
+    "subtitle": "Discounts, refunds, payouts, change orders and other decisions",
+    "buttons": [
+     "Request approval",
+     "Waiting for me",
+     "My requests",
+     "All",
+     "Approve",
+     "Reject"
+    ],
+    "tabs": [
+     "Waiting for me",
+     "My requests",
+     "All"
+    ]
+   },
+   "/clients": {
+    "label": "Clients",
+    "shot": "owner--clients.jpg",
+    "title": "Clients",
+    "subtitle": "",
+    "buttons": [
+     "Import",
+     "Add client",
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties": {
+    "label": "Properties",
+    "shot": "owner--properties.jpg",
+    "title": "Properties",
+    "subtitle": "",
+    "buttons": [
+     "Import",
+     "Add property",
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties/:id": {
+    "label": "Properties — record page",
+    "shot": "owner--properties-record.jpg",
+    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
+    "buttons": [
+     "Change status",
+     "Follow-up",
+     "Confirm availability",
+     "On website",
+     "WhatsApp",
+     "Share",
+     "Brochure",
+     "QR code",
+     "Edit",
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals"
+    ],
+    "tabs": [
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals",
+     "Verification",
+     "Documents",
+     "Notes",
+     "ops.interest",
+     "Activity"
+    ]
+   },
+   "/owners": {
+    "label": "Owners",
+    "shot": "owner--owners.jpg",
+    "title": "Owners",
+    "subtitle": "",
+    "buttons": [
+     "Add owner"
+    ],
+    "tabs": []
+   },
+   "/matches": {
+    "label": "Matches",
+    "shot": "owner--matches.jpg",
+    "title": "Matches",
+    "subtitle": "",
+    "buttons": [
+     "Recalculate all",
+     "Client → Properties",
+     "Property → Clients"
+    ],
+    "tabs": [
+     "Client → Properties",
+     "Property → Clients"
+    ]
+   },
+   "/followups": {
+    "label": "Follow-ups",
+    "shot": "owner--followups.jpg",
+    "title": "Follow-ups",
+    "subtitle": "",
+    "buttons": [
+     "Add follow-up",
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done",
+     "Reschedule",
+     "Mark done"
+    ],
+    "tabs": [
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done"
+    ]
+   },
+   "/verifications": {
+    "label": "Verifications",
+    "shot": "owner--verifications.jpg",
+    "title": "Verification queue",
+    "subtitle": "Listings waiting for document and site checks",
+    "buttons": [],
+    "tabs": []
+   },
+   "/deals": {
+    "label": "Deals",
+    "shot": "owner--deals.jpg",
+    "title": "Deals",
+    "subtitle": "Pipeline from inquiry to transfer, with commission",
+    "buttons": [
+     "New deal"
+    ],
+    "tabs": []
+   },
+   "/deals/:id": {
+    "label": "Deals — record page",
+    "shot": "owner--deals-record.jpg",
+    "title": "DL-000005 Site visit",
+    "subtitle": "RE-000011 · Usman Siddiqui",
+    "buttons": [
+     "Edit",
+     "Inquiry",
+     "Qualified",
+     "Site visit",
+     "Negotiation",
+     "Offer accepted",
+     "Token / bayana",
+     "Agreement",
+     "Payment",
+     "Transfer",
+     "Closed (won)",
+     "Lost",
+     "Approve",
+     "Commission"
+    ],
+    "tabs": [
+     "Commission",
+     "Negotiation",
+     "Closing checklist10",
+     "Agreements",
+     "Documents",
+     "Notes",
+     "Activity"
+    ]
+   },
+   "/agreements": {
+    "label": "Agreements",
+    "shot": "owner--agreements.jpg",
+    "title": "Agreements",
+    "subtitle": "Sale, rent and token agreements from templates, in English or Urdu, with every version kept.",
+    "buttons": [
+     "Templates",
+     "New agreement"
+    ],
+    "tabs": []
+   },
+   "/projects": {
+    "label": "Projects",
+    "shot": "owner--projects.jpg",
+    "title": "Projects",
+    "subtitle": "Developer projects, unit inventory, bookings, approvals and construction progress",
+    "buttons": [
+     "New project"
+    ],
+    "tabs": []
+   },
+   "/construction": {
+    "label": "Construction",
+    "shot": "owner--construction.jpg",
+    "title": "Construction",
+    "subtitle": "Daily site reports, change orders and contractors",
+    "buttons": [
+     "Daily reports",
+     "Change orders",
+     "Contractors",
+     "New daily report"
+    ],
+    "tabs": [
+     "Daily reports",
+     "Change orders",
+     "Contractors"
+    ]
+   },
+   "/partners": {
+    "label": "Channel partners",
+    "shot": "owner--partners.jpg",
+    "title": "Channel partners",
+    "subtitle": "Outside brokers selling your projects, their registered buyers and commissions",
+    "buttons": [
+     "Add partner"
+    ],
+    "tabs": []
+   },
+   "/leases": {
+    "label": "Rentals",
+    "shot": "owner--leases.jpg",
+    "title": "Rentals",
+    "subtitle": "Leases, rent schedules and collections",
+    "buttons": [
+     "New lease"
+    ],
+    "tabs": []
+   },
+   "/maintenance": {
+    "label": "Maintenance",
+    "shot": "owner--maintenance.jpg",
+    "title": "Maintenance",
+    "subtitle": "Repair requests from tenants, owners and buyers, vendors and costs",
+    "buttons": [
+     "Requests",
+     "Vendors",
+     "New request"
+    ],
+    "tabs": [
+     "Requests",
+     "Vendors"
+    ]
+   },
+   "/installments": {
+    "label": "Installments",
+    "shot": "owner--installments.jpg",
+    "title": "Installment plans",
+    "subtitle": "Buyer payment plans — booking, down payment, installments and possession",
+    "buttons": [
+     "New plan"
+    ],
+    "tabs": []
+   },
+   "/finance": {
+    "label": "Income & expense",
+    "shot": "owner--finance.jpg",
+    "title": "Income & expense",
+    "subtitle": "Office income, expenses and receipts. Commission received on deals is added automatically.",
+    "buttons": [
+     "Categories",
+     "Add entry",
+     "Entries",
+     "Report"
+    ],
+    "tabs": [
+     "Entries",
+     "Report"
+    ]
+   },
+   "/portfolio": {
+    "label": "Portfolio",
+    "shot": "owner--portfolio.jpg",
+    "title": "Investment portfolio",
+    "subtitle": "Holdings, income, expenses, valuations and returns",
+    "buttons": [
+     "New holding"
+    ],
+    "tabs": []
+   },
+   "/association": {
+    "label": "Association",
+    "shot": "owner--association.jpg",
+    "title": "Association",
+    "subtitle": "Members, dues, events, committees and complaints",
+    "buttons": [
+     "New member",
+     "Members",
+     "Events",
+     "Complaints",
+     "Settings"
+    ],
+    "tabs": [
+     "Members",
+     "Events",
+     "Complaints",
+     "Settings"
+    ]
+   },
+   "/marketing": {
+    "label": "Marketing",
+    "shot": "owner--marketing.jpg",
+    "title": "Marketing",
+    "subtitle": "Your website, inquiries, campaigns and WhatsApp in one place",
+    "buttons": [
+     "View website",
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ],
+    "tabs": [
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ]
+   },
+   "/documents": {
+    "label": "Documents",
+    "shot": "owner--documents.jpg",
+    "title": "Documents",
+    "subtitle": "Open a client, property or owner to upload documents to it.",
+    "buttons": [
+     "Preview",
+     "Rename"
+    ],
+    "tabs": []
+   },
+   "/reports": {
+    "label": "Reports",
+    "shot": "owner--reports.jpg",
+    "title": "Reports & exports",
+    "subtitle": "Download Excel or PDF reports of your data",
+    "buttons": [
+     "Excel",
+     "PDF",
+     "ops.setTargets",
+     "Excel (.xlsx)",
+     "PDF report",
+     "All entries (Excel)",
+     "ops.print",
+     "Download"
+    ],
+    "tabs": []
+   },
+   "/network": {
+    "label": "Agents & allocation",
+    "shot": "owner--network.jpg",
+    "title": "Agents & unit allocation",
+    "subtitle": "Add your own agents or independent estate agents, and allocate units of Yousuf Estate & Builders projects to them. Agents keep their own Stateown account and can also sell for other builders.",
+    "buttons": [
+     "Add agent",
+     "Agents6",
+     "Allocate units",
+     "Requests from agents2",
+     "Performance",
+     "Pause"
+    ],
+    "tabs": [
+     "Agents6",
+     "Allocate units",
+     "Requests from agents2",
+     "Performance"
+    ]
+   },
+   "/inbox": {
+    "label": "Inbox",
+    "shot": "owner--inbox.jpg",
+    "title": "Inbox",
+    "subtitle": "Every conversation in one place: WhatsApp, e-mail, marketplace inquiries, lead forms and portal messages, assigned to an owner.",
+    "buttons": [
+     "Send"
+    ],
+    "tabs": []
+   },
+   "/calendar": {
+    "label": "Team calendar",
+    "shot": "owner--calendar.jpg",
+    "title": "Team calendar",
+    "subtitle": "Site visits, calls, meetings, registries and handovers for the whole team; syncs with Google Calendar in release 4.",
+    "buttons": [
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/sales-desk": {
+    "label": "Sales desk",
+    "shot": "owner--sales-desk.jpg",
+    "title": "Sales desk",
+    "subtitle": "Live inventory for Yousuf Residencia: holds, bookings, allocations to agents and partners, cancellations, swaps, letters and KYC.",
+    "buttons": [
+     "New EOI",
+     "New booking",
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC",
+     "All",
+     "Available · 25",
+     "Held · 6",
+     "Booked · 13",
+     "Allotted · 17"
+    ],
+    "tabs": [
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC"
+    ]
+   },
+   "/commissions": {
+    "label": "Commissions",
+    "shot": "owner--commissions.jpg",
+    "title": "Commissions & payouts",
+    "subtitle": "Commission plans with slabs and splits, monthly payout runs with tax deduction, and statements for every agent and partner.",
+    "buttons": [
+     "New payout run",
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs",
+     "Statement"
+    ],
+    "tabs": [
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs"
+    ]
+   },
+   "/books": {
+    "label": "Accounts & books",
+    "shot": "owner--books.jpg",
+    "title": "Accounts & books",
+    "subtitle": "Double-entry books: chart of accounts, journal, ledgers, trial balance, bank reconciliation, cheques, payables, tax and owner statements.",
+    "buttons": [
+     "Export",
+     "Journal entry",
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ],
+    "tabs": [
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ]
+   },
+   "/procurement": {
+    "label": "Procurement",
+    "shot": "owner--procurement.jpg",
+    "title": "Procurement",
+    "subtitle": "Purchase requests, orders, goods received, BOQ budget against actual, site stock and suppliers.",
+    "buttons": [
+     "New request",
+     "New purchase order",
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ],
+    "tabs": [
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ]
+   },
+   "/handover": {
+    "label": "Possession & handover",
+    "shot": "owner--handover.jpg",
+    "title": "Possession & handover",
+    "subtitle": "Readiness of each allotted unit, snag lists with contractors, and the key handover schedule.",
+    "buttons": [
+     "Log a snag",
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ],
+    "tabs": [
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ]
+   },
+   "/land": {
+    "label": "Land bank",
+    "shot": "owner--land.jpg",
+    "title": "Land bank",
+    "subtitle": "Land acquisition from first negotiation to registry and mutation, with payments and title documents.",
+    "buttons": [
+     "Add parcel"
+    ],
+    "tabs": []
+   },
+   "/marketplace-desk": {
+    "label": "Marketplace desk",
+    "shot": "owner--marketplace-desk.jpg",
+    "title": "Marketplace desk",
+    "subtitle": "Your listings on Stateown Explore: views, leads, boosts and credits, TruCheck verification, and buyer reviews.",
+    "buttons": [
+     "Open Explore",
+     "Listings",
+     "Boosts & credits",
+     "Reviews3",
+     "Re-verify",
+     "Boost"
+    ],
+    "tabs": [
+     "Listings",
+     "Boosts & credits",
+     "Reviews3"
+    ]
+   },
+   "/team-hub": {
+    "label": "Team hub",
+    "shot": "owner--team-hub.jpg",
+    "title": "Team hub",
+    "subtitle": "Targets and leaderboard, field attendance with check-ins, and onboarding of new agents (CNIC, licence, agreement, training).",
+    "buttons": [
+     "Onboard someone",
+     "Targets & leaderboard",
+     "Attendance today",
+     "Onboarding3"
+    ],
+    "tabs": [
+     "Targets & leaderboard",
+     "Attendance today",
+     "Onboarding3"
+    ]
+   },
+   "/report-builder": {
+    "label": "Report builder",
+    "shot": "owner--report-builder.jpg",
+    "title": "Report builder",
+    "subtitle": "Build your own reports from any data, save them, and schedule them by e-mail or WhatsApp.",
+    "buttons": [
+     "Save report",
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/users": {
+    "label": "Users",
+    "shot": "owner--users.jpg",
+    "title": "Users",
+    "subtitle": "",
+    "buttons": [
+     "Add user",
+     "Permissions",
+     "Set temporary password",
+     "Suspend",
+     "Remove",
+     "New role"
+    ],
+    "tabs": []
+   },
+   "/notifications": {
+    "label": "Notifications",
+    "shot": "owner--notifications.jpg",
+    "title": "Notifications",
+    "subtitle": "",
+    "buttons": [
+     "Mark all as read",
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ],
+    "tabs": [
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ]
+   },
+   "/audit": {
+    "label": "Audit log",
+    "shot": "owner--audit.jpg",
+    "title": "Audit log",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   },
+   "/settings": {
+    "label": "Settings",
+    "shot": "owner--settings.jpg",
+    "title": "Settings",
+    "subtitle": "",
+    "buttons": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About",
+     "Save"
+    ],
+    "tabs": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About"
+    ]
+   },
+   "#network-allocate": {
+    "label": "Allocate units",
+    "shot": "owner--network-allocate.jpg",
+    "title": "Allocate units",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   },
+   "#network-add": {
+    "label": "Add agent",
+    "shot": "owner--network-add.jpg",
+    "title": "Add agent",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   },
+   "#network-requests": {
+    "label": "Requests from agents",
+    "shot": "owner--network-requests.jpg",
+    "title": "Requests from agents",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   }
+  }
+ },
+ "family": {
+  "menu": [
+   [
+    "/",
+    "Dashboard"
+   ],
+   [
+    "/assistant",
+    "Assistant"
+   ],
+   [
+    "/my-day",
+    "My Day"
+   ],
+   [
+    "/tasks",
+    "Tasks"
+   ],
+   [
+    "/approvals",
+    "Approvals"
+   ],
+   [
+    "/clients",
+    "Clients"
+   ],
+   [
+    "/properties",
+    "Properties"
+   ],
+   [
+    "/owners",
+    "Owners"
+   ],
+   [
+    "/matches",
+    "Matches"
+   ],
+   [
+    "/followups",
+    "Follow-ups"
+   ],
+   [
+    "/verifications",
+    "Verifications"
+   ],
+   [
+    "/deals",
+    "Deals"
+   ],
+   [
+    "/agreements",
+    "Agreements"
+   ],
+   [
+    "/projects",
+    "Projects"
+   ],
+   [
+    "/construction",
+    "Construction"
+   ],
+   [
+    "/leases",
+    "Rentals"
+   ],
+   [
+    "/maintenance",
+    "Maintenance"
+   ],
+   [
+    "/installments",
+    "Installments"
+   ],
+   [
+    "/finance",
+    "Income & expense"
+   ],
+   [
+    "/portfolio",
+    "Portfolio"
+   ],
+   [
+    "/marketing",
+    "Marketing"
+   ],
+   [
+    "/documents",
+    "Documents"
+   ],
+   [
+    "/reports",
+    "Reports"
+   ],
+   [
+    "/inbox",
+    "Inbox"
+   ],
+   [
+    "/calendar",
+    "Team calendar"
+   ],
+   [
+    "/sales-desk",
+    "Sales desk"
+   ],
+   [
+    "/commissions",
+    "Commissions"
+   ],
+   [
+    "/books",
+    "Accounts & books"
+   ],
+   [
+    "/procurement",
+    "Procurement"
+   ],
+   [
+    "/handover",
+    "Possession & handover"
+   ],
+   [
+    "/land",
+    "Land bank"
+   ],
+   [
+    "/marketplace-desk",
+    "Marketplace desk"
+   ],
+   [
+    "/team-hub",
+    "Team hub"
+   ],
+   [
+    "/report-builder",
+    "Report builder"
+   ],
+   [
+    "/users",
+    "Users"
+   ],
+   [
+    "/notifications",
+    "Notifications"
+   ],
+   [
+    "/settings",
+    "Settings"
+   ]
+  ],
+  "screens": {
+   "/": {
+    "label": "Dashboard",
+    "shot": "family--dashboard.jpg",
+    "title": "Good evening, Ahmed",
+    "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
+    "buttons": [
+     "My Day",
+     "7 days",
+     "30 days",
+     "12 months"
+    ],
+    "tabs": [
+     "7 days",
+     "30 days",
+     "12 months"
+    ]
+   },
+   "/my-day": {
+    "label": "My Day",
+    "shot": "family--my-day.jpg",
+    "title": "My Day",
+    "subtitle": "Your daily command centre",
+    "buttons": [
+     "Mine",
+     "Everyone",
+     "Mark done"
+    ],
+    "tabs": [
+     "Mine",
+     "Everyone"
+    ]
+   },
+   "/tasks": {
+    "label": "Tasks",
+    "shot": "family--tasks.jpg",
+    "title": "Tasks",
+    "subtitle": "Your work, your team’s work and action plans",
+    "buttons": [
+     "Start an action plan",
+     "New task",
+     "Assigned to me",
+     "Created by me",
+     "Everyone"
+    ],
+    "tabs": [
+     "Assigned to me",
+     "Created by me",
+     "Everyone"
+    ]
+   },
+   "/approvals": {
+    "label": "Approvals",
+    "shot": "family--approvals.jpg",
+    "title": "Approvals",
+    "subtitle": "Discounts, refunds, payouts, change orders and other decisions",
+    "buttons": [
+     "Request approval",
+     "Waiting for me",
+     "My requests",
+     "All",
+     "Approve",
+     "Reject"
+    ],
+    "tabs": [
+     "Waiting for me",
+     "My requests",
+     "All"
+    ]
+   },
+   "/clients": {
+    "label": "Clients",
+    "shot": "family--clients.jpg",
+    "title": "Clients",
+    "subtitle": "",
+    "buttons": [
+     "Import",
+     "Add client",
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties": {
+    "label": "Properties",
+    "shot": "family--properties.jpg",
+    "title": "Properties",
+    "subtitle": "",
+    "buttons": [
+     "Import",
+     "Add property",
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties/:id": {
+    "label": "Properties — record page",
+    "shot": "family--properties-record.jpg",
+    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
+    "buttons": [
+     "Change status",
+     "Follow-up",
+     "Confirm availability",
+     "On website",
+     "WhatsApp",
+     "Share",
+     "Brochure",
+     "QR code",
+     "Edit",
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals"
+    ],
+    "tabs": [
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals",
+     "Verification",
+     "Documents",
+     "Notes",
+     "ops.interest",
+     "Activity"
+    ]
+   },
+   "/owners": {
+    "label": "Owners",
+    "shot": "family--owners.jpg",
+    "title": "Owners",
+    "subtitle": "",
+    "buttons": [
+     "Add owner"
+    ],
+    "tabs": []
+   },
+   "/matches": {
+    "label": "Matches",
+    "shot": "family--matches.jpg",
+    "title": "Matches",
+    "subtitle": "",
+    "buttons": [
+     "Recalculate all",
+     "Client → Properties",
+     "Property → Clients"
+    ],
+    "tabs": [
+     "Client → Properties",
+     "Property → Clients"
+    ]
+   },
+   "/followups": {
+    "label": "Follow-ups",
+    "shot": "family--followups.jpg",
+    "title": "Follow-ups",
+    "subtitle": "",
+    "buttons": [
+     "Add follow-up",
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done",
+     "Reschedule",
+     "Mark done"
+    ],
+    "tabs": [
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done"
+    ]
+   },
+   "/verifications": {
+    "label": "Verifications",
+    "shot": "family--verifications.jpg",
+    "title": "Verification queue",
+    "subtitle": "Listings waiting for document and site checks",
+    "buttons": [],
+    "tabs": []
+   },
+   "/deals": {
+    "label": "Deals",
+    "shot": "family--deals.jpg",
+    "title": "Deals",
+    "subtitle": "Pipeline from inquiry to transfer, with commission",
+    "buttons": [
+     "New deal"
+    ],
+    "tabs": []
+   },
+   "/deals/:id": {
+    "label": "Deals — record page",
+    "shot": "family--deals-record.jpg",
+    "title": "DL-000005 Site visit",
+    "subtitle": "RE-000011 · Usman Siddiqui",
+    "buttons": [
+     "Edit",
+     "Inquiry",
+     "Qualified",
+     "Site visit",
+     "Negotiation",
+     "Offer accepted",
+     "Token / bayana",
+     "Agreement",
+     "Payment",
+     "Transfer",
+     "Closed (won)",
+     "Lost",
+     "Approve",
+     "Commission"
+    ],
+    "tabs": [
+     "Commission",
+     "Negotiation",
+     "Closing checklist10",
+     "Agreements",
+     "Documents",
+     "Notes",
+     "Activity"
+    ]
+   },
+   "/agreements": {
+    "label": "Agreements",
+    "shot": "family--agreements.jpg",
+    "title": "Agreements",
+    "subtitle": "Sale, rent and token agreements from templates, in English or Urdu, with every version kept.",
+    "buttons": [
+     "New agreement"
+    ],
+    "tabs": []
+   },
+   "/projects": {
+    "label": "Projects",
+    "shot": "family--projects.jpg",
+    "title": "Projects",
+    "subtitle": "Developer projects, unit inventory, bookings, approvals and construction progress",
+    "buttons": [],
+    "tabs": []
+   },
+   "/construction": {
+    "label": "Construction",
+    "shot": "family--construction.jpg",
+    "title": "Construction",
+    "subtitle": "Daily site reports, change orders and contractors",
+    "buttons": [
+     "Daily reports",
+     "Change orders",
+     "Contractors"
+    ],
+    "tabs": [
+     "Daily reports",
+     "Change orders",
+     "Contractors"
+    ]
+   },
+   "/leases": {
+    "label": "Rentals",
+    "shot": "family--leases.jpg",
+    "title": "Rentals",
+    "subtitle": "Leases, rent schedules and collections",
+    "buttons": [
+     "New lease"
+    ],
+    "tabs": []
+   },
+   "/maintenance": {
+    "label": "Maintenance",
+    "shot": "family--maintenance.jpg",
+    "title": "Maintenance",
+    "subtitle": "Repair requests from tenants, owners and buyers, vendors and costs",
+    "buttons": [
+     "Requests",
+     "Vendors",
+     "New request"
+    ],
+    "tabs": [
+     "Requests",
+     "Vendors"
+    ]
+   },
+   "/installments": {
+    "label": "Installments",
+    "shot": "family--installments.jpg",
+    "title": "Installment plans",
+    "subtitle": "Buyer payment plans — booking, down payment, installments and possession",
+    "buttons": [
+     "New plan"
+    ],
+    "tabs": []
+   },
+   "/finance": {
+    "label": "Income & expense",
+    "shot": "family--finance.jpg",
+    "title": "Income & expense",
+    "subtitle": "Office income, expenses and receipts. Commission received on deals is added automatically.",
+    "buttons": [
+     "Categories",
+     "Add entry",
+     "Entries",
+     "Report"
+    ],
+    "tabs": [
+     "Entries",
+     "Report"
+    ]
+   },
+   "/portfolio": {
+    "label": "Portfolio",
+    "shot": "family--portfolio.jpg",
+    "title": "Investment portfolio",
+    "subtitle": "Holdings, income, expenses, valuations and returns",
+    "buttons": [
+     "New holding"
+    ],
+    "tabs": []
+   },
+   "/marketing": {
+    "label": "Marketing",
+    "shot": "family--marketing.jpg",
+    "title": "Marketing",
+    "subtitle": "Your website, inquiries, campaigns and WhatsApp in one place",
+    "buttons": [
+     "View website",
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ],
+    "tabs": [
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ]
+   },
+   "/documents": {
+    "label": "Documents",
+    "shot": "family--documents.jpg",
+    "title": "Documents",
+    "subtitle": "Open a client, property or owner to upload documents to it.",
+    "buttons": [
+     "Preview",
+     "Rename"
+    ],
+    "tabs": []
+   },
+   "/reports": {
+    "label": "Reports",
+    "shot": "family--reports.jpg",
+    "title": "Reports & exports",
+    "subtitle": "Download Excel or PDF reports of your data",
+    "buttons": [
+     "Excel",
+     "PDF",
+     "Excel (.xlsx)",
+     "PDF report",
+     "All entries (Excel)",
+     "ops.print",
+     "Download"
+    ],
+    "tabs": []
+   },
+   "/inbox": {
+    "label": "Inbox",
+    "shot": "family--inbox.jpg",
+    "title": "Inbox",
+    "subtitle": "Every conversation in one place: WhatsApp, e-mail, marketplace inquiries, lead forms and portal messages, assigned to an owner.",
+    "buttons": [
+     "Send"
+    ],
+    "tabs": []
+   },
+   "/calendar": {
+    "label": "Team calendar",
+    "shot": "family--calendar.jpg",
+    "title": "Team calendar",
+    "subtitle": "Site visits, calls, meetings, registries and handovers for the whole team; syncs with Google Calendar in release 4.",
+    "buttons": [
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/sales-desk": {
+    "label": "Sales desk",
+    "shot": "family--sales-desk.jpg",
+    "title": "Sales desk",
+    "subtitle": "Live inventory for Yousuf Residencia: holds, bookings, allocations to agents and partners, cancellations, swaps, letters and KYC.",
+    "buttons": [
+     "New EOI",
+     "New booking",
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC",
+     "All",
+     "Available · 25",
+     "Held · 6",
+     "Booked · 13",
+     "Allotted · 17"
+    ],
+    "tabs": [
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC"
+    ]
+   },
+   "/commissions": {
+    "label": "Commissions",
+    "shot": "family--commissions.jpg",
+    "title": "Commissions & payouts",
+    "subtitle": "Commission plans with slabs and splits, monthly payout runs with tax deduction, and statements for every agent and partner.",
+    "buttons": [
+     "New payout run",
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs",
+     "Statement"
+    ],
+    "tabs": [
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs"
+    ]
+   },
+   "/books": {
+    "label": "Accounts & books",
+    "shot": "family--books.jpg",
+    "title": "Accounts & books",
+    "subtitle": "Double-entry books: chart of accounts, journal, ledgers, trial balance, bank reconciliation, cheques, payables, tax and owner statements.",
+    "buttons": [
+     "Export",
+     "Journal entry",
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ],
+    "tabs": [
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ]
+   },
+   "/procurement": {
+    "label": "Procurement",
+    "shot": "family--procurement.jpg",
+    "title": "Procurement",
+    "subtitle": "Purchase requests, orders, goods received, BOQ budget against actual, site stock and suppliers.",
+    "buttons": [
+     "New request",
+     "New purchase order",
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ],
+    "tabs": [
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ]
+   },
+   "/handover": {
+    "label": "Possession & handover",
+    "shot": "family--handover.jpg",
+    "title": "Possession & handover",
+    "subtitle": "Readiness of each allotted unit, snag lists with contractors, and the key handover schedule.",
+    "buttons": [
+     "Log a snag",
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ],
+    "tabs": [
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ]
+   },
+   "/land": {
+    "label": "Land bank",
+    "shot": "family--land.jpg",
+    "title": "Land bank",
+    "subtitle": "Land acquisition from first negotiation to registry and mutation, with payments and title documents.",
+    "buttons": [
+     "Add parcel"
+    ],
+    "tabs": []
+   },
+   "/marketplace-desk": {
+    "label": "Marketplace desk",
+    "shot": "family--marketplace-desk.jpg",
+    "title": "Marketplace desk",
+    "subtitle": "Your listings on Stateown Explore: views, leads, boosts and credits, TruCheck verification, and buyer reviews.",
+    "buttons": [
+     "Open Explore",
+     "Listings",
+     "Boosts & credits",
+     "Reviews3",
+     "Re-verify",
+     "Boost"
+    ],
+    "tabs": [
+     "Listings",
+     "Boosts & credits",
+     "Reviews3"
+    ]
+   },
+   "/team-hub": {
+    "label": "Team hub",
+    "shot": "family--team-hub.jpg",
+    "title": "Team hub",
+    "subtitle": "Targets and leaderboard, field attendance with check-ins, and onboarding of new agents (CNIC, licence, agreement, training).",
+    "buttons": [
+     "Onboard someone",
+     "Targets & leaderboard",
+     "Attendance today",
+     "Onboarding3"
+    ],
+    "tabs": [
+     "Targets & leaderboard",
+     "Attendance today",
+     "Onboarding3"
+    ]
+   },
+   "/report-builder": {
+    "label": "Report builder",
+    "shot": "family--report-builder.jpg",
+    "title": "Report builder",
+    "subtitle": "Build your own reports from any data, save them, and schedule them by e-mail or WhatsApp.",
+    "buttons": [
+     "Save report",
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/users": {
+    "label": "Users",
+    "shot": "family--users.jpg",
+    "title": "Users",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   },
+   "/notifications": {
+    "label": "Notifications",
+    "shot": "family--notifications.jpg",
+    "title": "Notifications",
+    "subtitle": "",
+    "buttons": [
+     "Mark all as read",
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ],
+    "tabs": [
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ]
+   },
+   "/settings": {
+    "label": "Settings",
+    "shot": "family--settings.jpg",
+    "title": "Settings",
+    "subtitle": "",
+    "buttons": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About",
+     "Save"
+    ],
+    "tabs": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About"
+    ]
+   }
+  }
+ },
+ "manager": {
+  "menu": [
+   [
+    "/",
+    "Dashboard"
+   ],
+   [
+    "/assistant",
+    "Assistant"
+   ],
+   [
+    "/my-day",
+    "My Day"
+   ],
+   [
+    "/tasks",
+    "Tasks"
+   ],
+   [
+    "/approvals",
+    "Approvals"
+   ],
+   [
+    "/clients",
+    "Clients"
+   ],
+   [
+    "/properties",
+    "Properties"
+   ],
+   [
+    "/owners",
+    "Owners"
+   ],
+   [
+    "/matches",
+    "Matches"
+   ],
+   [
+    "/followups",
+    "Follow-ups"
+   ],
+   [
+    "/verifications",
+    "Verifications"
+   ],
+   [
+    "/deals",
+    "Deals"
+   ],
+   [
+    "/agreements",
+    "Agreements"
+   ],
+   [
+    "/projects",
+    "Projects"
+   ],
+   [
+    "/construction",
+    "Construction"
+   ],
+   [
+    "/partners",
+    "Channel partners"
+   ],
+   [
+    "/leases",
+    "Rentals"
+   ],
+   [
+    "/maintenance",
+    "Maintenance"
+   ],
+   [
+    "/installments",
+    "Installments"
+   ],
+   [
+    "/finance",
+    "Income & expense"
+   ],
+   [
+    "/portfolio",
+    "Portfolio"
+   ],
+   [
+    "/marketing",
+    "Marketing"
+   ],
+   [
+    "/documents",
+    "Documents"
+   ],
+   [
+    "/reports",
+    "Reports"
+   ],
+   [
+    "/network",
+    "Agents & allocation"
+   ],
+   [
+    "/inbox",
+    "Inbox"
+   ],
+   [
+    "/calendar",
+    "Team calendar"
+   ],
+   [
+    "/sales-desk",
+    "Sales desk"
+   ],
+   [
+    "/commissions",
+    "Commissions"
+   ],
+   [
+    "/books",
+    "Accounts & books"
+   ],
+   [
+    "/procurement",
+    "Procurement"
+   ],
+   [
+    "/handover",
+    "Possession & handover"
+   ],
+   [
+    "/land",
+    "Land bank"
+   ],
+   [
+    "/marketplace-desk",
+    "Marketplace desk"
+   ],
+   [
+    "/team-hub",
+    "Team hub"
+   ],
+   [
+    "/report-builder",
+    "Report builder"
+   ],
+   [
+    "/users",
+    "Users"
+   ],
+   [
+    "/notifications",
+    "Notifications"
+   ],
+   [
+    "/audit",
+    "Audit log"
+   ],
+   [
+    "/settings",
+    "Settings"
+   ]
+  ],
+  "screens": {
+   "/": {
+    "label": "Dashboard",
+    "shot": "manager--dashboard.jpg",
+    "title": "Good evening, Sara",
+    "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
+    "buttons": [
+     "My Day",
+     "7 days",
+     "30 days",
+     "12 months"
+    ],
+    "tabs": [
+     "7 days",
+     "30 days",
+     "12 months"
+    ]
+   },
+   "/my-day": {
+    "label": "My Day",
+    "shot": "manager--my-day.jpg",
+    "title": "My Day",
+    "subtitle": "Your daily command centre",
+    "buttons": [
+     "Mine",
+     "Everyone",
+     "Mark done"
+    ],
+    "tabs": [
+     "Mine",
+     "Everyone"
+    ]
+   },
+   "/tasks": {
+    "label": "Tasks",
+    "shot": "manager--tasks.jpg",
+    "title": "Tasks",
+    "subtitle": "Your work, your team’s work and action plans",
+    "buttons": [
+     "Start an action plan",
+     "New task",
+     "Assigned to me",
+     "Created by me",
+     "Everyone"
+    ],
+    "tabs": [
+     "Assigned to me",
+     "Created by me",
+     "Everyone"
+    ]
+   },
+   "/approvals": {
+    "label": "Approvals",
+    "shot": "manager--approvals.jpg",
+    "title": "Approvals",
+    "subtitle": "Discounts, refunds, payouts, change orders and other decisions",
+    "buttons": [
+     "Request approval",
+     "Waiting for me",
+     "My requests",
+     "All",
+     "Approve",
+     "Reject"
+    ],
+    "tabs": [
+     "Waiting for me",
+     "My requests",
+     "All"
+    ]
+   },
+   "/clients": {
+    "label": "Clients",
+    "shot": "manager--clients.jpg",
+    "title": "Clients",
+    "subtitle": "",
+    "buttons": [
+     "Import",
+     "Add client",
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties": {
+    "label": "Properties",
+    "shot": "manager--properties.jpg",
+    "title": "Properties",
+    "subtitle": "",
+    "buttons": [
+     "Import",
+     "Add property",
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties/:id": {
+    "label": "Properties — record page",
+    "shot": "manager--properties-record.jpg",
+    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
+    "buttons": [
+     "Change status",
+     "Follow-up",
+     "Confirm availability",
+     "On website",
+     "WhatsApp",
+     "Share",
+     "Brochure",
+     "QR code",
+     "Edit",
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals"
+    ],
+    "tabs": [
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals",
+     "Verification",
+     "Documents",
+     "Notes",
+     "ops.interest",
+     "Activity"
+    ]
+   },
+   "/owners": {
+    "label": "Owners",
+    "shot": "manager--owners.jpg",
+    "title": "Owners",
+    "subtitle": "",
+    "buttons": [
+     "Add owner"
+    ],
+    "tabs": []
+   },
+   "/matches": {
+    "label": "Matches",
+    "shot": "manager--matches.jpg",
+    "title": "Matches",
+    "subtitle": "",
+    "buttons": [
+     "Recalculate all",
+     "Client → Properties",
+     "Property → Clients"
+    ],
+    "tabs": [
+     "Client → Properties",
+     "Property → Clients"
+    ]
+   },
+   "/followups": {
+    "label": "Follow-ups",
+    "shot": "manager--followups.jpg",
+    "title": "Follow-ups",
+    "subtitle": "",
+    "buttons": [
+     "Add follow-up",
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done",
+     "Reschedule",
+     "Mark done"
+    ],
+    "tabs": [
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done"
+    ]
+   },
+   "/verifications": {
+    "label": "Verifications",
+    "shot": "manager--verifications.jpg",
+    "title": "Verification queue",
+    "subtitle": "Listings waiting for document and site checks",
+    "buttons": [],
+    "tabs": []
+   },
+   "/deals": {
+    "label": "Deals",
+    "shot": "manager--deals.jpg",
+    "title": "Deals",
+    "subtitle": "Pipeline from inquiry to transfer, with commission",
+    "buttons": [
+     "New deal"
+    ],
+    "tabs": []
+   },
+   "/deals/:id": {
+    "label": "Deals — record page",
+    "shot": "manager--deals-record.jpg",
+    "title": "DL-000005 Site visit",
+    "subtitle": "RE-000011 · Usman Siddiqui",
+    "buttons": [
+     "Edit",
+     "Inquiry",
+     "Qualified",
+     "Site visit",
+     "Negotiation",
+     "Offer accepted",
+     "Token / bayana",
+     "Agreement",
+     "Payment",
+     "Transfer",
+     "Closed (won)",
+     "Lost",
+     "Approve",
+     "Commission"
+    ],
+    "tabs": [
+     "Commission",
+     "Negotiation",
+     "Closing checklist10",
+     "Agreements",
+     "Documents",
+     "Notes",
+     "Activity"
+    ]
+   },
+   "/agreements": {
+    "label": "Agreements",
+    "shot": "manager--agreements.jpg",
+    "title": "Agreements",
+    "subtitle": "Sale, rent and token agreements from templates, in English or Urdu, with every version kept.",
+    "buttons": [
+     "Templates",
+     "New agreement"
+    ],
+    "tabs": []
+   },
+   "/projects": {
+    "label": "Projects",
+    "shot": "manager--projects.jpg",
+    "title": "Projects",
+    "subtitle": "Developer projects, unit inventory, bookings, approvals and construction progress",
+    "buttons": [
+     "New project"
+    ],
+    "tabs": []
+   },
+   "/construction": {
+    "label": "Construction",
+    "shot": "manager--construction.jpg",
+    "title": "Construction",
+    "subtitle": "Daily site reports, change orders and contractors",
+    "buttons": [
+     "Daily reports",
+     "Change orders",
+     "Contractors",
+     "New daily report"
+    ],
+    "tabs": [
+     "Daily reports",
+     "Change orders",
+     "Contractors"
+    ]
+   },
+   "/partners": {
+    "label": "Channel partners",
+    "shot": "manager--partners.jpg",
+    "title": "Channel partners",
+    "subtitle": "Outside brokers selling your projects, their registered buyers and commissions",
+    "buttons": [
+     "Add partner"
+    ],
+    "tabs": []
+   },
+   "/leases": {
+    "label": "Rentals",
+    "shot": "manager--leases.jpg",
+    "title": "Rentals",
+    "subtitle": "Leases, rent schedules and collections",
+    "buttons": [
+     "New lease"
+    ],
+    "tabs": []
+   },
+   "/maintenance": {
+    "label": "Maintenance",
+    "shot": "manager--maintenance.jpg",
+    "title": "Maintenance",
+    "subtitle": "Repair requests from tenants, owners and buyers, vendors and costs",
+    "buttons": [
+     "Requests",
+     "Vendors",
+     "New request"
+    ],
+    "tabs": [
+     "Requests",
+     "Vendors"
+    ]
+   },
+   "/installments": {
+    "label": "Installments",
+    "shot": "manager--installments.jpg",
+    "title": "Installment plans",
+    "subtitle": "Buyer payment plans — booking, down payment, installments and possession",
+    "buttons": [
+     "New plan"
+    ],
+    "tabs": []
+   },
+   "/finance": {
+    "label": "Income & expense",
+    "shot": "manager--finance.jpg",
+    "title": "Income & expense",
+    "subtitle": "Office income, expenses and receipts. Commission received on deals is added automatically.",
+    "buttons": [
+     "Categories",
+     "Add entry",
+     "Entries",
+     "Report"
+    ],
+    "tabs": [
+     "Entries",
+     "Report"
+    ]
+   },
+   "/portfolio": {
+    "label": "Portfolio",
+    "shot": "manager--portfolio.jpg",
+    "title": "Investment portfolio",
+    "subtitle": "Holdings, income, expenses, valuations and returns",
+    "buttons": [
+     "New holding"
+    ],
+    "tabs": []
+   },
+   "/marketing": {
+    "label": "Marketing",
+    "shot": "manager--marketing.jpg",
+    "title": "Marketing",
+    "subtitle": "Your website, inquiries, campaigns and WhatsApp in one place",
+    "buttons": [
+     "View website",
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ],
+    "tabs": [
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ]
+   },
+   "/documents": {
+    "label": "Documents",
+    "shot": "manager--documents.jpg",
+    "title": "Documents",
+    "subtitle": "Open a client, property or owner to upload documents to it.",
+    "buttons": [
+     "Preview",
+     "Rename"
+    ],
+    "tabs": []
+   },
+   "/reports": {
+    "label": "Reports",
+    "shot": "manager--reports.jpg",
+    "title": "Reports & exports",
+    "subtitle": "Download Excel or PDF reports of your data",
+    "buttons": [
+     "Excel",
+     "PDF",
+     "Excel (.xlsx)",
+     "PDF report",
+     "All entries (Excel)",
+     "ops.print",
+     "Download"
+    ],
+    "tabs": []
+   },
+   "/network": {
+    "label": "Agents & allocation",
+    "shot": "manager--network.jpg",
+    "title": "Agents & unit allocation",
+    "subtitle": "Add your own agents or independent estate agents, and allocate units of Yousuf Estate & Builders projects to them. Agents keep their own Stateown account and can also sell for other builders.",
+    "buttons": [
+     "Add agent",
+     "Agents6",
+     "Allocate units",
+     "Requests from agents2",
+     "Performance",
+     "Pause"
+    ],
+    "tabs": [
+     "Agents6",
+     "Allocate units",
+     "Requests from agents2",
+     "Performance"
+    ]
+   },
+   "/inbox": {
+    "label": "Inbox",
+    "shot": "manager--inbox.jpg",
+    "title": "Inbox",
+    "subtitle": "Every conversation in one place: WhatsApp, e-mail, marketplace inquiries, lead forms and portal messages, assigned to an owner.",
+    "buttons": [
+     "Send"
+    ],
+    "tabs": []
+   },
+   "/calendar": {
+    "label": "Team calendar",
+    "shot": "manager--calendar.jpg",
+    "title": "Team calendar",
+    "subtitle": "Site visits, calls, meetings, registries and handovers for the whole team; syncs with Google Calendar in release 4.",
+    "buttons": [
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/sales-desk": {
+    "label": "Sales desk",
+    "shot": "manager--sales-desk.jpg",
+    "title": "Sales desk",
+    "subtitle": "Live inventory for Yousuf Residencia: holds, bookings, allocations to agents and partners, cancellations, swaps, letters and KYC.",
+    "buttons": [
+     "New EOI",
+     "New booking",
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC",
+     "All",
+     "Available · 25",
+     "Held · 6",
+     "Booked · 13",
+     "Allotted · 17"
+    ],
+    "tabs": [
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC"
+    ]
+   },
+   "/commissions": {
+    "label": "Commissions",
+    "shot": "manager--commissions.jpg",
+    "title": "Commissions & payouts",
+    "subtitle": "Commission plans with slabs and splits, monthly payout runs with tax deduction, and statements for every agent and partner.",
+    "buttons": [
+     "New payout run",
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs",
+     "Statement"
+    ],
+    "tabs": [
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs"
+    ]
+   },
+   "/books": {
+    "label": "Accounts & books",
+    "shot": "manager--books.jpg",
+    "title": "Accounts & books",
+    "subtitle": "Double-entry books: chart of accounts, journal, ledgers, trial balance, bank reconciliation, cheques, payables, tax and owner statements.",
+    "buttons": [
+     "Export",
+     "Journal entry",
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ],
+    "tabs": [
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ]
+   },
+   "/procurement": {
+    "label": "Procurement",
+    "shot": "manager--procurement.jpg",
+    "title": "Procurement",
+    "subtitle": "Purchase requests, orders, goods received, BOQ budget against actual, site stock and suppliers.",
+    "buttons": [
+     "New request",
+     "New purchase order",
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ],
+    "tabs": [
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ]
+   },
+   "/handover": {
+    "label": "Possession & handover",
+    "shot": "manager--handover.jpg",
+    "title": "Possession & handover",
+    "subtitle": "Readiness of each allotted unit, snag lists with contractors, and the key handover schedule.",
+    "buttons": [
+     "Log a snag",
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ],
+    "tabs": [
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ]
+   },
+   "/land": {
+    "label": "Land bank",
+    "shot": "manager--land.jpg",
+    "title": "Land bank",
+    "subtitle": "Land acquisition from first negotiation to registry and mutation, with payments and title documents.",
+    "buttons": [
+     "Add parcel"
+    ],
+    "tabs": []
+   },
+   "/marketplace-desk": {
+    "label": "Marketplace desk",
+    "shot": "manager--marketplace-desk.jpg",
+    "title": "Marketplace desk",
+    "subtitle": "Your listings on Stateown Explore: views, leads, boosts and credits, TruCheck verification, and buyer reviews.",
+    "buttons": [
+     "Open Explore",
+     "Listings",
+     "Boosts & credits",
+     "Reviews3",
+     "Re-verify",
+     "Boost"
+    ],
+    "tabs": [
+     "Listings",
+     "Boosts & credits",
+     "Reviews3"
+    ]
+   },
+   "/team-hub": {
+    "label": "Team hub",
+    "shot": "manager--team-hub.jpg",
+    "title": "Team hub",
+    "subtitle": "Targets and leaderboard, field attendance with check-ins, and onboarding of new agents (CNIC, licence, agreement, training).",
+    "buttons": [
+     "Onboard someone",
+     "Targets & leaderboard",
+     "Attendance today",
+     "Onboarding3"
+    ],
+    "tabs": [
+     "Targets & leaderboard",
+     "Attendance today",
+     "Onboarding3"
+    ]
+   },
+   "/report-builder": {
+    "label": "Report builder",
+    "shot": "manager--report-builder.jpg",
+    "title": "Report builder",
+    "subtitle": "Build your own reports from any data, save them, and schedule them by e-mail or WhatsApp.",
+    "buttons": [
+     "Save report",
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/users": {
+    "label": "Users",
+    "shot": "manager--users.jpg",
+    "title": "Users",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   },
+   "/notifications": {
+    "label": "Notifications",
+    "shot": "manager--notifications.jpg",
+    "title": "Notifications",
+    "subtitle": "",
+    "buttons": [
+     "Mark all as read",
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ],
+    "tabs": [
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ]
+   },
+   "/audit": {
+    "label": "Audit log",
+    "shot": "manager--audit.jpg",
+    "title": "Audit log",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   },
+   "/settings": {
+    "label": "Settings",
+    "shot": "manager--settings.jpg",
+    "title": "Settings",
+    "subtitle": "",
+    "buttons": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About",
+     "Save"
+    ],
+    "tabs": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About"
+    ]
+   }
+  }
+ },
+ "agent": {
+  "menu": [
+   [
+    "/",
+    "Dashboard"
+   ],
+   [
+    "/assistant",
+    "Assistant"
+   ],
+   [
+    "/my-day",
+    "My Day"
+   ],
+   [
+    "/tasks",
+    "Tasks"
+   ],
+   [
+    "/approvals",
+    "Approvals"
+   ],
+   [
+    "/clients",
+    "Clients"
+   ],
+   [
+    "/properties",
+    "Properties"
+   ],
+   [
+    "/owners",
+    "Owners"
+   ],
+   [
+    "/matches",
+    "Matches"
+   ],
+   [
+    "/followups",
+    "Follow-ups"
+   ],
+   [
+    "/verifications",
+    "Verifications"
+   ],
+   [
+    "/deals",
+    "Deals"
+   ],
+   [
+    "/agreements",
+    "Agreements"
+   ],
+   [
+    "/projects",
+    "Projects"
+   ],
+   [
+    "/construction",
+    "Construction"
+   ],
+   [
+    "/leases",
+    "Rentals"
+   ],
+   [
+    "/maintenance",
+    "Maintenance"
+   ],
+   [
+    "/marketing",
+    "Marketing"
+   ],
+   [
+    "/documents",
+    "Documents"
+   ],
+   [
+    "/my-builders",
+    "Builders I sell for"
+   ],
+   [
+    "/inbox",
+    "Inbox"
+   ],
+   [
+    "/calendar",
+    "Team calendar"
+   ],
+   [
+    "/sales-desk",
+    "Sales desk"
+   ],
+   [
+    "/procurement",
+    "Procurement"
+   ],
+   [
+    "/handover",
+    "Possession & handover"
+   ],
+   [
+    "/land",
+    "Land bank"
+   ],
+   [
+    "/marketplace-desk",
+    "Marketplace desk"
+   ],
+   [
+    "/notifications",
+    "Notifications"
+   ],
+   [
+    "/settings",
+    "Settings"
+   ]
+  ],
+  "screens": {
+   "/": {
+    "label": "Dashboard",
+    "shot": "agent--dashboard.jpg",
+    "title": "Good evening, Bilal",
+    "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
+    "buttons": [
+     "My Day"
+    ],
+    "tabs": []
+   },
+   "/my-day": {
+    "label": "My Day",
+    "shot": "agent--my-day.jpg",
+    "title": "My Day",
+    "subtitle": "Your daily command centre",
+    "buttons": [
+     "Mine",
+     "Everyone",
+     "Mark done"
+    ],
+    "tabs": [
+     "Mine",
+     "Everyone"
+    ]
+   },
+   "/tasks": {
+    "label": "Tasks",
+    "shot": "agent--tasks.jpg",
+    "title": "Tasks",
+    "subtitle": "Your work, your team’s work and action plans",
+    "buttons": [
+     "Start an action plan",
+     "New task",
+     "Assigned to me",
+     "Created by me"
+    ],
+    "tabs": [
+     "Assigned to me",
+     "Created by me"
+    ]
+   },
+   "/approvals": {
+    "label": "Approvals",
+    "shot": "agent--approvals.jpg",
+    "title": "Approvals",
+    "subtitle": "Discounts, refunds, payouts, change orders and other decisions",
+    "buttons": [
+     "Request approval",
+     "My requests",
+     "Cancel"
+    ],
+    "tabs": [
+     "My requests"
+    ]
+   },
+   "/clients": {
+    "label": "Clients",
+    "shot": "agent--clients.jpg",
+    "title": "Clients",
+    "subtitle": "",
+    "buttons": [
+     "Import",
+     "Add client",
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties": {
+    "label": "Properties",
+    "shot": "agent--properties.jpg",
+    "title": "Properties",
+    "subtitle": "",
+    "buttons": [
+     "Import",
+     "Add property",
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties/:id": {
+    "label": "Properties — record page",
+    "shot": "agent--properties-record.jpg",
+    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
+    "buttons": [
+     "Change status",
+     "Follow-up",
+     "Confirm availability",
+     "On website",
+     "WhatsApp",
+     "Share",
+     "QR code",
+     "Edit",
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals",
+     "Verification"
+    ],
+    "tabs": [
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals",
+     "Verification",
+     "Documents",
+     "Notes",
+     "ops.interest",
+     "Activity"
+    ]
+   },
+   "/owners": {
+    "label": "Owners",
+    "shot": "agent--owners.jpg",
+    "title": "Owners",
+    "subtitle": "",
+    "buttons": [
+     "Add owner"
+    ],
+    "tabs": []
+   },
+   "/matches": {
+    "label": "Matches",
+    "shot": "agent--matches.jpg",
+    "title": "Matches",
+    "subtitle": "",
+    "buttons": [
+     "Recalculate all",
+     "Client → Properties",
+     "Property → Clients"
+    ],
+    "tabs": [
+     "Client → Properties",
+     "Property → Clients"
+    ]
+   },
+   "/followups": {
+    "label": "Follow-ups",
+    "shot": "agent--followups.jpg",
+    "title": "Follow-ups",
+    "subtitle": "",
+    "buttons": [
+     "Add follow-up",
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done",
+     "Reschedule",
+     "Mark done"
+    ],
+    "tabs": [
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done"
+    ]
+   },
+   "/verifications": {
+    "label": "Verifications",
+    "shot": "agent--verifications.jpg",
+    "title": "Verification queue",
+    "subtitle": "Listings waiting for document and site checks",
+    "buttons": [],
+    "tabs": []
+   },
+   "/deals": {
+    "label": "Deals",
+    "shot": "agent--deals.jpg",
+    "title": "Deals",
+    "subtitle": "Pipeline from inquiry to transfer, with commission",
+    "buttons": [
+     "New deal"
+    ],
+    "tabs": []
+   },
+   "/deals/:id": {
+    "label": "Deals — record page",
+    "shot": "agent--deals-record.jpg",
+    "title": "DL-000004 Offer accepted",
+    "subtitle": "RE-000010 · Ayesha Baig",
+    "buttons": [
+     "Edit",
+     "Inquiry",
+     "Qualified",
+     "Site visit",
+     "Negotiation",
+     "Offer accepted",
+     "Token / bayana",
+     "Agreement",
+     "Payment",
+     "Transfer",
+     "Closed (won)",
+     "Lost",
+     "Commission",
+     "Closing checklist10"
+    ],
+    "tabs": [
+     "Commission",
+     "Negotiation",
+     "Closing checklist10",
+     "Agreements",
+     "Documents",
+     "Notes",
+     "Activity"
+    ]
+   },
+   "/agreements": {
+    "label": "Agreements",
+    "shot": "agent--agreements.jpg",
+    "title": "Agreements",
+    "subtitle": "Sale, rent and token agreements from templates, in English or Urdu, with every version kept.",
+    "buttons": [
+     "New agreement"
+    ],
+    "tabs": []
+   },
+   "/projects": {
+    "label": "Projects",
+    "shot": "agent--projects.jpg",
+    "title": "Projects",
+    "subtitle": "Developer projects, unit inventory, bookings, approvals and construction progress",
+    "buttons": [],
+    "tabs": []
+   },
+   "/construction": {
+    "label": "Construction",
+    "shot": "agent--construction.jpg",
+    "title": "Construction",
+    "subtitle": "Daily site reports, change orders and contractors",
+    "buttons": [
+     "Daily reports",
+     "Change orders",
+     "Contractors"
+    ],
+    "tabs": [
+     "Daily reports",
+     "Change orders",
+     "Contractors"
+    ]
+   },
+   "/leases": {
+    "label": "Rentals",
+    "shot": "agent--leases.jpg",
+    "title": "Rentals",
+    "subtitle": "Leases, rent schedules and collections",
+    "buttons": [
+     "New lease"
+    ],
+    "tabs": []
+   },
+   "/maintenance": {
+    "label": "Maintenance",
+    "shot": "agent--maintenance.jpg",
+    "title": "Maintenance",
+    "subtitle": "Repair requests from tenants, owners and buyers, vendors and costs",
+    "buttons": [
+     "Requests",
+     "Vendors",
+     "New request"
+    ],
+    "tabs": [
+     "Requests",
+     "Vendors"
+    ]
+   },
+   "/marketing": {
+    "label": "Marketing",
+    "shot": "agent--marketing.jpg",
+    "title": "Marketing",
+    "subtitle": "Your website, inquiries, campaigns and WhatsApp in one place",
+    "buttons": [
+     "View website",
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ],
+    "tabs": [
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ]
+   },
+   "/documents": {
+    "label": "Documents",
+    "shot": "agent--documents.jpg",
+    "title": "Documents",
+    "subtitle": "Open a client, property or owner to upload documents to it.",
+    "buttons": [
+     "Preview",
+     "Rename"
+    ],
+    "tabs": []
+   },
+   "/my-builders": {
+    "label": "Builders I sell for",
+    "shot": "agent--my-builders.jpg",
+    "title": "Builders I sell for",
+    "subtitle": "Your Stateown agent account is yours. Builders allocate units to you; you can sell for several builders at once and keep your own listings too.",
+    "buttons": [
+     "Share",
+     "Request booking",
+     "Ask to sell"
+    ],
+    "tabs": []
+   },
+   "/inbox": {
+    "label": "Inbox",
+    "shot": "agent--inbox.jpg",
+    "title": "Inbox",
+    "subtitle": "Every conversation in one place: WhatsApp, e-mail, marketplace inquiries, lead forms and portal messages, assigned to an owner.",
+    "buttons": [
+     "Send"
+    ],
+    "tabs": []
+   },
+   "/calendar": {
+    "label": "Team calendar",
+    "shot": "agent--calendar.jpg",
+    "title": "Team calendar",
+    "subtitle": "Site visits, calls, meetings, registries and handovers for the whole team; syncs with Google Calendar in release 4.",
+    "buttons": [
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/sales-desk": {
+    "label": "Sales desk",
+    "shot": "agent--sales-desk.jpg",
+    "title": "Sales desk",
+    "subtitle": "Live inventory for Yousuf Residencia: holds, bookings, allocations to agents and partners, cancellations, swaps, letters and KYC.",
+    "buttons": [
+     "New EOI",
+     "New booking",
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC",
+     "All",
+     "Available · 25",
+     "Held · 6",
+     "Booked · 13",
+     "Allotted · 17"
+    ],
+    "tabs": [
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC"
+    ]
+   },
+   "/procurement": {
+    "label": "Procurement",
+    "shot": "agent--procurement.jpg",
+    "title": "Procurement",
+    "subtitle": "Purchase requests, orders, goods received, BOQ budget against actual, site stock and suppliers.",
+    "buttons": [
+     "New request",
+     "New purchase order",
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ],
+    "tabs": [
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ]
+   },
+   "/handover": {
+    "label": "Possession & handover",
+    "shot": "agent--handover.jpg",
+    "title": "Possession & handover",
+    "subtitle": "Readiness of each allotted unit, snag lists with contractors, and the key handover schedule.",
+    "buttons": [
+     "Log a snag",
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ],
+    "tabs": [
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ]
+   },
+   "/land": {
+    "label": "Land bank",
+    "shot": "agent--land.jpg",
+    "title": "Land bank",
+    "subtitle": "Land acquisition from first negotiation to registry and mutation, with payments and title documents.",
+    "buttons": [
+     "Add parcel"
+    ],
+    "tabs": []
+   },
+   "/marketplace-desk": {
+    "label": "Marketplace desk",
+    "shot": "agent--marketplace-desk.jpg",
+    "title": "Marketplace desk",
+    "subtitle": "Your listings on Stateown Explore: views, leads, boosts and credits, TruCheck verification, and buyer reviews.",
+    "buttons": [
+     "Open Explore",
+     "Listings",
+     "Boosts & credits",
+     "Reviews3",
+     "Re-verify",
+     "Boost"
+    ],
+    "tabs": [
+     "Listings",
+     "Boosts & credits",
+     "Reviews3"
+    ]
+   },
+   "/notifications": {
+    "label": "Notifications",
+    "shot": "agent--notifications.jpg",
+    "title": "Notifications",
+    "subtitle": "",
+    "buttons": [
+     "Mark all as read",
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ],
+    "tabs": [
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ]
+   },
+   "/settings": {
+    "label": "Settings",
+    "shot": "agent--settings.jpg",
+    "title": "Settings",
+    "subtitle": "",
+    "buttons": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About",
+     "Save"
+    ],
+    "tabs": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About"
+    ]
+   },
+   "#mybuilders-find": {
+    "label": "Ask to sell",
+    "shot": "agent--mybuilders-find.jpg",
+    "title": "Ask to sell",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   }
+  }
+ },
+ "accounts": {
+  "menu": [
+   [
+    "/",
+    "Dashboard"
+   ],
+   [
+    "/assistant",
+    "Assistant"
+   ],
+   [
+    "/my-day",
+    "My Day"
+   ],
+   [
+    "/tasks",
+    "Tasks"
+   ],
+   [
+    "/approvals",
+    "Approvals"
+   ],
+   [
+    "/clients",
+    "Clients"
+   ],
+   [
+    "/properties",
+    "Properties"
+   ],
+   [
+    "/owners",
+    "Owners"
+   ],
+   [
+    "/matches",
+    "Matches"
+   ],
+   [
+    "/followups",
+    "Follow-ups"
+   ],
+   [
+    "/deals",
+    "Deals"
+   ],
+   [
+    "/agreements",
+    "Agreements"
+   ],
+   [
+    "/projects",
+    "Projects"
+   ],
+   [
+    "/construction",
+    "Construction"
+   ],
+   [
+    "/leases",
+    "Rentals"
+   ],
+   [
+    "/maintenance",
+    "Maintenance"
+   ],
+   [
+    "/installments",
+    "Installments"
+   ],
+   [
+    "/finance",
+    "Income & expense"
+   ],
+   [
+    "/portfolio",
+    "Portfolio"
+   ],
+   [
+    "/marketing",
+    "Marketing"
+   ],
+   [
+    "/documents",
+    "Documents"
+   ],
+   [
+    "/reports",
+    "Reports"
+   ],
+   [
+    "/inbox",
+    "Inbox"
+   ],
+   [
+    "/calendar",
+    "Team calendar"
+   ],
+   [
+    "/sales-desk",
+    "Sales desk"
+   ],
+   [
+    "/commissions",
+    "Commissions"
+   ],
+   [
+    "/books",
+    "Accounts & books"
+   ],
+   [
+    "/procurement",
+    "Procurement"
+   ],
+   [
+    "/handover",
+    "Possession & handover"
+   ],
+   [
+    "/land",
+    "Land bank"
+   ],
+   [
+    "/marketplace-desk",
+    "Marketplace desk"
+   ],
+   [
+    "/report-builder",
+    "Report builder"
+   ],
+   [
+    "/notifications",
+    "Notifications"
+   ],
+   [
+    "/settings",
+    "Settings"
+   ]
+  ],
+  "screens": {
+   "/": {
+    "label": "Dashboard",
+    "shot": "accounts--dashboard.jpg",
+    "title": "Good evening, Nadia",
+    "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
+    "buttons": [
+     "My Day",
+     "7 days",
+     "30 days",
+     "12 months"
+    ],
+    "tabs": [
+     "7 days",
+     "30 days",
+     "12 months"
+    ]
+   },
+   "/my-day": {
+    "label": "My Day",
+    "shot": "accounts--my-day.jpg",
+    "title": "My Day",
+    "subtitle": "Your daily command centre",
+    "buttons": [
+     "Mine",
+     "Everyone",
+     "Mark done"
+    ],
+    "tabs": [
+     "Mine",
+     "Everyone"
+    ]
+   },
+   "/tasks": {
+    "label": "Tasks",
+    "shot": "accounts--tasks.jpg",
+    "title": "Tasks",
+    "subtitle": "Your work, your team’s work and action plans",
+    "buttons": [
+     "Start an action plan",
+     "New task",
+     "Assigned to me",
+     "Created by me",
+     "Everyone"
+    ],
+    "tabs": [
+     "Assigned to me",
+     "Created by me",
+     "Everyone"
+    ]
+   },
+   "/approvals": {
+    "label": "Approvals",
+    "shot": "accounts--approvals.jpg",
+    "title": "Approvals",
+    "subtitle": "Discounts, refunds, payouts, change orders and other decisions",
+    "buttons": [
+     "Request approval",
+     "Waiting for me",
+     "My requests",
+     "All",
+     "Approve",
+     "Reject"
+    ],
+    "tabs": [
+     "Waiting for me",
+     "My requests",
+     "All"
+    ]
+   },
+   "/clients": {
+    "label": "Clients",
+    "shot": "accounts--clients.jpg",
+    "title": "Clients",
+    "subtitle": "",
+    "buttons": [
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties": {
+    "label": "Properties",
+    "shot": "accounts--properties.jpg",
+    "title": "Properties",
+    "subtitle": "",
+    "buttons": [
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties/:id": {
+    "label": "Properties — record page",
+    "shot": "accounts--properties-record.jpg",
+    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
+    "buttons": [
+     "Follow-up",
+     "WhatsApp",
+     "Share",
+     "Brochure",
+     "QR code",
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals",
+     "Verification",
+     "Documents",
+     "Notes",
+     "ops.interest"
+    ],
+    "tabs": [
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals",
+     "Verification",
+     "Documents",
+     "Notes",
+     "ops.interest",
+     "Activity"
+    ]
+   },
+   "/owners": {
+    "label": "Owners",
+    "shot": "accounts--owners.jpg",
+    "title": "Owners",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   },
+   "/matches": {
+    "label": "Matches",
+    "shot": "accounts--matches.jpg",
+    "title": "Matches",
+    "subtitle": "",
+    "buttons": [
+     "Client → Properties",
+     "Property → Clients"
+    ],
+    "tabs": [
+     "Client → Properties",
+     "Property → Clients"
+    ]
+   },
+   "/followups": {
+    "label": "Follow-ups",
+    "shot": "accounts--followups.jpg",
+    "title": "Follow-ups",
+    "subtitle": "",
+    "buttons": [
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done",
+     "Mark done"
+    ],
+    "tabs": [
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done"
+    ]
+   },
+   "/deals": {
+    "label": "Deals",
+    "shot": "accounts--deals.jpg",
+    "title": "Deals",
+    "subtitle": "Pipeline from inquiry to transfer, with commission",
+    "buttons": [],
+    "tabs": []
+   },
+   "/deals/:id": {
+    "label": "Deals — record page",
+    "shot": "accounts--deals-record.jpg",
+    "title": "DL-000005 Site visit",
+    "subtitle": "RE-000011 · Usman Siddiqui",
+    "buttons": [
+     "Inquiry",
+     "Qualified",
+     "Site visit",
+     "Negotiation",
+     "Offer accepted",
+     "Token / bayana",
+     "Agreement",
+     "Payment",
+     "Transfer",
+     "Approve",
+     "Commission",
+     "Closing checklist10",
+     "Agreements",
+     "Documents"
+    ],
+    "tabs": [
+     "Commission",
+     "Negotiation",
+     "Closing checklist10",
+     "Agreements",
+     "Documents",
+     "Notes",
+     "Activity"
+    ]
+   },
+   "/agreements": {
+    "label": "Agreements",
+    "shot": "accounts--agreements.jpg",
+    "title": "Agreements",
+    "subtitle": "Sale, rent and token agreements from templates, in English or Urdu, with every version kept.",
+    "buttons": [],
+    "tabs": []
+   },
+   "/projects": {
+    "label": "Projects",
+    "shot": "accounts--projects.jpg",
+    "title": "Projects",
+    "subtitle": "Developer projects, unit inventory, bookings, approvals and construction progress",
+    "buttons": [],
+    "tabs": []
+   },
+   "/construction": {
+    "label": "Construction",
+    "shot": "accounts--construction.jpg",
+    "title": "Construction",
+    "subtitle": "Daily site reports, change orders and contractors",
+    "buttons": [
+     "Daily reports",
+     "Change orders",
+     "Contractors"
+    ],
+    "tabs": [
+     "Daily reports",
+     "Change orders",
+     "Contractors"
+    ]
+   },
+   "/leases": {
+    "label": "Rentals",
+    "shot": "accounts--leases.jpg",
+    "title": "Rentals",
+    "subtitle": "Leases, rent schedules and collections",
+    "buttons": [],
+    "tabs": []
+   },
+   "/maintenance": {
+    "label": "Maintenance",
+    "shot": "accounts--maintenance.jpg",
+    "title": "Maintenance",
+    "subtitle": "Repair requests from tenants, owners and buyers, vendors and costs",
+    "buttons": [
+     "Requests",
+     "Vendors"
+    ],
+    "tabs": [
+     "Requests",
+     "Vendors"
+    ]
+   },
+   "/installments": {
+    "label": "Installments",
+    "shot": "accounts--installments.jpg",
+    "title": "Installment plans",
+    "subtitle": "Buyer payment plans — booking, down payment, installments and possession",
+    "buttons": [
+     "New plan"
+    ],
+    "tabs": []
+   },
+   "/finance": {
+    "label": "Income & expense",
+    "shot": "accounts--finance.jpg",
+    "title": "Income & expense",
+    "subtitle": "Office income, expenses and receipts. Commission received on deals is added automatically.",
+    "buttons": [
+     "Categories",
+     "Add entry",
+     "Entries",
+     "Report"
+    ],
+    "tabs": [
+     "Entries",
+     "Report"
+    ]
+   },
+   "/portfolio": {
+    "label": "Portfolio",
+    "shot": "accounts--portfolio.jpg",
+    "title": "Investment portfolio",
+    "subtitle": "Holdings, income, expenses, valuations and returns",
+    "buttons": [
+     "New holding"
+    ],
+    "tabs": []
+   },
+   "/marketing": {
+    "label": "Marketing",
+    "shot": "accounts--marketing.jpg",
+    "title": "Marketing",
+    "subtitle": "Your website, inquiries, campaigns and WhatsApp in one place",
+    "buttons": [
+     "View website",
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ],
+    "tabs": [
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ]
+   },
+   "/documents": {
+    "label": "Documents",
+    "shot": "accounts--documents.jpg",
+    "title": "Documents",
+    "subtitle": "Open a client, property or owner to upload documents to it.",
+    "buttons": [
+     "Preview"
+    ],
+    "tabs": []
+   },
+   "/reports": {
+    "label": "Reports",
+    "shot": "accounts--reports.jpg",
+    "title": "Reports & exports",
+    "subtitle": "Download Excel or PDF reports of your data",
+    "buttons": [
+     "Excel",
+     "PDF",
+     "Excel (.xlsx)",
+     "PDF report",
+     "All entries (Excel)",
+     "ops.print",
+     "Download"
+    ],
+    "tabs": []
+   },
+   "/inbox": {
+    "label": "Inbox",
+    "shot": "accounts--inbox.jpg",
+    "title": "Inbox",
+    "subtitle": "Every conversation in one place: WhatsApp, e-mail, marketplace inquiries, lead forms and portal messages, assigned to an owner.",
+    "buttons": [
+     "Send"
+    ],
+    "tabs": []
+   },
+   "/calendar": {
+    "label": "Team calendar",
+    "shot": "accounts--calendar.jpg",
+    "title": "Team calendar",
+    "subtitle": "Site visits, calls, meetings, registries and handovers for the whole team; syncs with Google Calendar in release 4.",
+    "buttons": [
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/sales-desk": {
+    "label": "Sales desk",
+    "shot": "accounts--sales-desk.jpg",
+    "title": "Sales desk",
+    "subtitle": "Live inventory for Yousuf Residencia: holds, bookings, allocations to agents and partners, cancellations, swaps, letters and KYC.",
+    "buttons": [
+     "New EOI",
+     "New booking",
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC",
+     "All",
+     "Available · 25",
+     "Held · 6",
+     "Booked · 13",
+     "Allotted · 17"
+    ],
+    "tabs": [
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC"
+    ]
+   },
+   "/commissions": {
+    "label": "Commissions",
+    "shot": "accounts--commissions.jpg",
+    "title": "Commissions & payouts",
+    "subtitle": "Commission plans with slabs and splits, monthly payout runs with tax deduction, and statements for every agent and partner.",
+    "buttons": [
+     "New payout run",
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs",
+     "Statement"
+    ],
+    "tabs": [
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs"
+    ]
+   },
+   "/books": {
+    "label": "Accounts & books",
+    "shot": "accounts--books.jpg",
+    "title": "Accounts & books",
+    "subtitle": "Double-entry books: chart of accounts, journal, ledgers, trial balance, bank reconciliation, cheques, payables, tax and owner statements.",
+    "buttons": [
+     "Export",
+     "Journal entry",
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ],
+    "tabs": [
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ]
+   },
+   "/procurement": {
+    "label": "Procurement",
+    "shot": "accounts--procurement.jpg",
+    "title": "Procurement",
+    "subtitle": "Purchase requests, orders, goods received, BOQ budget against actual, site stock and suppliers.",
+    "buttons": [
+     "New request",
+     "New purchase order",
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ],
+    "tabs": [
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ]
+   },
+   "/handover": {
+    "label": "Possession & handover",
+    "shot": "accounts--handover.jpg",
+    "title": "Possession & handover",
+    "subtitle": "Readiness of each allotted unit, snag lists with contractors, and the key handover schedule.",
+    "buttons": [
+     "Log a snag",
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ],
+    "tabs": [
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ]
+   },
+   "/land": {
+    "label": "Land bank",
+    "shot": "accounts--land.jpg",
+    "title": "Land bank",
+    "subtitle": "Land acquisition from first negotiation to registry and mutation, with payments and title documents.",
+    "buttons": [
+     "Add parcel"
+    ],
+    "tabs": []
+   },
+   "/marketplace-desk": {
+    "label": "Marketplace desk",
+    "shot": "accounts--marketplace-desk.jpg",
+    "title": "Marketplace desk",
+    "subtitle": "Your listings on Stateown Explore: views, leads, boosts and credits, TruCheck verification, and buyer reviews.",
+    "buttons": [
+     "Open Explore",
+     "Listings",
+     "Boosts & credits",
+     "Reviews3",
+     "Re-verify",
+     "Boost"
+    ],
+    "tabs": [
+     "Listings",
+     "Boosts & credits",
+     "Reviews3"
+    ]
+   },
+   "/report-builder": {
+    "label": "Report builder",
+    "shot": "accounts--report-builder.jpg",
+    "title": "Report builder",
+    "subtitle": "Build your own reports from any data, save them, and schedule them by e-mail or WhatsApp.",
+    "buttons": [
+     "Save report",
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/notifications": {
+    "label": "Notifications",
+    "shot": "accounts--notifications.jpg",
+    "title": "Notifications",
+    "subtitle": "",
+    "buttons": [
+     "Mark all as read",
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ],
+    "tabs": [
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ]
+   },
+   "/settings": {
+    "label": "Settings",
+    "shot": "accounts--settings.jpg",
+    "title": "Settings",
+    "subtitle": "",
+    "buttons": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About",
+     "Save"
+    ],
+    "tabs": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About"
+    ]
+   }
+  }
+ },
+ "viewer": {
+  "menu": [
+   [
+    "/",
+    "Dashboard"
+   ],
+   [
+    "/assistant",
+    "Assistant"
+   ],
+   [
+    "/my-day",
+    "My Day"
+   ],
+   [
+    "/tasks",
+    "Tasks"
+   ],
+   [
+    "/approvals",
+    "Approvals"
+   ],
+   [
+    "/clients",
+    "Clients"
+   ],
+   [
+    "/properties",
+    "Properties"
+   ],
+   [
+    "/owners",
+    "Owners"
+   ],
+   [
+    "/matches",
+    "Matches"
+   ],
+   [
+    "/followups",
+    "Follow-ups"
+   ],
+   [
+    "/deals",
+    "Deals"
+   ],
+   [
+    "/agreements",
+    "Agreements"
+   ],
+   [
+    "/projects",
+    "Projects"
+   ],
+   [
+    "/construction",
+    "Construction"
+   ],
+   [
+    "/leases",
+    "Rentals"
+   ],
+   [
+    "/maintenance",
+    "Maintenance"
+   ],
+   [
+    "/installments",
+    "Installments"
+   ],
+   [
+    "/finance",
+    "Income & expense"
+   ],
+   [
+    "/portfolio",
+    "Portfolio"
+   ],
+   [
+    "/marketing",
+    "Marketing"
+   ],
+   [
+    "/documents",
+    "Documents"
+   ],
+   [
+    "/reports",
+    "Reports"
+   ],
+   [
+    "/inbox",
+    "Inbox"
+   ],
+   [
+    "/calendar",
+    "Team calendar"
+   ],
+   [
+    "/sales-desk",
+    "Sales desk"
+   ],
+   [
+    "/commissions",
+    "Commissions"
+   ],
+   [
+    "/books",
+    "Accounts & books"
+   ],
+   [
+    "/procurement",
+    "Procurement"
+   ],
+   [
+    "/handover",
+    "Possession & handover"
+   ],
+   [
+    "/land",
+    "Land bank"
+   ],
+   [
+    "/marketplace-desk",
+    "Marketplace desk"
+   ],
+   [
+    "/report-builder",
+    "Report builder"
+   ],
+   [
+    "/notifications",
+    "Notifications"
+   ],
+   [
+    "/settings",
+    "Settings"
+   ]
+  ],
+  "screens": {
+   "/": {
+    "label": "Dashboard",
+    "shot": "viewer--dashboard.jpg",
+    "title": "Good evening, Junaid",
+    "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
+    "buttons": [
+     "My Day",
+     "7 days",
+     "30 days",
+     "12 months"
+    ],
+    "tabs": [
+     "7 days",
+     "30 days",
+     "12 months"
+    ]
+   },
+   "/my-day": {
+    "label": "My Day",
+    "shot": "viewer--my-day.jpg",
+    "title": "My Day",
+    "subtitle": "Your daily command centre",
+    "buttons": [
+     "Mine",
+     "Everyone",
+     "Mark done"
+    ],
+    "tabs": [
+     "Mine",
+     "Everyone"
+    ]
+   },
+   "/tasks": {
+    "label": "Tasks",
+    "shot": "viewer--tasks.jpg",
+    "title": "Tasks",
+    "subtitle": "Your work, your team’s work and action plans",
+    "buttons": [
+     "Start an action plan",
+     "New task",
+     "Assigned to me",
+     "Created by me"
+    ],
+    "tabs": [
+     "Assigned to me",
+     "Created by me"
+    ]
+   },
+   "/approvals": {
+    "label": "Approvals",
+    "shot": "viewer--approvals.jpg",
+    "title": "Approvals",
+    "subtitle": "Discounts, refunds, payouts, change orders and other decisions",
+    "buttons": [
+     "Request approval",
+     "My requests"
+    ],
+    "tabs": [
+     "My requests"
+    ]
+   },
+   "/clients": {
+    "label": "Clients",
+    "shot": "viewer--clients.jpg",
+    "title": "Clients",
+    "subtitle": "",
+    "buttons": [
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties": {
+    "label": "Properties",
+    "shot": "viewer--properties.jpg",
+    "title": "Properties",
+    "subtitle": "",
+    "buttons": [
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties/:id": {
+    "label": "Properties — record page",
+    "shot": "viewer--properties-record.jpg",
+    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
+    "buttons": [
+     "Follow-up",
+     "WhatsApp",
+     "Share",
+     "QR code",
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals",
+     "Verification",
+     "Documents",
+     "Notes",
+     "ops.interest",
+     "Activity"
+    ],
+    "tabs": [
+     "Overview",
+     "Photos & videos",
+     "Matching clients0",
+     "Follow-ups",
+     "Deals",
+     "Verification",
+     "Documents",
+     "Notes",
+     "ops.interest",
+     "Activity"
+    ]
+   },
+   "/owners": {
+    "label": "Owners",
+    "shot": "viewer--owners.jpg",
+    "title": "Owners",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   },
+   "/matches": {
+    "label": "Matches",
+    "shot": "viewer--matches.jpg",
+    "title": "Matches",
+    "subtitle": "",
+    "buttons": [
+     "Client → Properties",
+     "Property → Clients"
+    ],
+    "tabs": [
+     "Client → Properties",
+     "Property → Clients"
+    ]
+   },
+   "/followups": {
+    "label": "Follow-ups",
+    "shot": "viewer--followups.jpg",
+    "title": "Follow-ups",
+    "subtitle": "",
+    "buttons": [
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done",
+     "Mark done"
+    ],
+    "tabs": [
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done"
+    ]
+   },
+   "/deals": {
+    "label": "Deals",
+    "shot": "viewer--deals.jpg",
+    "title": "Deals",
+    "subtitle": "Pipeline from inquiry to transfer, with commission",
+    "buttons": [],
+    "tabs": []
+   },
+   "/deals/:id": {
+    "label": "Deals — record page",
+    "shot": "viewer--deals-record.jpg",
+    "title": "DL-000005 Site visit",
+    "subtitle": "RE-000011 · Usman Siddiqui",
+    "buttons": [
+     "Inquiry",
+     "Qualified",
+     "Site visit",
+     "Negotiation",
+     "Offer accepted",
+     "Token / bayana",
+     "Agreement",
+     "Payment",
+     "Transfer",
+     "Commission",
+     "Closing checklist10",
+     "Agreements",
+     "Documents",
+     "Notes"
+    ],
+    "tabs": [
+     "Commission",
+     "Negotiation",
+     "Closing checklist10",
+     "Agreements",
+     "Documents",
+     "Notes",
+     "Activity"
+    ]
+   },
+   "/agreements": {
+    "label": "Agreements",
+    "shot": "viewer--agreements.jpg",
+    "title": "Agreements",
+    "subtitle": "Sale, rent and token agreements from templates, in English or Urdu, with every version kept.",
+    "buttons": [],
+    "tabs": []
+   },
+   "/projects": {
+    "label": "Projects",
+    "shot": "viewer--projects.jpg",
+    "title": "Projects",
+    "subtitle": "Developer projects, unit inventory, bookings, approvals and construction progress",
+    "buttons": [],
+    "tabs": []
+   },
+   "/construction": {
+    "label": "Construction",
+    "shot": "viewer--construction.jpg",
+    "title": "Construction",
+    "subtitle": "Daily site reports, change orders and contractors",
+    "buttons": [
+     "Daily reports",
+     "Change orders",
+     "Contractors"
+    ],
+    "tabs": [
+     "Daily reports",
+     "Change orders",
+     "Contractors"
+    ]
+   },
+   "/leases": {
+    "label": "Rentals",
+    "shot": "viewer--leases.jpg",
+    "title": "Rentals",
+    "subtitle": "Leases, rent schedules and collections",
+    "buttons": [],
+    "tabs": []
+   },
+   "/maintenance": {
+    "label": "Maintenance",
+    "shot": "viewer--maintenance.jpg",
+    "title": "Maintenance",
+    "subtitle": "Repair requests from tenants, owners and buyers, vendors and costs",
+    "buttons": [
+     "Requests",
+     "Vendors"
+    ],
+    "tabs": [
+     "Requests",
+     "Vendors"
+    ]
+   },
+   "/installments": {
+    "label": "Installments",
+    "shot": "viewer--installments.jpg",
+    "title": "Installment plans",
+    "subtitle": "Buyer payment plans — booking, down payment, installments and possession",
+    "buttons": [],
+    "tabs": []
+   },
+   "/finance": {
+    "label": "Income & expense",
+    "shot": "viewer--finance.jpg",
+    "title": "Income & expense",
+    "subtitle": "Office income, expenses and receipts. Commission received on deals is added automatically.",
+    "buttons": [
+     "Entries",
+     "Report"
+    ],
+    "tabs": [
+     "Entries",
+     "Report"
+    ]
+   },
+   "/portfolio": {
+    "label": "Portfolio",
+    "shot": "viewer--portfolio.jpg",
+    "title": "Investment portfolio",
+    "subtitle": "Holdings, income, expenses, valuations and returns",
+    "buttons": [],
+    "tabs": []
+   },
+   "/marketing": {
+    "label": "Marketing",
+    "shot": "viewer--marketing.jpg",
+    "title": "Marketing",
+    "subtitle": "Your website, inquiries, campaigns and WhatsApp in one place",
+    "buttons": [
+     "View website",
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ],
+    "tabs": [
+     "Inquiries1",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ]
+   },
+   "/documents": {
+    "label": "Documents",
+    "shot": "viewer--documents.jpg",
+    "title": "Documents",
+    "subtitle": "Open a client, property or owner to upload documents to it.",
+    "buttons": [
+     "Preview"
+    ],
+    "tabs": []
+   },
+   "/reports": {
+    "label": "Reports",
+    "shot": "viewer--reports.jpg",
+    "title": "Reports & exports",
+    "subtitle": "Download Excel or PDF reports of your data",
+    "buttons": [
+     "Excel",
+     "PDF",
+     "Excel (.xlsx)",
+     "PDF report",
+     "ops.print",
+     "Download"
+    ],
+    "tabs": []
+   },
+   "/inbox": {
+    "label": "Inbox",
+    "shot": "viewer--inbox.jpg",
+    "title": "Inbox",
+    "subtitle": "Every conversation in one place: WhatsApp, e-mail, marketplace inquiries, lead forms and portal messages, assigned to an owner.",
+    "buttons": [
+     "Send"
+    ],
+    "tabs": []
+   },
+   "/calendar": {
+    "label": "Team calendar",
+    "shot": "viewer--calendar.jpg",
+    "title": "Team calendar",
+    "subtitle": "Site visits, calls, meetings, registries and handovers for the whole team; syncs with Google Calendar in release 4.",
+    "buttons": [
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/sales-desk": {
+    "label": "Sales desk",
+    "shot": "viewer--sales-desk.jpg",
+    "title": "Sales desk",
+    "subtitle": "Live inventory for Yousuf Residencia: holds, bookings, allocations to agents and partners, cancellations, swaps, letters and KYC.",
+    "buttons": [
+     "New EOI",
+     "New booking",
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC",
+     "All",
+     "Available · 25",
+     "Held · 6",
+     "Booked · 13",
+     "Allotted · 17"
+    ],
+    "tabs": [
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC"
+    ]
+   },
+   "/commissions": {
+    "label": "Commissions",
+    "shot": "viewer--commissions.jpg",
+    "title": "Commissions & payouts",
+    "subtitle": "Commission plans with slabs and splits, monthly payout runs with tax deduction, and statements for every agent and partner.",
+    "buttons": [
+     "New payout run",
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs",
+     "Statement"
+    ],
+    "tabs": [
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs"
+    ]
+   },
+   "/books": {
+    "label": "Accounts & books",
+    "shot": "viewer--books.jpg",
+    "title": "Accounts & books",
+    "subtitle": "Double-entry books: chart of accounts, journal, ledgers, trial balance, bank reconciliation, cheques, payables, tax and owner statements.",
+    "buttons": [
+     "Export",
+     "Journal entry",
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ],
+    "tabs": [
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ]
+   },
+   "/procurement": {
+    "label": "Procurement",
+    "shot": "viewer--procurement.jpg",
+    "title": "Procurement",
+    "subtitle": "Purchase requests, orders, goods received, BOQ budget against actual, site stock and suppliers.",
+    "buttons": [
+     "New request",
+     "New purchase order",
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ],
+    "tabs": [
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ]
+   },
+   "/handover": {
+    "label": "Possession & handover",
+    "shot": "viewer--handover.jpg",
+    "title": "Possession & handover",
+    "subtitle": "Readiness of each allotted unit, snag lists with contractors, and the key handover schedule.",
+    "buttons": [
+     "Log a snag",
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ],
+    "tabs": [
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ]
+   },
+   "/land": {
+    "label": "Land bank",
+    "shot": "viewer--land.jpg",
+    "title": "Land bank",
+    "subtitle": "Land acquisition from first negotiation to registry and mutation, with payments and title documents.",
+    "buttons": [
+     "Add parcel"
+    ],
+    "tabs": []
+   },
+   "/marketplace-desk": {
+    "label": "Marketplace desk",
+    "shot": "viewer--marketplace-desk.jpg",
+    "title": "Marketplace desk",
+    "subtitle": "Your listings on Stateown Explore: views, leads, boosts and credits, TruCheck verification, and buyer reviews.",
+    "buttons": [
+     "Open Explore",
+     "Listings",
+     "Boosts & credits",
+     "Reviews3",
+     "Re-verify",
+     "Boost"
+    ],
+    "tabs": [
+     "Listings",
+     "Boosts & credits",
+     "Reviews3"
+    ]
+   },
+   "/report-builder": {
+    "label": "Report builder",
+    "shot": "viewer--report-builder.jpg",
+    "title": "Report builder",
+    "subtitle": "Build your own reports from any data, save them, and schedule them by e-mail or WhatsApp.",
+    "buttons": [
+     "Save report",
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/notifications": {
+    "label": "Notifications",
+    "shot": "viewer--notifications.jpg",
+    "title": "Notifications",
+    "subtitle": "",
+    "buttons": [
+     "Mark all as read",
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ],
+    "tabs": [
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ]
+   },
+   "/settings": {
+    "label": "Settings",
+    "shot": "viewer--settings.jpg",
+    "title": "Settings",
+    "subtitle": "",
+    "buttons": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About",
+     "Save"
+    ],
+    "tabs": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About"
+    ]
+   }
+  }
+ },
+ "platform": {
+  "menu": [
+   [
+    "/",
+    "Dashboard"
+   ],
+   [
+    "/assistant",
+    "Assistant"
+   ],
+   [
+    "/my-day",
+    "My Day"
+   ],
+   [
+    "/tasks",
+    "Tasks"
+   ],
+   [
+    "/approvals",
+    "Approvals"
+   ],
+   [
+    "/clients",
+    "Clients"
+   ],
+   [
+    "/properties",
+    "Properties"
+   ],
+   [
+    "/owners",
+    "Owners"
+   ],
+   [
+    "/matches",
+    "Matches"
+   ],
+   [
+    "/followups",
+    "Follow-ups"
+   ],
+   [
+    "/verifications",
+    "Verifications"
+   ],
+   [
+    "/deals",
+    "Deals"
+   ],
+   [
+    "/agreements",
+    "Agreements"
+   ],
+   [
+    "/projects",
+    "Projects"
+   ],
+   [
+    "/construction",
+    "Construction"
+   ],
+   [
+    "/partners",
+    "Channel partners"
+   ],
+   [
+    "/leases",
+    "Rentals"
+   ],
+   [
+    "/maintenance",
+    "Maintenance"
+   ],
+   [
+    "/installments",
+    "Installments"
+   ],
+   [
+    "/finance",
+    "Income & expense"
+   ],
+   [
+    "/portfolio",
+    "Portfolio"
+   ],
+   [
+    "/association",
+    "Association"
+   ],
+   [
+    "/marketing",
+    "Marketing"
+   ],
+   [
+    "/documents",
+    "Documents"
+   ],
+   [
+    "/reports",
+    "Reports"
+   ],
+   [
+    "/network",
+    "Agents & allocation"
+   ],
+   [
+    "/platform/sites",
+    "Websites & marketplaces"
+   ],
+   [
+    "/inbox",
+    "Inbox"
+   ],
+   [
+    "/calendar",
+    "Team calendar"
+   ],
+   [
+    "/sales-desk",
+    "Sales desk"
+   ],
+   [
+    "/commissions",
+    "Commissions"
+   ],
+   [
+    "/books",
+    "Accounts & books"
+   ],
+   [
+    "/procurement",
+    "Procurement"
+   ],
+   [
+    "/handover",
+    "Possession & handover"
+   ],
+   [
+    "/land",
+    "Land bank"
+   ],
+   [
+    "/marketplace-desk",
+    "Marketplace desk"
+   ],
+   [
+    "/team-hub",
+    "Team hub"
+   ],
+   [
+    "/report-builder",
+    "Report builder"
+   ],
+   [
+    "/users",
+    "Users"
+   ],
+   [
+    "/notifications",
+    "Notifications"
+   ],
+   [
+    "/audit",
+    "Audit log"
+   ],
+   [
+    "/settings",
+    "Settings"
+   ],
+   [
+    "/platform",
+    "Control Center"
+   ]
+  ],
+  "screens": {
+   "/": {
+    "label": "Dashboard",
+    "shot": "platform--dashboard.jpg",
+    "title": "Good evening, Platform",
+    "subtitle": "0 follow-ups today, 0 overdue and 0 new matches. Here is how the business is doing.",
+    "buttons": [
+     "My Day",
+     "7 days",
+     "30 days",
+     "12 months"
+    ],
+    "tabs": [
+     "7 days",
+     "30 days",
+     "12 months"
+    ]
+   },
+   "/my-day": {
+    "label": "My Day",
+    "shot": "platform--my-day.jpg",
+    "title": "My Day",
+    "subtitle": "Your daily command centre",
+    "buttons": [
+     "Mine",
+     "Everyone"
+    ],
+    "tabs": [
+     "Mine",
+     "Everyone"
+    ]
+   },
+   "/tasks": {
+    "label": "Tasks",
+    "shot": "platform--tasks.jpg",
+    "title": "Tasks",
+    "subtitle": "Your work, your team’s work and action plans",
+    "buttons": [
+     "Start an action plan",
+     "New task",
+     "Assigned to me",
+     "Created by me",
+     "Everyone"
+    ],
+    "tabs": [
+     "Assigned to me",
+     "Created by me",
+     "Everyone"
+    ]
+   },
+   "/approvals": {
+    "label": "Approvals",
+    "shot": "platform--approvals.jpg",
+    "title": "Approvals",
+    "subtitle": "Discounts, refunds, payouts, change orders and other decisions",
+    "buttons": [
+     "Request approval",
+     "Waiting for me",
+     "My requests",
+     "All"
+    ],
+    "tabs": [
+     "Waiting for me",
+     "My requests",
+     "All"
+    ]
+   },
+   "/clients": {
+    "label": "Clients",
+    "shot": "platform--clients.jpg",
+    "title": "Clients",
+    "subtitle": "",
+    "buttons": [
+     "Import",
+     "Add client",
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/properties": {
+    "label": "Properties",
+    "shot": "platform--properties.jpg",
+    "title": "Properties",
+    "subtitle": "",
+    "buttons": [
+     "Import",
+     "Add property",
+     "+ Save view",
+     "More filters"
+    ],
+    "tabs": []
+   },
+   "/owners": {
+    "label": "Owners",
+    "shot": "platform--owners.jpg",
+    "title": "Owners",
+    "subtitle": "",
+    "buttons": [
+     "Add owner"
+    ],
+    "tabs": []
+   },
+   "/matches": {
+    "label": "Matches",
+    "shot": "platform--matches.jpg",
+    "title": "Matches",
+    "subtitle": "",
+    "buttons": [
+     "Recalculate all",
+     "Client → Properties",
+     "Property → Clients"
+    ],
+    "tabs": [
+     "Client → Properties",
+     "Property → Clients"
+    ]
+   },
+   "/followups": {
+    "label": "Follow-ups",
+    "shot": "platform--followups.jpg",
+    "title": "Follow-ups",
+    "subtitle": "",
+    "buttons": [
+     "Add follow-up",
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done"
+    ],
+    "tabs": [
+     "Today",
+     "Upcoming",
+     "Overdue",
+     "Done"
+    ]
+   },
+   "/verifications": {
+    "label": "Verifications",
+    "shot": "platform--verifications.jpg",
+    "title": "Verification queue",
+    "subtitle": "Listings waiting for document and site checks",
+    "buttons": [],
+    "tabs": []
+   },
+   "/deals": {
+    "label": "Deals",
+    "shot": "platform--deals.jpg",
+    "title": "Deals",
+    "subtitle": "Pipeline from inquiry to transfer, with commission",
+    "buttons": [
+     "New deal"
+    ],
+    "tabs": []
+   },
+   "/agreements": {
+    "label": "Agreements",
+    "shot": "platform--agreements.jpg",
+    "title": "Agreements",
+    "subtitle": "Sale, rent and token agreements from templates, in English or Urdu, with every version kept.",
+    "buttons": [
+     "Templates",
+     "New agreement"
+    ],
+    "tabs": []
+   },
+   "/projects": {
+    "label": "Projects",
+    "shot": "platform--projects.jpg",
+    "title": "Projects",
+    "subtitle": "Developer projects, unit inventory, bookings, approvals and construction progress",
+    "buttons": [
+     "New project"
+    ],
+    "tabs": []
+   },
+   "/construction": {
+    "label": "Construction",
+    "shot": "platform--construction.jpg",
+    "title": "",
+    "subtitle": "",
+    "buttons": [
+     "Projects"
+    ],
+    "tabs": []
+   },
+   "/partners": {
+    "label": "Channel partners",
+    "shot": "platform--partners.jpg",
+    "title": "Channel partners",
+    "subtitle": "Outside brokers selling your projects, their registered buyers and commissions",
+    "buttons": [
+     "Add partner"
+    ],
+    "tabs": []
+   },
+   "/leases": {
+    "label": "Rentals",
+    "shot": "platform--leases.jpg",
+    "title": "Rentals",
+    "subtitle": "Leases, rent schedules and collections",
+    "buttons": [
+     "New lease"
+    ],
+    "tabs": []
+   },
+   "/maintenance": {
+    "label": "Maintenance",
+    "shot": "platform--maintenance.jpg",
+    "title": "Maintenance",
+    "subtitle": "Repair requests from tenants, owners and buyers, vendors and costs",
+    "buttons": [
+     "Requests",
+     "Vendors",
+     "New request"
+    ],
+    "tabs": [
+     "Requests",
+     "Vendors"
+    ]
+   },
+   "/installments": {
+    "label": "Installments",
+    "shot": "platform--installments.jpg",
+    "title": "Installment plans",
+    "subtitle": "Buyer payment plans — booking, down payment, installments and possession",
+    "buttons": [
+     "New plan"
+    ],
+    "tabs": []
+   },
+   "/finance": {
+    "label": "Income & expense",
+    "shot": "platform--finance.jpg",
+    "title": "Income & expense",
+    "subtitle": "Office income, expenses and receipts. Commission received on deals is added automatically.",
+    "buttons": [
+     "Categories",
+     "Add entry",
+     "Entries",
+     "Report"
+    ],
+    "tabs": [
+     "Entries",
+     "Report"
+    ]
+   },
+   "/portfolio": {
+    "label": "Portfolio",
+    "shot": "platform--portfolio.jpg",
+    "title": "Investment portfolio",
+    "subtitle": "Holdings, income, expenses, valuations and returns",
+    "buttons": [
+     "New holding"
+    ],
+    "tabs": []
+   },
+   "/association": {
+    "label": "Association",
+    "shot": "platform--association.jpg",
+    "title": "Association",
+    "subtitle": "Members, dues, events, committees and complaints",
+    "buttons": [
+     "New member",
+     "Members",
+     "Events",
+     "Complaints",
+     "Settings"
+    ],
+    "tabs": [
+     "Members",
+     "Events",
+     "Complaints",
+     "Settings"
+    ]
+   },
+   "/marketing": {
+    "label": "Marketing",
+    "shot": "platform--marketing.jpg",
+    "title": "Marketing",
+    "subtitle": "Your website, inquiries, campaigns and WhatsApp in one place",
+    "buttons": [
+     "Inquiries",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ],
+    "tabs": [
+     "Inquiries",
+     "Campaigns",
+     "Website",
+     "WhatsApp"
+    ]
+   },
+   "/documents": {
+    "label": "Documents",
+    "shot": "platform--documents.jpg",
+    "title": "Documents",
+    "subtitle": "Open a client, property or owner to upload documents to it.",
+    "buttons": [],
+    "tabs": []
+   },
+   "/reports": {
+    "label": "Reports",
+    "shot": "platform--reports.jpg",
+    "title": "Reports & exports",
+    "subtitle": "Download Excel or PDF reports of your data",
+    "buttons": [
+     "Excel",
+     "PDF",
+     "ops.setTargets",
+     "Excel (.xlsx)",
+     "PDF report",
+     "All entries (Excel)",
+     "ops.print",
+     "Download"
+    ],
+    "tabs": []
+   },
+   "/network": {
+    "label": "Agents & allocation",
+    "shot": "platform--network.jpg",
+    "title": "Agents & unit allocation",
+    "subtitle": "Add your own agents or independent estate agents, and allocate units of Yousuf Estate & Builders projects to them. Agents keep their own Stateown account and can also sell for other builders.",
+    "buttons": [
+     "Add agent",
+     "Agents6",
+     "Allocate units",
+     "Requests from agents2",
+     "Performance",
+     "Pause"
+    ],
+    "tabs": [
+     "Agents6",
+     "Allocate units",
+     "Requests from agents2",
+     "Performance"
+    ]
+   },
+   "/platform/sites": {
+    "label": "Websites & marketplaces",
+    "shot": "platform--platform-sites.jpg",
+    "title": "Websites & marketplaces",
+    "subtitle": "Every builder or agency you sell Stateown to gets its own marketplace website: its logo, colours and domain, showing only its own listings and projects.",
+    "buttons": [
+     "Reset samples",
+     "New website",
+     "Configure",
+     "Open website"
+    ],
+    "tabs": []
+   },
+   "/inbox": {
+    "label": "Inbox",
+    "shot": "platform--inbox.jpg",
+    "title": "Inbox",
+    "subtitle": "Every conversation in one place: WhatsApp, e-mail, marketplace inquiries, lead forms and portal messages, assigned to an owner.",
+    "buttons": [
+     "Send"
+    ],
+    "tabs": []
+   },
+   "/calendar": {
+    "label": "Team calendar",
+    "shot": "platform--calendar.jpg",
+    "title": "Team calendar",
+    "subtitle": "Site visits, calls, meetings, registries and handovers for the whole team; syncs with Google Calendar in release 4.",
+    "buttons": [
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/sales-desk": {
+    "label": "Sales desk",
+    "shot": "platform--sales-desk.jpg",
+    "title": "Sales desk",
+    "subtitle": "Live inventory for Yousuf Residencia: holds, bookings, allocations to agents and partners, cancellations, swaps, letters and KYC.",
+    "buttons": [
+     "New EOI",
+     "New booking",
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC",
+     "All",
+     "Available · 25",
+     "Held · 6",
+     "Booked · 13",
+     "Allotted · 17"
+    ],
+    "tabs": [
+     "Inventory board",
+     "EOI & pre-launch5",
+     "Allocations",
+     "Cancellations & refunds3",
+     "Swaps & transfers",
+     "Letters",
+     "KYC"
+    ]
+   },
+   "/commissions": {
+    "label": "Commissions",
+    "shot": "platform--commissions.jpg",
+    "title": "Commissions & payouts",
+    "subtitle": "Commission plans with slabs and splits, monthly payout runs with tax deduction, and statements for every agent and partner.",
+    "buttons": [
+     "New payout run",
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs",
+     "Statement"
+    ],
+    "tabs": [
+     "Agents & partners",
+     "Payout runs",
+     "Plans & slabs"
+    ]
+   },
+   "/books": {
+    "label": "Accounts & books",
+    "shot": "platform--books.jpg",
+    "title": "Accounts & books",
+    "subtitle": "Double-entry books: chart of accounts, journal, ledgers, trial balance, bank reconciliation, cheques, payables, tax and owner statements.",
+    "buttons": [
+     "Export",
+     "Journal entry",
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ],
+    "tabs": [
+     "Chart of accounts",
+     "Journal",
+     "Ledger",
+     "Trial balance",
+     "Bank reconciliation",
+     "Cheques (PDC)",
+     "Payables",
+     "Tax (WHT)",
+     "Owner statements"
+    ]
+   },
+   "/procurement": {
+    "label": "Procurement",
+    "shot": "platform--procurement.jpg",
+    "title": "Procurement",
+    "subtitle": "Purchase requests, orders, goods received, BOQ budget against actual, site stock and suppliers.",
+    "buttons": [
+     "New request",
+     "New purchase order",
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ],
+    "tabs": [
+     "Requests4",
+     "Purchase orders",
+     "BOQ vs actual",
+     "Site stock",
+     "Suppliers"
+    ]
+   },
+   "/handover": {
+    "label": "Possession & handover",
+    "shot": "platform--handover.jpg",
+    "title": "Possession & handover",
+    "subtitle": "Readiness of each allotted unit, snag lists with contractors, and the key handover schedule.",
+    "buttons": [
+     "Log a snag",
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ],
+    "tabs": [
+     "Readiness",
+     "Snag list5",
+     "Key handover"
+    ]
+   },
+   "/land": {
+    "label": "Land bank",
+    "shot": "platform--land.jpg",
+    "title": "Land bank",
+    "subtitle": "Land acquisition from first negotiation to registry and mutation, with payments and title documents.",
+    "buttons": [
+     "Add parcel"
+    ],
+    "tabs": []
+   },
+   "/marketplace-desk": {
+    "label": "Marketplace desk",
+    "shot": "platform--marketplace-desk.jpg",
+    "title": "Marketplace desk",
+    "subtitle": "Your listings on Stateown Explore: views, leads, boosts and credits, TruCheck verification, and buyer reviews.",
+    "buttons": [
+     "Open Explore",
+     "Listings",
+     "Boosts & credits",
+     "Reviews3",
+     "Re-verify",
+     "Boost"
+    ],
+    "tabs": [
+     "Listings",
+     "Boosts & credits",
+     "Reviews3"
+    ]
+   },
+   "/team-hub": {
+    "label": "Team hub",
+    "shot": "platform--team-hub.jpg",
+    "title": "Team hub",
+    "subtitle": "Targets and leaderboard, field attendance with check-ins, and onboarding of new agents (CNIC, licence, agreement, training).",
+    "buttons": [
+     "Onboard someone",
+     "Targets & leaderboard",
+     "Attendance today",
+     "Onboarding3"
+    ],
+    "tabs": [
+     "Targets & leaderboard",
+     "Attendance today",
+     "Onboarding3"
+    ]
+   },
+   "/report-builder": {
+    "label": "Report builder",
+    "shot": "platform--report-builder.jpg",
+    "title": "Report builder",
+    "subtitle": "Build your own reports from any data, save them, and schedule them by e-mail or WhatsApp.",
+    "buttons": [
+     "Save report",
+     "Schedule"
+    ],
+    "tabs": []
+   },
+   "/users": {
+    "label": "Users",
+    "shot": "platform--users.jpg",
+    "title": "Users",
+    "subtitle": "",
+    "buttons": [
+     "Add user",
+     "New role"
+    ],
+    "tabs": []
+   },
+   "/notifications": {
+    "label": "Notifications",
+    "shot": "platform--notifications.jpg",
+    "title": "Notifications",
+    "subtitle": "",
+    "buttons": [
+     "Mark all as read",
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ],
+    "tabs": [
+     "All",
+     "Follow-ups",
+     "Matches",
+     "Properties",
+     "System"
+    ]
+   },
+   "/audit": {
+    "label": "Audit log",
+    "shot": "platform--audit.jpg",
+    "title": "Audit log",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   },
+   "/settings": {
+    "label": "Settings",
+    "shot": "platform--settings.jpg",
+    "title": "Settings",
+    "subtitle": "",
+    "buttons": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About",
+     "Save"
+    ],
+    "tabs": [
+     "Profile",
+     "Business",
+     "Branches",
+     "Client categories",
+     "Matching",
+     "Automation & scoring",
+     "Subscription",
+     "Branding & domain",
+     "Workflow",
+     "Security",
+     "Language & theme",
+     "About"
+    ]
+   },
+   "/platform": {
+    "label": "Control Center",
+    "shot": "platform--platform.jpg",
+    "title": "Control Center",
+    "subtitle": "Tenants, plans, licences, branding and platform health",
+    "buttons": [
+     "Overview",
+     "Tenants",
+     "Plans",
+     "Feature flags",
+     "Announcements",
+     "Settings",
+     "Staff",
+     "Audit log"
+    ],
+    "tabs": [
+     "Overview",
+     "Tenants",
+     "Plans",
+     "Feature flags",
+     "Announcements",
+     "Settings",
+     "Staff",
+     "Audit log"
+    ]
+   },
+   "#sites-configure": {
+    "label": "Configure",
+    "shot": "platform--sites-configure.jpg",
+    "title": "Configure",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   }
+  }
+ },
+ "public": {
+  "screens": {
+   "explore": {
+    "path": "/explore",
+    "shot": "public--explore.jpg",
+    "title": "Find your dream home anywhere in Pakistan",
+    "subtitle": "Homes, plots, shops and new projects from 7 verified agencies and 4 builders. No sign-in needed.",
+    "buttons": [
+     "Buy",
+     "Rent",
+     "Projects",
+     "Search",
+     "Sign in to Stateown"
+    ],
+    "tabs": []
+   },
+   "explore-search": {
+    "path": "/explore/search?purpose=SALE",
+    "shot": "public--explore-search.jpg",
+    "title": "For sale",
+    "subtitle": "52 properties found",
+    "buttons": [
+     "All",
+     "Buy",
+     "Rent",
+     "Clear filters",
+     "Save search & get alerts",
+     "Show more (28)"
+    ],
+    "tabs": []
+   },
+   "explore-rent": {
+    "path": "/explore/search?purpose=RENT&city=Lahore",
+    "shot": "public--explore-rent.jpg",
+    "title": "For rent · in Lahore",
+    "subtitle": "3 properties found",
+    "buttons": [
+     "All",
+     "Buy",
+     "Rent",
+     "Clear filters",
+     "Save search & get alerts"
+    ],
+    "tabs": []
+   },
+   "explore-projects": {
+    "path": "/explore/projects",
+    "shot": "public--explore-projects.jpg",
+    "title": "New projects",
+    "subtitle": "Apartments, housing societies and commercial projects straight from the builders, with live construction progress and payment plans.",
+    "buttons": [],
+    "tabs": []
+   },
+   "explore-agencies": {
+    "path": "/explore/agencies",
+    "shot": "public--explore-agencies.jpg",
+    "title": "Real estate agencies",
+    "subtitle": "Agencies that list on Stateown, with their agents and live listings.",
+    "buttons": [],
+    "tabs": []
+   },
+   "explore-dealers": {
+    "path": "/explore/dealers",
+    "shot": "public--explore-dealers.jpg",
+    "title": "Verified dealers and builders",
+    "subtitle": "Members of the estate agents’ association. Check a dealer’s membership before you pay a token or sign anything.",
+    "buttons": [],
+    "tabs": []
+   },
+   "explore-signin": {
+    "path": "/explore/signin",
+    "shot": "public--explore-signin.jpg",
+    "title": "Sign in to your account",
+    "subtitle": "Save properties, get alerts for new listings, follow your inquiries and visits, and see your bookings and installments.",
+    "buttons": [
+     "Sign in"
+    ],
+    "tabs": []
+   },
+   "site-agency": {
+    "path": "/explore?site=yousuf-estate-demo",
+    "shot": "public--site-agency.jpg",
+    "title": "Find your home with Karachi’s trusted family agency",
+    "subtitle": "Plots, homes and rentals across Karachi since 1998. Browse, save and book a visit — no sign-in needed.",
+    "buttons": [
+     "Buy",
+     "Rent",
+     "Projects",
+     "Search"
+    ],
+    "tabs": []
+   },
+   "site-builder": {
+    "path": "/explore?site=emaar-heights-builders",
+    "shot": "public--site-builder.jpg",
+    "title": "Book your apartment directly from the builder",
+    "subtitle": "Apartments and towers in Karachi. Browse, save and book a visit — no sign-in needed.",
+    "buttons": [
+     "Buy",
+     "Rent",
+     "Projects",
+     "Search"
+    ],
+    "tabs": []
+   },
+   "agency-website": {
+    "path": "/w/yousuf-estate-demo",
+    "shot": "public--agency-website.jpg",
+    "title": "Plots, homes and rentals across Karachi since 1998",
+    "subtitle": "DEMO — Yousuf Estate & Builders",
+    "buttons": [
+     "Search",
+     "Send"
+    ],
+    "tabs": []
+   },
+   "agency-project": {
+    "path": "/w/yousuf-estate-demo/projects/yousuf-residencia",
+    "shot": "public--agency-project.jpg",
+    "title": "Yousuf Residencia",
+    "subtitle": "",
+    "buttons": [
+     "Book a visit",
+     "Alert me",
+     "Request visit",
+     "Home loan",
+     "Instalments",
+     "Affordability",
+     "Rental yield"
+    ],
+    "tabs": [
+     "Book a visit",
+     "Alert me",
+     "Home loan",
+     "Instalments",
+     "Affordability",
+     "Rental yield"
+    ]
+   },
+   "client-portal": {
+    "path": "/portal/ZKXdHsOYKn9eps0ywO-o0BH3LT1PESF_JQQnYSDEVA0",
+    "shot": "public--client-portal.jpg",
+    "title": "Assalam-o-Alaikum, Fatima Raza",
+    "subtitle": "Your property portal",
+    "buttons": [
+     "Change",
+     "Save",
+     "Request a visit",
+     "Not interested",
+     "Report a repair",
+     "Send"
+    ],
+    "tabs": []
+   },
+   "owner-portal": {
+    "path": "/portal/JWKfcpqMMUJamOhgMo2BoZdWjxNpdQImEzHbSTkDDxo",
+    "shot": "public--owner-portal.jpg",
+    "title": "Assalam-o-Alaikum, Faisal Qureshi",
+    "subtitle": "Your property portal",
+    "buttons": [
+     "Still available",
+     "No longer available",
+     "Change price",
+     "Report a repair",
+     "Send"
+    ],
+    "tabs": []
+   },
+   "partner-portal": {
+    "path": "/partner/jw2yGtRtpm7-Vfnznpj2gr5p8K7-c6J7sc097pZUCgM",
+    "shot": "public--partner-portal.jpg",
+    "title": "Assalam-o-Alaikum, Imran Qureshi",
+    "subtitle": "Partner portal",
+    "buttons": [
+     "Register"
+    ],
+    "tabs": []
+   },
+   "explore-property": {
+    "path": "/explore/property/6b366ea55261f8691ac738d8",
+    "shot": "public--explore-property.jpg",
+    "title": "240 sq yd residential plot for sale in Gulshan-e-Iqbal",
+    "subtitle": "2, Gulshan-e-Iqbal, Karachi",
+    "buttons": [
+     "Home loan",
+     "Instalments",
+     "Affordability",
+     "Rental yield",
+     "Call",
+     "Send inquiry",
+     "Sign in to book a visit"
+    ],
+    "tabs": [
+     "Home loan",
+     "Instalments",
+     "Affordability",
+     "Rental yield"
+    ]
+   },
+   "explore-project": {
+    "path": "/explore/projects/yousuf-residencia",
+    "shot": "public--explore-project.jpg",
+    "title": "Yousuf Residencia",
+    "subtitle": "by Yousuf Estate & Builders · Scheme 33, Gulzar-e-Hijri, Karachi",
+    "buttons": [
+     "Send inquiry"
+    ],
+    "tabs": []
+   },
+   "explore-agency": {
+    "path": "/explore/agencies/yousuf-estate-demo",
+    "shot": "public--explore-agency.jpg",
+    "title": "Yousuf Estate & Builders",
+    "subtitle": "Plots, homes and rentals across Karachi since 1998",
+    "buttons": [
+     "Agency website"
+    ],
+    "tabs": []
+   },
+   "explore-phone": {
+    "path": "/explore",
+    "shot": "public--explore-phone.jpg",
+    "title": "Explore on a phone",
+    "subtitle": "",
+    "buttons": [],
+    "tabs": []
+   }
+  }
+ }
+}

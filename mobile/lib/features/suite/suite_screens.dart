@@ -12,12 +12,14 @@ class Suite {
   static Future<Map<String, dynamic>> load() =>
       _data ??= rootBundle.loadString('assets/suite/suite.json').then((t) => jsonDecode(t) as Map<String, dynamic>);
 
-  /// Menu entries: key, title, permission needed ('' = everyone), icon, colour.
+  /// Menu entries: key, title, permission needed ('' = everyone, '!perm' = only members without it), icon, colour.
   static const menu = <(String, String, String, IconData, Color)>[
+    ('network', 'Agents & allocation', 'partners:manage', Icons.handshake_rounded, Color(0xFF059669)),
+    ('my-builders', 'Builders I sell for', '!deals:read_all', Icons.apartment_rounded, Color(0xFF0EA5E9)),
     ('inbox', 'Inbox', 'clients:read', Icons.inbox_rounded, Color(0xFF0891B2)),
     ('calendar', 'Team calendar', '', Icons.calendar_month_rounded, Color(0xFF4F46E5)),
     ('sales-desk', 'Sales desk', 'projects:read', Icons.storefront_rounded, Color(0xFF2563EB)),
-    ('commissions', 'Commissions', 'deals:read', Icons.percent_rounded, Color(0xFF7C3AED)),
+    ('commissions', 'Commissions', 'deals:read_all', Icons.percent_rounded, Color(0xFF7C3AED)),
     ('books', 'Accounts & books', 'finance:read', Icons.calculate_rounded, Color(0xFF059669)),
     ('procurement', 'Procurement', 'construction:read', Icons.local_shipping_rounded, Color(0xFFEA580C)),
     ('handover', 'Possession & handover', 'projects:read', Icons.vpn_key_rounded, Color(0xFFD97706)),

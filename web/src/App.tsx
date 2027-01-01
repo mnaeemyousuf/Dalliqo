@@ -35,6 +35,10 @@ const CommissionsPage = page(suite, 'CommissionsPage');
 const CalendarPage = page(suite, 'CalendarPage');
 const InboxPage = page(suite, 'InboxPage');
 const MarketplaceDeskPage = page(suite, 'MarketplaceDeskPage');
+const networkPages = () => import('./network/NetworkPages');
+const AgentNetworkPage = page(networkPages, 'AgentNetworkPage');
+const MyBuildersPage = page(networkPages, 'MyBuildersPage');
+const SitesPage = page(() => import('./sites/SitesPages'), 'SitesPage');
 const ReportBuilderPage = page(suite, 'ReportBuilderPage');
 const TeamHubPage = page(suite, 'TeamHubPage');
 const ExploreHomePage = page(explore, 'ExploreHomePage');
@@ -145,6 +149,13 @@ export function Guard({ perm, module, children }: { perm?: Permission; module?: 
   return allowed ? <>{children}</> : <EmptyState title={t('common.noAccessTitle')} hint={t('common.noAccessHint')} />;
 }
 
+/** Control Center pages: platform staff only (business members get the no-access panel). */
+function PlatformOnly({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  const platformAdmin = useAuth((s) => s.platformAdmin);
+  return platformAdmin ? <>{children}</> : <EmptyState title={t('common.noAccessTitle')} hint={t('common.noAccessHint')} />;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
@@ -182,10 +193,13 @@ export function AppRoutes() {
             <Route path="procurement" element={<Guard perm={PERMISSIONS.CONSTRUCTION_READ}><ProcurementPage /></Guard>} />
             <Route path="land" element={<Guard perm={PERMISSIONS.PROJECTS_READ}><LandBankPage /></Guard>} />
             <Route path="books" element={<Guard perm={PERMISSIONS.FINANCE_READ}><BooksPage /></Guard>} />
-            <Route path="commissions" element={<Guard perm={PERMISSIONS.DEALS_READ}><CommissionsPage /></Guard>} />
+            <Route path="commissions" element={<Guard perm={PERMISSIONS.DEALS_READ_ALL}><CommissionsPage /></Guard>} />
             <Route path="calendar" element={<CalendarPage />} />
             <Route path="inbox" element={<Guard perm={PERMISSIONS.CLIENTS_READ}><InboxPage /></Guard>} />
             <Route path="marketplace-desk" element={<Guard perm={PERMISSIONS.PROPERTIES_READ}><MarketplaceDeskPage /></Guard>} />
+            <Route path="network" element={<Guard perm={PERMISSIONS.PARTNERS_MANAGE}><AgentNetworkPage /></Guard>} />
+            <Route path="my-builders" element={<Guard perm={PERMISSIONS.UNITS_BOOK}><MyBuildersPage /></Guard>} />
+            <Route path="platform/sites" element={<PlatformOnly><SitesPage /></PlatformOnly>} />
             <Route path="report-builder" element={<Guard perm={PERMISSIONS.REPORTS_READ}><ReportBuilderPage /></Guard>} />
             <Route path="team-hub" element={<Guard perm={PERMISSIONS.MEMBERS_READ}><TeamHubPage /></Guard>} />
           </>
@@ -210,13 +224,13 @@ export function AppRoutes() {
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="audit" element={<Guard perm={PERMISSIONS.AUDIT_READ}><AuditPage /></Guard>} />
         <Route path="settings" element={<SettingsPage />} />
-        <Route path="platform" element={<ControlCenterPage />} />
+        <Route path="platform" element={<PlatformOnly><ControlCenterPage /></PlatformOnly>} />
         <Route path="tasks" element={<TasksPage />} />
         <Route path="approvals" element={<ApprovalsPage />} />
         <Route path="construction" element={<Guard perm={PERMISSIONS.CONSTRUCTION_READ} module="projects"><ConstructionPage /></Guard>} />
         <Route path="portfolio" element={<Guard perm={PERMISSIONS.PORTFOLIO_READ} module="portfolio"><PortfolioPage /></Guard>} />
         <Route path="association" element={<Guard perm={PERMISSIONS.ASSOCIATION_READ} module="association"><AssociationPage /></Guard>} />
-        <Route path="platform/tenants/:id" element={<TenantDetailPage />} />
+        <Route path="platform/tenants/:id" element={<PlatformOnly><TenantDetailPage /></PlatformOnly>} />
         <Route path="verifications" element={<Guard perm={PERMISSIONS.VERIFICATION_SUBMIT}><VerificationsPage /></Guard>} />
         <Route path="leases" element={<Guard perm={PERMISSIONS.RENTALS_READ} module="rentals"><RentalsPage /></Guard>} />
         <Route path="leases/:id" element={<Guard perm={PERMISSIONS.RENTALS_READ} module="rentals"><LeaseDetailPage /></Guard>} />

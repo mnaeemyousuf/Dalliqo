@@ -205,7 +205,7 @@ class MoreScreen extends ConsumerWidget {
         if (Preview.enabled)
           group('Enterprise suite', [
             for (final m in Suite.menu)
-              if (m.$3.isEmpty || auth.can(m.$3)) tile(m.$4, m.$5, m.$2, '/suite/${m.$1}'),
+              if (m.$3.isEmpty || (m.$3.startsWith('!') ? !auth.can(m.$3.substring(1)) : auth.can(m.$3))) tile(m.$4, m.$5, m.$2, '/suite/${m.$1}'),
           ], 4),
         group(context.t('mobile.ui.app'), [
           if (auth.can('branches:manage') || ref.watch(branchScopeProvider).hasChoice)

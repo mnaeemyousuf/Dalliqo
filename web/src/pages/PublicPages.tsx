@@ -12,6 +12,7 @@ import { Badge, Button, Card, EmptyState, Input, Pagination, Select, Textarea, t
 import { formatDate, formatPkr, setRegion } from '@/lib/format';
 import { useEnumOptions } from '@/lib/hooks';
 import { useUi } from '@/store/ui';
+import { useSites } from '@/sites/site';
 import { BuyerRequest, Calculators, PortalPortfolio, PortalRepairs, PortalUnitsCard, ProjectsStrip, type PortalPortfolio as PortfolioRow, type PortalTicket, type PortalUnits } from './StakeholderPublic';
 
 /* Public pages: no session, own API client (no auth headers, no refresh-token handling). */
@@ -58,6 +59,8 @@ function LangToggle() {
 
 export function Shell({ site, children }: { site?: Pick<Site, 'slug' | 'name' | 'tagline' | 'phone' | 'whatsapp'> | null; children: ReactNode }) {
   const { t } = useTranslation();
+  // Logo set for this agency in the Control Center (Websites & marketplaces).
+  const logo = useSites().find((x) => x.slug === site?.slug || x.agencySlug === site?.slug)?.logoUrl;
   return (
     <div className="min-h-screen">
       <div className="grad-spectrum h-1" />
@@ -65,11 +68,15 @@ export function Shell({ site, children }: { site?: Pick<Site, 'slug' | 'name' | 
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
           {site ? (
             <Link to={`/w/${site.slug}`} className="flex min-w-0 items-center gap-3">
-              <span className="hero-spectrum flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold text-white shadow-lg">{site.name[0]}</span>
-              <span className="min-w-0">
-              <p className="truncate text-lg font-extrabold">{site.name}</p>
-              {site.tagline && <p className="truncate text-xs text-muted">{site.tagline}</p>}
-              </span>
+              {logo ? <img src={logo} alt={site.name} className="h-11 w-auto max-w-[16rem]" /> : (
+                <>
+                  <span className="hero-spectrum flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold text-white shadow-lg">{site.name[0]}</span>
+                  <span className="min-w-0">
+                    <p className="truncate text-lg font-extrabold">{site.name}</p>
+                    {site.tagline && <p className="truncate text-xs text-muted">{site.tagline}</p>}
+                  </span>
+                </>
+              )}
             </Link>
           ) : <BrandLogo className="h-7" />}
           <span className="ms-auto flex items-center gap-2">

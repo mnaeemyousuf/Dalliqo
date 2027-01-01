@@ -15,7 +15,8 @@ import { useUi } from '@/store/ui';
 import { Calculators } from '@/pages/StakeholderPublic';
 import { CLIENT_EMAIL, PREVIEW_PASSWORD } from '@/preview/config';
 import links from '@/preview/fixtures/links.json';
-import { client, useClient, useMarket, type Listing, type Market, type Project } from './data';
+import { client, useClient, useMarket, type Agency, type Listing, type Market, type Project } from './data';
+import { monogram, siteAdmin, useSite, type SiteConfig } from '@/sites/site';
 
 const human = (s: string) => s.toLowerCase().replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 const TYPE_ICON: Record<string, ReactNode> = { HOUSE: <Home />, FLAT: <Building />, RESIDENTIAL_PLOT: <MapPin />, COMMERCIAL_PLOT: <MapPin />, SHOP: <Store />, OFFICE: <Building2 />, FARMHOUSE: <Trees /> };
@@ -32,7 +33,53 @@ function Select({ label, className, children, ...rest }: SelectHTMLAttributes<HT
 }
 
 function useData(): Market | null {
-  return useMarket().data ?? null;
+  const data = useMarket().data ?? null;
+  const site = useSite();
+  return useMemo(() => (data && site ? scope(data, site) : data), [data, site]);
+}
+
+const UNIT_TYPE: Record<string, string> = { APARTMENTS: 'FLAT', COMMERCIAL: 'OFFICE', HOUSING_SOCIETY: 'RESIDENTIAL_PLOT', FARMHOUSES: 'FARMHOUSE' };
+const UNIT_PHOTOS: Record<string, string[]> = {
+  FLAT: ['interior-1', 'interior-2', 'interior-3'], OFFICE: ['office-4', 'office-5'], RESIDENTIAL_PLOT: ['plot-1', 'plot-3'], FARMHOUSE: ['farm-2', 'farm-3'], SHOP: ['shop-1', 'shop-2'],
+};
+/**
+ * A white-label site shows only its owner's things: an agency's listings and agents, a builder's
+ * projects — and a builder's unsold unit types appear as listings, so its site is never empty.
+ */
+function scope(m: Market, site: SiteConfig): Market {
+  const projects = site.showProjects ? m.projects.filter((p) => p.builderSlug === site.builderSlug) : [];
+  const builders = m.builders.filter((b) => b.slug === site.builderSlug);
+  let agencies = m.agencies.filter((a) => a.slug === site.agencySlug);
+  let listings = site.showListings ? m.listings.filter((l) => l.agencySlug === site.agencySlug) : [];
+  if (site.kind === 'BUILDER' && site.showListings) {
+    const self: Agency = { slug: site.slug, name: site.displayName, city: builders[0]?.city ?? '', since: builders[0]?.since ?? 2000, tagline: site.tagline, about: builders[0]?.about ?? '', phone: site.phone, whatsapp: site.whatsapp, verified: true, agents: [], logo: site.logoUrl ?? undefined };
+    agencies = [self];
+    listings = projects.flatMap((p, i) => p.unitTypes.map((u, j) => {
+      const type = /shop/i.test(u.name) ? 'SHOP' : /office/i.test(u.name) ? 'OFFICE' : UNIT_TYPE[p.type] ?? 'FLAT';
+      const extra = UNIT_PHOTOS[type] ?? [];
+      return {
+        id: `${p.slug}~${j}`, agencySlug: site.slug, purpose: 'SALE' as const, type, title: `${u.name} in ${p.name}`, city: p.city, area: p.area, block: null,
+        size: 0, sizeUnit: 'SQFT', price: u.price, beds: /(\d)\s*-?\s*bed/i.exec(u.name) ? Number(/(\d)/.exec(u.name)![1]) : null, baths: null, verified: true, featured: j === 0,
+        images: [p.cover, ...extra.map((x) => `/preview-media/stock/${x}.jpg`)].filter(Boolean) as string[],
+        description: `${u.name} in ${p.name}, ${p.area}, ${p.city}. ${p.plan.downPct}% down payment and ${p.plan.months} monthly installments. ${p.about}`,
+        amenities: ['Gated community', 'Backup power', 'Parking', 'Installment plan'], publishedAt: new Date(Date.now() - (i * 3 + j) * 86_400_000).toISOString(),
+      } satisfies Listing;
+    }));
+  }
+  return { ...m, projects, builders, agencies, listings, dealers: [] };
+}
+
+/** Logo block for a white-label site (or the Stateown logo). */
+function SiteLogo({ site, onDark, className }: { site: SiteConfig | null; onDark?: boolean; className?: string }) {
+  if (!site) return <BrandLogo variant={onDark ? 'white' : 'horizontal'} className={className ?? 'h-7'} />;
+  const url = onDark ? site.logoWhiteUrl ?? site.logoUrl : site.logoUrl;
+  if (url) return <img src={url} alt={site.displayName} className={clsx('h-9 w-auto', className)} />;
+  return (
+    <span className="flex items-center gap-2">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl text-sm font-extrabold text-white shadow" style={{ background: `linear-gradient(135deg, ${site.primary}, ${site.accent})` }}>{monogram(site.displayName)}</span>
+      <span className={clsx('text-base font-extrabold leading-tight', onDark ? 'text-white' : 'text-ink')}>{site.displayName}</span>
+    </span>
+  );
 }
 
 /** Fades and lifts children into view as they scroll in; `d` staggers siblings. */
@@ -58,6 +105,8 @@ function Count({ n }: { n: number }) {
 
 function Shell({ children, wide, bleed }: { children: ReactNode; wide?: boolean; bleed?: boolean }) {
   const me = useClient();
+  const site = useSite();
+  const navigate = useNavigate();
   const { lang, setLang } = useUi();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -71,20 +120,28 @@ function Shell({ children, wide, bleed }: { children: ReactNode; wide?: boolean;
     clsx('group relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition', onDark ? (isActive ? 'text-white' : 'text-white/75 hover:text-white') : isActive ? 'text-ink' : 'text-muted hover:text-ink');
   const bar = <span className="grad-ocean absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full transition-transform duration-300 group-hover:scale-x-100" />;
   return (
-    <div className="min-h-screen">
-      <div className="grad-spectrum animate-grad px-4 py-1.5 text-center text-xs font-bold text-slate-950">Preview release 2 · marketplace with sample listings · inquiries are not sent</div>
+    <div className={clsx('min-h-screen', site && 'site-themed')} style={site ? ({ '--site-a': site.primary, '--site-b': site.accent } as CSSProperties) : undefined}>
+      {site ? (
+        <div className="flex flex-wrap items-center justify-center gap-2 bg-slate-950 px-4 py-1.5 text-center text-xs font-semibold text-white">
+          <span>White-label website preview · <b>{site.domain}</b> · set up in the Stateown Control Center</span>
+          <button type="button" className="rounded-full bg-white/15 px-2.5 py-0.5 font-bold hover:bg-white/25" onClick={() => (siteAdmin.exit(), navigate('/explore?site='))}>Back to Stateown marketplace</button>
+        </div>
+      ) : (
+        <div className="grad-spectrum animate-grad px-4 py-1.5 text-center text-xs font-bold text-slate-950">Preview release 2 · marketplace with sample listings · inquiries are not sent</div>
+      )}
       <header className={clsx('sticky top-0 z-30 transition-all duration-300', scrolled ? 'border-b border-line/70 bg-surface/80 shadow-lift backdrop-blur-2xl' : 'bg-transparent', onDark && 'text-white [&_.icon-btn]:text-white/85')}>
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3">
           <Link to="/explore" className="flex items-center gap-2">
-            <BrandLogo variant={onDark ? 'white' : 'horizontal'} className="h-7" />
-            <span className="grad-ocean rounded-full px-2.5 py-0.5 text-2xs font-extrabold uppercase tracking-wider text-white shadow-sm">Explore</span>
+            <SiteLogo site={site} onDark={onDark} />
+            {!site && <span className="grad-ocean rounded-full px-2.5 py-0.5 text-2xs font-extrabold uppercase tracking-wider text-white shadow-sm">Explore</span>}
           </Link>
           <nav className="order-3 flex w-full gap-0.5 overflow-x-auto lg:order-none lg:ms-6 lg:w-auto">
             <NavLink to="/explore/search?purpose=SALE" className={nav}>Buy{bar}</NavLink>
-            <NavLink to="/explore/search?purpose=RENT" className={nav}>Rent{bar}</NavLink>
-            <NavLink to="/explore/projects" className={nav}>New projects{bar}</NavLink>
-            <NavLink to="/explore/agencies" className={nav}>Agencies{bar}</NavLink>
-            <NavLink to="/explore/dealers" className={nav}>Verified dealers{bar}</NavLink>
+            {site?.kind !== 'BUILDER' && <NavLink to="/explore/search?purpose=RENT" className={nav}>Rent{bar}</NavLink>}
+            {(!site || site.showProjects) && <NavLink to="/explore/projects" className={nav}>{site ? 'Projects' : 'New projects'}{bar}</NavLink>}
+            {!site && <NavLink to="/explore/agencies" className={nav}>Agencies{bar}</NavLink>}
+            {!site && <NavLink to="/explore/dealers" className={nav}>Verified dealers{bar}</NavLink>}
+            {site?.kind === 'AGENCY' && site.showAgents && <NavLink to={`/explore/agencies/${site.agencySlug}`} className={nav}>Our team{bar}</NavLink>}
           </nav>
           <div className="ms-auto flex items-center gap-1.5">
             <button type="button" className={clsx('rounded-full px-2.5 py-1 text-xs font-semibold hover:bg-ink/[0.05]', onDark ? 'text-white/80' : 'text-muted')} onClick={() => setLang(lang === 'en' ? 'ur' : 'en')}>{lang === 'en' ? 'اردو' : 'English'}</button>
@@ -97,17 +154,35 @@ function Shell({ children, wide, bleed }: { children: ReactNode; wide?: boolean;
             ) : (
               <Link to="/explore/signin" className="btn-primary !h-9 !rounded-full !px-4">Sign in</Link>
             )}
-            <Link to="/login" className="btn-accent hidden !h-9 !rounded-full !px-4 xl:inline-flex">For agencies</Link>
+            {site ? <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-accent hidden !h-9 !rounded-full !px-4 xl:inline-flex"><MessageCircle className="h-4 w-4" />WhatsApp us</a> : <Link to="/login" className="btn-accent hidden !h-9 !rounded-full !px-4 xl:inline-flex">For agencies</Link>}
           </div>
         </div>
       </header>
       <main className={clsx('mx-auto px-4', bleed ? 'max-w-none !px-0' : wide ? 'max-w-7xl py-6' : 'max-w-6xl py-6')}>{children}</main>
-      <Footer />
+      <Footer site={site} />
     </div>
   );
 }
 
-function Footer() {
+function Footer({ site }: { site: SiteConfig | null }) {
+  if (site) return (
+    <footer className="relative mt-20 overflow-hidden text-white" style={{ background: `linear-gradient(135deg, #0a0b0f, ${site.primary})` }}>
+      <div className="h-1" style={{ background: `linear-gradient(90deg, ${site.primary}, ${site.accent})` }} />
+      <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-12 text-sm sm:grid-cols-3">
+        <div className="sm:col-span-2">
+          <SiteLogo site={site} onDark />
+          <p className="mt-3 max-w-md text-white/75">{site.tagline}</p>
+        </div>
+        <div className="space-y-2">
+          <p className="font-bold">Contact</p>
+          <p className="ltr-nums text-white/75">{site.phone}</p>
+          <p className="text-white/75">{site.domain}</p>
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-accent mt-2 !h-9 !rounded-full"><MessageCircle className="h-4 w-4" />WhatsApp</a>
+        </div>
+      </div>
+      <p className="border-t border-white/10 py-4 text-center text-xs text-white/60">© 2027 {site.displayName}{!site.hidePoweredBy && <> · Powered by <span className="font-bold text-white">Stateown</span></>}</p>
+    </footer>
+  );
   return (
     <footer className="sidebar-night relative mt-20 overflow-hidden">
       <div className="grad-spectrum h-1" />
@@ -209,7 +284,7 @@ function ListingCard({ l, m, d = 0 }: { l: Listing; m: Market; d?: number }) {
             <span className="ms-auto self-center text-muted">{t(`enums.propertyType.${l.type}`)}</span>
           </p>
           <p className="flex items-center gap-1.5 border-t border-line pt-2.5 text-2xs text-muted">
-            <span className="grad-ocean flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold text-white">{agency?.name[0]}</span>
+            {agency?.logo ? <img src={agency.logo} alt="" className="h-5 w-5 rounded-md" /> : <span className="grad-ocean flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold text-white">{agency?.name[0]}</span>}
             <span className="truncate font-medium">{agency?.name}</span>
             {agency?.verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-emerald-500" />}
             {l.verified && <span className="ms-auto rounded-full bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-700 dark:text-emerald-400">Verified</span>}
@@ -267,6 +342,7 @@ function RotatingWord() {
 
 export function ExploreHomePage() {
   const m = useData();
+  const site = useSite();
   const navigate = useNavigate();
   const [mode, setMode] = useState<'SALE' | 'RENT' | 'PROJECTS'>('SALE');
   const [f, setF] = useState({ city: '', type: '', q: '' });
@@ -286,7 +362,7 @@ export function ExploreHomePage() {
     <Shell bleed>
       {/* Hero */}
       <section className="relative -mt-[60px] overflow-hidden pb-28 pt-28 text-white md:pb-36 md:pt-32">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,#05070d_0%,#0b1a3d_40%,#063b36_75%,#1a2e05_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,#05070d_0%,#0b1a3d_40%,#063b36_75%,#1a2e05_100%)]" style={site ? { background: `linear-gradient(135deg, #05070d 0%, ${site.primary} 55%, ${site.accent} 130%)` } : undefined} />
         <div className="pointer-events-none absolute -start-24 top-0 h-[28rem] w-[28rem] rounded-full bg-blue-600/45 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
         <div className="pointer-events-none absolute end-0 top-10 h-96 w-96 rounded-full bg-emerald-500/35 blur-3xl [animation:blob_20s_ease-in-out_infinite_reverse]" />
         <div className="pointer-events-none absolute bottom-0 start-1/3 h-80 w-80 rounded-full bg-yellow-400/25 blur-3xl [animation:blob_22s_ease-in-out_infinite]" />
@@ -294,13 +370,13 @@ export function ExploreHomePage() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 lg:grid-cols-[1.15fr_1fr]">
           <div className="text-center lg:text-start">
             <span className="inline-flex animate-rise items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold backdrop-blur">
-              <span className="h-2 w-2 animate-soft-pulse rounded-full bg-emerald-400" /> {m.listings.length} live listings · {m.projects.length} new projects · updated today
+              <span className="h-2 w-2 animate-soft-pulse rounded-full bg-emerald-400" /> {site ? `${site.displayName} · ` : ''}{m.listings.length} live listings{m.projects.length ? ` · ${m.projects.length} projects` : ''} · updated today
             </span>
             <h1 className="mt-6 animate-rise text-4xl font-extrabold leading-[1.06] tracking-tight [animation-delay:80ms] md:text-6xl">
-              Find your <RotatingWord />
-              <br /> anywhere in Pakistan
+              {site ? site.headline : <>Find your <RotatingWord />
+              <br /> anywhere in Pakistan</>}
             </h1>
-            <p className="mx-auto mt-5 max-w-xl animate-rise text-base text-white/75 [animation-delay:160ms] md:text-lg lg:mx-0">Homes, plots, shops and new projects from {m.agencies.length} verified agencies and {m.builders.length} builders. No sign-in needed.</p>
+            <p className="mx-auto mt-5 max-w-xl animate-rise text-base text-white/75 [animation-delay:160ms] md:text-lg lg:mx-0">{site ? `${site.tagline}. Browse, save and book a visit — no sign-in needed.` : `Homes, plots, shops and new projects from ${m.agencies.length} verified agencies and ${m.builders.length} builders. No sign-in needed.`}</p>
             <form onSubmit={search} className="mt-9 animate-rise rounded-3xl border border-white/15 bg-white/10 p-2.5 text-start shadow-2xl backdrop-blur-2xl [animation-delay:240ms]">
               <div className="relative mb-2.5 flex w-fit gap-1 rounded-full bg-black/30 p-1">
                 <span className="grad-ocean absolute inset-y-1 w-28 rounded-full shadow-lg transition-all duration-500 ease-out" style={{ insetInlineStart: `calc(0.25rem + ${modes.indexOf(mode)} * 7.25rem)` }} />
@@ -347,7 +423,7 @@ export function ExploreHomePage() {
               </Link>
             ))}
             <div className="grad-sun absolute start-10 top-4 flex items-center gap-2 rounded-2xl px-4 py-2.5 text-slate-950 shadow-2xl [animation:float-y_6s_ease-in-out_infinite]">
-              <ShieldCheck className="h-5 w-5" /><span className="text-sm font-extrabold">Verified agencies</span>
+              <ShieldCheck className="h-5 w-5" /><span className="text-sm font-extrabold">{site ? (site.kind === 'BUILDER' ? 'Direct from the builder' : 'Verified listings') : 'Verified agencies'}</span>
             </div>
             <div className="absolute bottom-2 start-6 flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 shadow-2xl backdrop-blur-xl [animation:float-y_8s_ease-in-out_1s_infinite]">
               <span className="grad-ocean flex h-10 w-10 items-center justify-center rounded-xl"><TrendingUp className="h-5 w-5" /></span>
@@ -362,9 +438,17 @@ export function ExploreHomePage() {
         <section className="relative z-10 -mt-14 grid grid-cols-2 gap-3 md:grid-cols-4">
           {([
             [m.listings.length, 'Live listings', <Home key="h" className="h-5 w-5" />, 'from-blue-600 to-sky-400'],
-            [m.agencies.length, 'Verified agencies', <Users key="u" className="h-5 w-5" />, 'from-emerald-600 to-teal-400'],
-            [m.projects.length, 'New projects', <Building key="b" className="h-5 w-5" />, 'from-amber-500 to-yellow-300'],
-            [m.dealers.filter((d) => d.standing === 'APPROVED').length, 'Verified dealers', <ShieldCheck key="s" className="h-5 w-5" />, 'from-slate-900 to-blue-700'],
+            ...(site
+              ? ([
+                  [site.kind === 'BUILDER' ? m.projects.reduce((a, p) => a + p.available, 0) : m.agencies[0]?.agents.length ?? 0, site.kind === 'BUILDER' ? 'Units available' : 'Our agents', <Users key="u" className="h-5 w-5" />, 'from-emerald-600 to-teal-400'],
+                  [m.projects.length, 'Projects', <Building key="b" className="h-5 w-5" />, 'from-amber-500 to-yellow-300'],
+                  [new Date().getFullYear() - (m.agencies[0]?.since ?? m.builders[0]?.since ?? 2010), 'Years of trust', <ShieldCheck key="s" className="h-5 w-5" />, 'from-slate-900 to-blue-700'],
+                ] as [number, string, ReactNode, string][])
+              : ([
+                  [m.agencies.length, 'Verified agencies', <Users key="u" className="h-5 w-5" />, 'from-emerald-600 to-teal-400'],
+                  [m.projects.length, 'New projects', <Building key="b" className="h-5 w-5" />, 'from-amber-500 to-yellow-300'],
+                  [m.dealers.filter((d) => d.standing === 'APPROVED').length, 'Verified dealers', <ShieldCheck key="s" className="h-5 w-5" />, 'from-slate-900 to-blue-700'],
+                ] as [number, string, ReactNode, string][])),
           ] as [number, string, ReactNode, string][]).map(([n, label, icon, g], i) => (
             <Reveal key={label} d={i}>
               <div className="group flex items-center gap-3 rounded-2xl border border-line bg-surface/90 p-4 shadow-lift backdrop-blur-xl transition hover:-translate-y-1">
@@ -377,7 +461,7 @@ export function ExploreHomePage() {
 
         <Section title="Browse by type" kicker="What are you looking for?">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            {TYPES.map((x, i) => (
+            {TYPES.filter((x) => !site || m.listings.some((l) => l.type === x)).map((x, i) => (
               <Reveal key={x} d={i}>
                 <Link to={`/explore/search?type=${x}`} className={clsx('group relative flex flex-col items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-br p-5 text-center text-white shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-pop [&_svg]:h-7 [&_svg]:w-7', TYPE_GRAD[x])}>
                   <span className="absolute -end-6 -top-6 h-20 w-20 rounded-full bg-white/15 transition-transform duration-500 group-hover:scale-150" />
@@ -390,26 +474,26 @@ export function ExploreHomePage() {
           </div>
         </Section>
 
-        <Section title="Featured properties" kicker="Hand-picked this week" more={{ to: '/explore/search', label: 'See all' }}>
+        {featured.length > 0 && <Section title={site?.kind === 'BUILDER' ? 'Units you can book today' : 'Featured properties'} kicker="Hand-picked this week" more={{ to: '/explore/search', label: 'See all' }}>
           <Grid>{featured.map((l, i) => <ListingCard key={l.id} l={l} m={m} d={i} />)}</Grid>
-        </Section>
+        </Section>}
       </div>
 
       {/* Projects band */}
-      <section className="relative mt-20 overflow-hidden bg-gradient-to-b from-transparent via-blue-500/[0.06] to-transparent py-4">
+      {m.projects.length > 0 && <section className="relative mt-20 overflow-hidden bg-gradient-to-b from-transparent via-blue-500/[0.06] to-transparent py-4">
         <div className="mx-auto max-w-7xl px-4">
-          <Section title="New projects by builders" kicker="Book early, pay in installments" more={{ to: '/explore/projects', label: 'All projects' }}>
+          <Section title={site ? 'Our projects' : 'New projects by builders'} kicker="Book early, pay in installments" more={{ to: '/explore/projects', label: 'All projects' }}>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{m.projects.slice(0, 6).map((p, i) => <ProjectCard key={p.slug} p={p} m={m} d={i} />)}</div>
           </Section>
         </div>
-      </section>
+      </section>}
 
       <div className="mx-auto max-w-7xl px-4">
-        <Section title="Just listed" kicker="Fresh on the market" more={{ to: '/explore/search?sort=newest', label: 'See all' }}>
+        {!site && <Section title="Just listed" kicker="Fresh on the market" more={{ to: '/explore/search?sort=newest', label: 'See all' }}>
           <Grid>{fresh.map((l, i) => <ListingCard key={l.id} l={l} m={m} d={i} />)}</Grid>
-        </Section>
+        </Section>}
 
-        <Section title="Popular cities" kicker="Where people are buying">
+        {cities.length > 1 && <Section title="Popular cities" kicker="Where people are buying">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
             {cities.map((c, i) => (
               <Reveal key={c} d={i}>
@@ -425,9 +509,9 @@ export function ExploreHomePage() {
               </Reveal>
             ))}
           </div>
-        </Section>
+        </Section>}
 
-        <Section title="How Explore works" kicker="Simple and safe">
+        {!site && <Section title="How Explore works" kicker="Simple and safe">
           <div className="grid gap-4 md:grid-cols-3">
             {([
               [<Search key="s" className="h-6 w-6" />, 'Search everything', 'Homes, plots, shops and projects from every agency and builder on Stateown, in one place.', 'from-blue-600 to-sky-400'],
@@ -444,27 +528,43 @@ export function ExploreHomePage() {
               </Reveal>
             ))}
           </div>
-        </Section>
+        </Section>}
 
-        <Section title="Trusted agencies" kicker="On Stateown" more={{ to: '/explore/agencies', label: 'All agencies' }}>
+        {!site && <Section title="Trusted agencies" kicker="On Stateown" more={{ to: '/explore/agencies', label: 'All agencies' }}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{m.agencies.slice(0, 4).map((a, i) => <Reveal key={a.slug} d={i}><AgencyCard slug={a.slug} m={m} /></Reveal>)}</div>
-        </Section>
+        </Section>}
       </div>
 
       {/* Marquee of agencies and builders */}
-      <div className="mt-14 overflow-hidden border-y border-line bg-surface/60 py-4 backdrop-blur">
+      {!site && <div className="mt-14 overflow-hidden border-y border-line bg-surface/60 py-4 backdrop-blur">
         <div className="flex w-max gap-10 [animation:marquee_40s_linear_infinite] hover:[animation-play-state:paused]">
           {[...m.agencies, ...m.builders, ...m.agencies, ...m.builders].map((a, i) => (
             <span key={i} className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-muted">
-              <span className={clsx('flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br text-xs font-bold text-white', Object.values(TYPE_GRAD)[i % 7])}>{a.name[0]}</span>
+              {'logo' in a && a.logo ? <img src={a.logo} alt="" className="h-7 w-7 rounded-lg" /> : <span className={clsx('flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br text-xs font-bold text-white', Object.values(TYPE_GRAD)[i % 7])}>{a.name[0]}</span>}
               {a.name}
               {a.verified && <BadgeCheck className="h-4 w-4 text-emerald-500" />}
             </span>
           ))}
         </div>
-      </div>
+      </div>}
 
       <div className="mx-auto max-w-7xl px-4">
+        {site ? (
+          <Reveal as="section" className="relative mt-16 overflow-hidden rounded-[2rem] p-8 text-white shadow-pop md:p-12">
+            <div className="absolute inset-0" style={{ background: `linear-gradient(120deg, ${site.primary}, ${site.accent})` }} />
+            <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/80">{site.displayName}</p>
+                <p className="mt-2 text-2xl font-extrabold md:text-3xl">Talk to us about your next property</p>
+                <p className="mt-2 max-w-xl text-sm text-white/85">Call, WhatsApp or leave an inquiry on any {site.kind === 'BUILDER' ? 'unit' : 'listing'} — we reply the same day.</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn !h-11 !rounded-full bg-white !px-6 font-bold text-slate-900 hover:bg-white/90"><MessageCircle className="h-4 w-4" />WhatsApp</a>
+                <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="btn !h-11 !rounded-full border border-white/40 bg-white/10 !px-6 text-white backdrop-blur hover:bg-white/20"><Phone className="h-4 w-4" /><span className="ltr-nums">{site.phone}</span></a>
+              </div>
+            </div>
+          </Reveal>
+        ) : (
         <Reveal as="section" className="hero-spectrum relative mt-16 overflow-hidden rounded-[2rem] p-8 text-white shadow-pop md:p-12">
           <div className="pointer-events-none absolute -end-10 -top-10 h-64 w-64 rounded-full bg-yellow-300/30 blur-3xl [animation:blob_14s_ease-in-out_infinite]" />
           <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
@@ -479,6 +579,7 @@ export function ExploreHomePage() {
             </div>
           </div>
         </Reveal>
+        )}
       </div>
     </Shell>
   );
@@ -675,7 +776,7 @@ export function ExplorePropertyPage() {
           <div className="card overflow-hidden !rounded-3xl p-4">
             <div className="hero-spectrum -mx-4 -mt-4 mb-4 h-16" />
             <Link to={`/explore/agencies/${agency.slug}`} className="-mt-12 flex items-end gap-3">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-surface text-xl font-extrabold text-brand-600 shadow-lift ring-4 ring-surface">{agency.name[0]}</span>
+              {agency.logo ? <img src={agency.logo} alt="" className="h-14 w-14 shrink-0 rounded-2xl bg-white shadow-lift ring-4 ring-surface" /> : <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-surface text-xl font-extrabold text-brand-600 shadow-lift ring-4 ring-surface">{agency.name[0]}</span>}
               <span className="min-w-0">
                 <span className="flex items-center gap-1 font-semibold">{agency.name}{agency.verified && <BadgeCheck className="h-4 w-4 text-emerald-600" />}</span>
                 <span className="block text-xs text-muted">{agent?.name} · {agency.city}</span>
@@ -840,7 +941,7 @@ function AgencyCard({ slug, m }: { slug: string; m: Market }) {
   const a = m.agencies.find((x) => x.slug === slug)!;
   return (
     <Link to={`/explore/agencies/${a.slug}`} className="group card flex h-full gap-3 !rounded-2xl p-4 transition duration-300 hover:-translate-y-1 hover:shadow-lift">
-      <span className={clsx('flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-lg font-extrabold text-white shadow-lg transition group-hover:rotate-6', Object.values(TYPE_GRAD)[a.name.length % 7])}>{a.name[0]}</span>
+      {a.logo ? <img src={a.logo} alt="" className="h-12 w-12 shrink-0 rounded-2xl shadow-lg transition group-hover:rotate-6" /> : <span className={clsx('flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-lg font-extrabold text-white shadow-lg transition group-hover:rotate-6', Object.values(TYPE_GRAD)[a.name.length % 7])}>{a.name[0]}</span>}
       <span className="min-w-0">
         <span className="flex items-center gap-1 font-semibold">{a.name}{a.verified && <BadgeCheck className="h-4 w-4 shrink-0 text-emerald-600" />}</span>
         <span className="block text-xs text-muted">{a.city} · since {a.since}</span>
@@ -877,14 +978,14 @@ export function ExploreAgencyPage() {
     <Shell wide>
       <div className="hero-spectrum relative flex flex-wrap items-center gap-4 overflow-hidden rounded-[2rem] p-6 text-white shadow-pop md:p-8 [&_.text-muted]:!text-white/80">
         <span className="pointer-events-none absolute -end-10 -top-16 h-56 w-56 rounded-full bg-yellow-300/30 blur-3xl" />
-        <span className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-white text-3xl font-extrabold text-blue-700 shadow-pop">{a.name[0]}</span>
+        {a.logo ? <img src={a.logo} alt="" className="relative h-20 w-20 rounded-3xl bg-white p-1 shadow-pop" /> : <span className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-white text-3xl font-extrabold text-blue-700 shadow-pop">{a.name[0]}</span>}
         <div className="me-auto min-w-0">
           <h1 className="flex items-center gap-1.5 text-3xl font-extrabold">{a.name}{a.verified && <BadgeCheck className="h-6 w-6 text-emerald-300" />}</h1>
           <p className="text-sm text-muted">{a.tagline}</p>
           <p className="mt-1 text-xs text-muted">{a.city} · since {a.since} · {list.length} listings</p>
         </div>
         <a href={`tel:${a.phone.replace(/\s/g, '')}`} className="btn relative border border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/20"><Phone className="h-4 w-4" /><span className="ltr-nums">{a.phone}</span></a>
-        {a.demoSite && <Link to={`/w/${a.slug}`} className="btn-accent relative">Agency website</Link>}
+        {a.demoSite && <Link to={`/explore?site=${a.slug}`} className="btn-accent relative">Agency website</Link>}
       </div>
       <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_18rem]">
         <div>

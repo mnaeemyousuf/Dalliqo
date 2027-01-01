@@ -3,8 +3,8 @@ import { useSyncExternalStore } from 'react';
 
 /** Marketplace sample data (release preview). Real listings come from the API in release 3/4. */
 export interface Agent { id: string; name: string }
-export interface Agency { slug: string; name: string; city: string; since: number; tagline: string; about: string; phone: string; whatsapp: string | null; verified: boolean; agents: Agent[]; demoSite?: boolean }
-export interface Builder { slug: string; name: string; city: string; since: number; about: string; verified: boolean }
+export interface Agency { slug: string; name: string; city: string; since: number; tagline: string; about: string; phone: string; whatsapp: string | null; verified: boolean; agents: Agent[]; demoSite?: boolean; logo?: string }
+export interface Builder { slug: string; name: string; city: string; since: number; about: string; verified: boolean; logo?: string }
 export interface Project {
   slug: string; name: string; builderSlug: string; city: string; area: string; type: string; status: string; progressPct: number; possession: string;
   priceFrom: number; available: number; total: number; cover: string | null; standing: string; about: string; unitTypes: { name: string; price: number }[];

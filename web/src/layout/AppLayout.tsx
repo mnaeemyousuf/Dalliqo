@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import clsx from 'clsx';
-import { Bell, Building2, CalendarCheck, ChevronsLeft, CornerDownLeft, FileText, FolderOpen, Handshake, Home, LayoutDashboard, Languages, LogOut, Menu, Moon, Plus, Search, Settings, ShieldCheck, Sun, SunMoon, UserCog, UserPlus, Users, X, Sparkles, HandCoins, Wallet, FileSignature, CalendarPlus, HousePlus, KeyRound, CalendarRange, Megaphone, Bot, Building, Network, Wrench, ListChecks, BadgeCheck, HardHat, PieChart, Landmark, Store, Calculator, Truck, Map, CalendarDays, Inbox, BarChart3, Trophy, ClipboardCheck, Percent } from 'lucide-react';
+import { Bell, Building2, CalendarCheck, ChevronsLeft, CornerDownLeft, FileText, FolderOpen, Handshake, Home, LayoutDashboard, Languages, LogOut, Menu, Moon, Plus, Search, Settings, ShieldCheck, Sun, SunMoon, UserCog, UserPlus, Users, X, Sparkles, HandCoins, Wallet, FileSignature, CalendarPlus, HousePlus, KeyRound, CalendarRange, Megaphone, Bot, Building, Network, Wrench, ListChecks, BadgeCheck, HardHat, PieChart, Landmark, Store, Calculator, Truck, Map, CalendarDays, Inbox, BarChart3, Trophy, ClipboardCheck, Percent, Globe } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -32,6 +32,8 @@ interface NavItem {
   /** Plan module the page belongs to (hidden when the plan does not include it). */
   module?: Module;
   platformOnly?: boolean;
+  /** Hidden from members who have this permission (e.g. agent-only pages). */
+  hideWith?: Permission;
 }
 
 function useNav(): { label: string; items: NavItem[] }[] {
@@ -82,10 +84,13 @@ function useNav(): { label: string; items: NavItem[] }[] {
       ? [{
           label: 'Enterprise suite',
           items: [
+            { to: '/network', label: 'Agents & allocation', icon: <Handshake className={i} />, perm: PERMISSIONS.PARTNERS_MANAGE },
+            { to: '/my-builders', label: 'Builders I sell for', icon: <Building2 className={i} />, perm: PERMISSIONS.UNITS_BOOK, hideWith: PERMISSIONS.DEALS_READ_ALL },
+            { to: '/platform/sites', label: 'Websites & marketplaces', icon: <Globe className={i} />, platformOnly: true },
             { to: '/inbox', label: 'Inbox', icon: <Inbox className={i} />, perm: PERMISSIONS.CLIENTS_READ },
             { to: '/calendar', label: 'Team calendar', icon: <CalendarDays className={i} /> },
             { to: '/sales-desk', label: 'Sales desk', icon: <Store className={i} />, perm: PERMISSIONS.PROJECTS_READ },
-            { to: '/commissions', label: 'Commissions', icon: <Percent className={i} />, perm: PERMISSIONS.DEALS_READ },
+            { to: '/commissions', label: 'Commissions', icon: <Percent className={i} />, perm: PERMISSIONS.DEALS_READ_ALL },
             { to: '/books', label: 'Accounts & books', icon: <Calculator className={i} />, perm: PERMISSIONS.FINANCE_READ },
             { to: '/procurement', label: 'Procurement', icon: <Truck className={i} />, perm: PERMISSIONS.CONSTRUCTION_READ },
             { to: '/handover', label: 'Possession & handover', icon: <ClipboardCheck className={i} />, perm: PERMISSIONS.PROJECTS_READ },
@@ -145,7 +150,7 @@ function Sidebar() {
         <nav className="flex-1 space-y-5 overflow-y-auto overflow-x-hidden px-3 pb-4 pt-2">
           {groups.map((group, groupIdx) => {
             const items = group.items.filter(
-              (n) => (!n.perm || permissions.includes(n.perm)) && (!n.module || !entitlements || entitlements.modules.includes(n.module)) && (!n.platformOnly || platformAdmin),
+              (n) => (!n.perm || permissions.includes(n.perm)) && (!n.hideWith || !permissions.includes(n.hideWith)) && (!n.module || !entitlements || entitlements.modules.includes(n.module)) && (!n.platformOnly || platformAdmin),
             );
             if (!items.length) return null;
             return (

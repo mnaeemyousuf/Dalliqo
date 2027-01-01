@@ -5,7 +5,7 @@ name: Build preview APK
 on:
   push:
     branches: [build-apk]
-    paths: ['mobile/**', 'web/src/preview/fixtures/**', 'web/src/suite/**', 'tools/preview/mobile.mjs', 'tools/preview/suite-mobile.mjs', '.github/workflows/preview-apk.yml']
+    paths: ['mobile/**', 'web/src/preview/fixtures/**', 'web/src/suite/**', 'web/src/network/**', 'tools/preview/mobile.mjs', 'tools/preview/suite-mobile.mjs', '.github/workflows/preview-apk.yml']
   workflow_dispatch:
     inputs:
       release:
