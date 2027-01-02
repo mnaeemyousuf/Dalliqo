@@ -1,0 +1,58 @@
+*Stateown — Release 2 is live* 🏢
+
+Real-estate business software for builders, agencies and estate agents: CRM, projects and unit allocation, sales desk, accounts, a property marketplace and each customer's own website — on web and Android.
+
+*1) Sign in to the system (all panels)*
+https://demo.stateown.com
+Password for every account: *Demo@2026*
+• Business owner / builder: owner@demo.stateown.com
+• Family member / partner: family@demo.stateown.com
+• Office manager: manager@demo.stateown.com
+• Estate agent: agent@demo.stateown.com
+• Accountant: accounts@demo.stateown.com
+• Read-only (investor / auditor): viewer@demo.stateown.com
+• Control Center (super admin): platform@demo.stateown.com
+(On the sign-in page you can also just tap a role.)
+
+*2) Property marketplace (public)*
+https://demo.stateown.com/explore
+Buyer sign-in: client@demo.stateown.com / Demo@2026
+
+*3) Seller profile on the marketplace*
+https://demo.stateown.com/explore/agencies/yousuf-estate-demo
+
+*4) Seller's own website (white-label)*
+• Agency website — Yousuf Estate & Builders:
+https://demo.stateown.com/explore?site=yousuf-estate-demo
+  About: https://demo.stateown.com/explore/about?site=yousuf-estate-demo
+  Team: https://demo.stateown.com/explore/team?site=yousuf-estate-demo
+  Contact: https://demo.stateown.com/explore/contact?site=yousuf-estate-demo
+• Builder website — Heights Builders:
+https://demo.stateown.com/explore?site=emaar-heights-builders
+(Logo, colours, domain and content are set from the Control Center → Websites & marketplaces.)
+
+*5) Private portals (open by link, no password)*
+• Client / buyer portal:
+https://demo.stateown.com/portal/ZKXdHsOYKn9eps0ywO-o0BH3LT1PESF_JQQnYSDEVA0
+• Property owner portal:
+https://demo.stateown.com/portal/JWKfcpqMMUJamOhgMo2BoZdWjxNpdQImEzHbSTkDDxo
+• Channel partner portal:
+https://demo.stateown.com/partner/jw2yGtRtpm7-Vfnznpj2gr5p8K7-c6J7sc097pZUCgM
+
+*6) Android app (preview APK)*
+https://github.com/mnaeemyousuf/Dalliqo/releases/download/preview-r2-5/Stateown-Preview-R2-5.apk
+Same e-mails and password. "More" → "Websites & marketplace" opens the marketplace and seller websites.
+
+*7) User manuals (English, with screenshots)*
+https://demo.stateown.com/manuals/
+10 manuals: Business Owner & Builder · Family Partner · Office Manager · Estate Agent · Accountant · Read-only · Control Center Admin · Buyer & Client Portal · Channel Partner Portal · Property Owner Portal
+
+*What's new in Release 2*
+✅ Builders add their own or independent estate agents and allocate flats/plots to them (Agents & allocation)
+✅ Agents own their account and sell for several builders (Builders I sell for)
+✅ White-label websites for every builder and agency — their logo, colours, domain, only their listings
+✅ Property marketplace in a clean light design with real property photos
+✅ Enterprise suite: sales desk, commissions, accounts & books, procurement, handover, land bank, inbox, calendar, team hub, report builder
+✅ Role-based access checked for every user type
+
+Note: this is a preview with sample data — changes are not saved yet (saving arrives in Release 3).
