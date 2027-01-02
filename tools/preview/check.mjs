@@ -52,7 +52,9 @@ for (const persona of PERSONAS) {
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
 const pub = [`/w/${links.site}`, `/w/${links.site}/projects/${links.projects[0]}`, `/portal/${links.clientPortal}`, `/portal/${links.ownerPortal}`, `/partner/${links.partnerPortal}`, '/portal/any-other-code',
-  '/explore', '/explore/search?purpose=SALE', '/explore/search?purpose=RENT&city=Lahore', '/explore/projects', '/explore/agencies', '/explore/dealers', '/explore/signin'];
+  '/explore', '/explore/search?purpose=SALE', '/explore/search?purpose=RENT&city=Lahore', '/explore/projects', '/explore/agencies', '/explore/dealers', '/explore/signin',
+  '/explore?site=yousuf-estate-demo', '/explore/search?purpose=SALE', '/explore/projects', '/explore/about', '/explore/team', '/explore/contact',
+  '/explore?site=emaar-heights-builders', '/explore/projects', '/explore/about', '/explore/team', '/explore/contact', '/explore?site='];
 for (const p of pub) {
   await page.goto(`${BASE}${p}`);
   await check(page, p);

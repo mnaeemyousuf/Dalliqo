@@ -14,7 +14,7 @@ const BUILDERS = [['yousuf-estate-demo', 'Yousuf Estate & Builders'], ['emaar-he
 
 const blank = (): SiteConfig => ({
   slug: 'new-site', kind: 'AGENCY', agencySlug: 'lahore-estate-hub', builderSlug: null, displayName: 'Lahore Estate Hub', tagline: 'Homes and plots in Lahore', logoUrl: null, logoWhiteUrl: null,
-  primary: '#1D4ED8', accent: '#F59E0B', headline: 'Find your next home in Lahore', domain: 'lahoreestatehub.pk', phone: '+92 42 0000000', whatsapp: '92420000000',
+  primary: '#1D4ED8', accent: '#0F172A', headline: 'Find your next home in Lahore', domain: 'lahoreestatehub.pk', phone: '+92 42 0000000', whatsapp: '92420000000',
   showProjects: false, showListings: true, showAgents: true, hidePoweredBy: false, live: false, updatedAt: '',
 });
 
@@ -108,6 +108,15 @@ function SiteEditor({ value, onClose }: { value: SiteConfig; onClose(): void }) 
                 {color('accent', 'Accent colour')}
               </div>
               <p className="mt-2 text-xs text-muted">No logo? The site shows the name with a monogram in the main colours.</p>
+            </Card>
+            <Card title="Website content">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Textarea label="About us (About page and home)" rows={4} value={v.about ?? ''} onChange={(e) => set({ about: e.target.value })} wrapperClassName="sm:col-span-2" />
+                <Input label="Office address" value={v.address ?? ''} onChange={(e) => set({ address: e.target.value })} />
+                <Input label="E-mail" dir="ltr" value={v.email ?? ''} onChange={(e) => set({ email: e.target.value })} />
+                <Input label="Opening hours" value={v.hours ?? ''} onChange={(e) => set({ hours: e.target.value })} wrapperClassName="sm:col-span-2" />
+              </div>
+              <p className="mt-2 text-xs text-muted">The website has Home, Properties, Projects, About, Team and Contact pages. Team members come from the agency’s agents in Stateown.</p>
             </Card>
             <Card title="Domain & contact">
               <div className="grid gap-3 sm:grid-cols-2">

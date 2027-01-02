@@ -4,7 +4,7 @@
 
 export const RELEASE = 'Release 2';
 export const DEMO = 'https://demo.stateown.com';
-export const APK = 'https://github.com/mnaeemyousuf/Dalliqo/releases/download/preview-r2-4/Stateown-Preview-R2-4.apk';
+export const APK = 'https://github.com/mnaeemyousuf/Dalliqo/releases/download/preview-r2-5/Stateown-Preview-R2-5.apk';
 
 /** Sidebar sections, in menu order. */
 export const SECTIONS = [
@@ -70,7 +70,7 @@ export const SCREENS = {
   '/notifications': { title: 'Notifications', purpose: 'Everything Stateown told you about: new inquiries, due follow-ups, approvals and announcements.', can: ['Open a notification to go to its record', 'Mark notifications read'] },
   '/settings': { title: 'Settings', purpose: 'Your profile and, for owners, the business settings.', can: ['Change your name, password and language (English / Urdu)', 'Owners: business profile, logo and branding, branches, pipeline stages, client categories, matching rules, integrations and billing'] },
   '/platform': { title: 'Control Center', purpose: 'The system provider’s console for running Stateown as a service (SaaS).', can: ['See platform health and usage', 'Create businesses (tenants) and start their 30-day trial', 'Change a tenant’s plan, licence, modules and renewal date', 'Set white-label branding and custom domain per tenant', 'Publish announcements and set minimum app versions', 'Review the platform audit log'] },
-  '/platform/sites': { title: 'Websites & marketplaces', purpose: 'Every builder or agency you sell Stateown to gets its own marketplace website with its logo, colours and domain, showing only its own listings or projects.', can: ['Open each customer’s website', 'Configure a website: type (builder or agency), source of listings/projects, name, tagline, logo, colours, headline, domain, phone and WhatsApp', 'Choose what the site shows (listings, projects, agents) and whether “Powered by Stateown” appears', 'Publish the site (Live) or keep it as a draft; create a new website'] },
+  '/platform/sites': { title: 'Websites & marketplaces', purpose: 'Every builder or agency you sell Stateown to gets its own complete website — Home, Properties, Projects, About, Team and Contact pages — with its logo, colours and domain, showing only its own listings or projects.', can: ['Open each customer’s website', 'Configure a website: type (builder or agency), source of listings/projects, name, tagline, logo, colours, headline, domain, phone and WhatsApp', 'Write the website content: About us text, office address, e-mail and opening hours (used on the About and Contact pages)', 'Choose what the site shows (listings, projects, agents) and whether “Powered by Stateown” appears', 'Publish the site (Live) or keep it as a draft; create a new website'] },
   '#sites-configure': { title: 'Configure a website', purpose: 'The website editor, with a live preview on the right.', can: ['Change branding and see the preview update immediately', 'Save, then press “Open full website” to check the real site'] },
 };
 
@@ -134,22 +134,25 @@ export const MANUALS = [
 export const PUBLIC = {
   buyer: [
     ['Explore marketplace', [
-      ['explore', 'Explore home', 'The Stateown property marketplace: listings of verified agencies and builders across Pakistan.', ['Search by city, area, type and budget from the hero search', 'Browse by property type, featured listings, new projects and popular cities', 'Switch language to Urdu with the button in the header']],
+      ['explore', 'Explore home', 'The Stateown property marketplace (light theme, white / blue / black): listings of verified agencies and builders across Pakistan.', ['Search by city, area, type and budget from the hero search', 'Browse by property type, featured listings, new projects and popular cities', 'Switch language to Urdu with the button in the header']],
       ['explore-search', 'Search results — for sale', 'All matching listings with filters.', ['Filter by purpose, city, type, price, size and bedrooms', 'Sort by newest or price', 'Tap the heart to save a listing']],
       ['explore-rent', 'Search results — for rent', 'Rental listings in a city.', ['Change city and filters', 'Open a listing for details']],
       ['explore-property', 'Property page', 'One listing with photo gallery, price, details, features, location and the agency.', ['Call or WhatsApp the agent', 'Send an inquiry — it reaches the agency’s inbox', 'Share or save the listing']],
       ['explore-projects', 'New projects', 'Projects of builders with prices, payment plans and progress.', ['Filter by city and status', 'Open a project to see unit types and the payment plan']],
       ['explore-project', 'Project page', 'One project: unit types, prices, payment plan, amenities and the builder.', ['Register interest or book a visit', 'Contact the builder']],
       ['explore-agencies', 'Agencies', 'Verified agencies on Stateown.', ['Search agencies by city', 'Open an agency to see its agents and listings']],
-      ['explore-agency', 'Agency page', 'One agency with its logo, agents and listings.', ['Contact the agency or an agent', 'Open the agency’s own website']],
+      ['explore-agency', 'Seller profile (agency page)', 'The agency’s profile on the marketplace: logo, verified badge, key figures (listings for sale and rent, projects, agents), about and services, all listings and projects, reviews, the agents and an inquiry form.', ['Call or WhatsApp the agency', 'Send an inquiry from the form on the right', 'Browse all the agency’s listings and projects', 'Open the agency’s own website (“Visit website”)']],
       ['explore-dealers', 'Dealers', 'Individual dealers and their listings.', ['Find a dealer in your area']],
       ['explore-signin', 'Sign in', 'Buyers sign in with their mobile number to save favourites and follow inquiries.', ['Sign in or create a buyer account']],
       ['explore-phone', 'On your phone', 'The marketplace works on any phone browser.', ['Use it like an app: search, save, call and WhatsApp']],
     ]],
     ['Builder and agency websites (white-label)', [
-      ['site-agency', 'An agency’s own marketplace website', 'When an agency buys Stateown, it gets its own marketplace-style website with its logo, colours and domain (for example yousufestate.pk), showing only its own listings.', ['Search the agency’s listings', 'WhatsApp or call the agency directly', 'Meet the team (“Our team”)']],
-      ['site-builder', 'A builder’s own marketplace website', 'A builder’s website shows only its own projects and the units you can book today.', ['Browse the builder’s projects and available units', 'Contact the builder to book']],
-      ['agency-website', 'Agency website (classic)', 'The agency’s brochure website with listings and contact.', ['Browse listings', 'Send an inquiry']],
+      ['site-agency', 'An agency’s own website — Home', 'When an agency buys Stateown it gets its own complete website with its logo, colours and domain (for example yousufestate.pk). It shows only that agency’s listings and projects. The home page has a search, featured properties, projects, About us, services, why choose us, the team, client testimonials and the areas the agency covers.', ['Search the agency’s listings by city, type and area', 'Open featured properties and projects', 'Read about the agency and its services', 'WhatsApp or call the agency from any page']],
+      ['site-about', 'About page', 'The agency’s story, key figures, services, values and projects.', ['Read the agency’s background and services', 'Open a project', 'Contact the agency from the band at the bottom']],
+      ['site-team', 'Team page', 'Every consultant of the agency with role and direct contact buttons.', ['Call or WhatsApp a consultant directly']],
+      ['site-contact', 'Contact page', 'Phone, WhatsApp, e-mail, office address, opening hours and a message form.', ['Send a message saying what you want to buy, rent or sell, with budget and area', 'Call, WhatsApp or e-mail the agency']],
+      ['site-builder', 'A builder’s own website — Home', 'A builder’s website shows only its own projects and the units you can book today, with the same About, Leadership and Contact pages.', ['Browse the builder’s projects and available units', 'Book a visit or contact the builder']],
+      ['site-builder-about', 'Builder — About page', 'The builder’s story, offer (apartments, shops, installments) and projects.', ['Read what the builder offers', 'Open a project']],
       ['agency-project', 'Project page on the agency website', 'A project as shown on the agency website.', ['See prices and the payment plan', 'Register interest']],
     ]],
     ['Client portal (after you buy)', [

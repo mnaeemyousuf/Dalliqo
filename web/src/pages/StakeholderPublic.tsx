@@ -72,7 +72,7 @@ export function ProjectsStrip({ slug }: { slug: string }) {
               <div className="flex items-start gap-2"><p className="flex-1 font-semibold">{p.name}</p><StandingNote standing={p.standing} /></div>
               <p className="flex items-center gap-1 text-xs text-muted"><MapPin className="h-3.5 w-3.5" />{[p.address, p.city].filter(Boolean).join(', ') || '—'}</p>
               <div className="flex items-center gap-2 text-xs"><HardHat className="h-3.5 w-3.5 text-muted" /><Bar pct={p.progressPct} /><span className="ltr-nums">{p.progressPct}%</span></div>
-              <p className="text-sm">{p.from ? <>{t('buyer.from')} <span className="ltr-nums font-semibold">{formatPkr(p.from)}</span> · </> : null}<span className="text-emerald-700">{t('buyer.availableN', { n: p.available })}</span></p>
+              <p className="text-sm">{p.from ? <>{t('buyer.from')} <span className="ltr-nums font-semibold">{formatPkr(p.from)}</span> · </> : null}<span className="text-blue-700">{t('buyer.availableN', { n: p.available })}</span></p>
             </div>
           </Link>
         ))}
@@ -108,7 +108,7 @@ export function PublicProjectPage() {
           <Card title={t('buyer.unitsAndPrices')} bodyClassName="!p-0">
             <table className="w-full text-sm">
               <thead className="bg-surface-2 text-xs text-muted"><tr><th className="px-4 py-2 text-start">{t('proj.unitType')}</th><th className="px-4 py-2 text-start">{t('proj.size')}</th><th className="px-4 py-2 text-end">{t('buyer.price')}</th><th className="px-4 py-2 text-end">{t('proj.available')}</th></tr></thead>
-              <tbody className="divide-y divide-line">{p.unitTypes.map((u) => <tr key={u._id}><td className="px-4 py-2">{u.name}{u.bedrooms ? ` · ${u.bedrooms} ${t('site.beds')}` : ''}</td><td className="px-4 py-2">{size(u.size, u.sizeUnit)}</td><td className="ltr-nums px-4 py-2 text-end">{t('buyer.from')} {formatPkr(u.from ?? u.basePrice)}</td><td className="ltr-nums px-4 py-2 text-end">{u.available ? <span className="text-emerald-700">{u.available}</span> : <span className="text-muted">{t('buyer.soldOut')}</span>}</td></tr>)}</tbody>
+              <tbody className="divide-y divide-line">{p.unitTypes.map((u) => <tr key={u._id}><td className="px-4 py-2">{u.name}{u.bedrooms ? ` · ${u.bedrooms} ${t('site.beds')}` : ''}</td><td className="px-4 py-2">{size(u.size, u.sizeUnit)}</td><td className="ltr-nums px-4 py-2 text-end">{t('buyer.from')} {formatPkr(u.from ?? u.basePrice)}</td><td className="ltr-nums px-4 py-2 text-end">{u.available ? <span className="text-blue-700">{u.available}</span> : <span className="text-muted">{t('buyer.soldOut')}</span>}</td></tr>)}</tbody>
             </table>
           </Card>
           {!!p.paymentPlans.length && (
@@ -136,7 +136,7 @@ export function PublicProjectPage() {
             </ul>
           </Card>
           <Card title={<span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4" />{t('buyer.approvals')}</span>}>
-            {!p.approvals.length ? <p className="text-sm text-amber-700">{t('buyer.noApprovals')}</p> : (
+            {!p.approvals.length ? <p className="text-sm text-slate-900">{t('buyer.noApprovals')}</p> : (
               <ul className="divide-y divide-line text-sm">{p.approvals.map((a, i) => <li key={i} className="flex flex-wrap items-center gap-2 py-1.5"><span className="font-medium">{t(`enums.approvalAuthority.${a.authority}`)}</span><span>{t(`enums.approvalType.${a.type}`)}</span>{a.referenceNo && <span className="ltr-nums text-xs text-muted">{a.referenceNo}</span>}<Badge color={a.status === 'APPROVED' ? 'green' : a.status === 'REJECTED' || a.status === 'EXPIRED' ? 'red' : 'amber'} className="ms-auto">{t(`enums.approvalStatus.${a.status}`)}</Badge></li>)}</ul>
             )}
             <p className="mt-2 text-xs text-muted">{t('buyer.verifyYourself')}</p>
@@ -180,7 +180,7 @@ export function BuyerRequest({ slug, projectId, propertyId }: { slug: string; pr
         ...(mode === 'visit' ? { visitAt: f.when ? new Date(f.when).toISOString() : undefined } : { alert: { purpose: f.purpose, ...(f.propertyType ? { propertyTypes: [f.propertyType] } : {}), ...(f.society ? { societies: [f.society] } : {}), ...(f.maxBudget ? { maxBudget: Number(f.maxBudget) } : {}) } }),
       }),
   });
-  if (send.isSuccess) return <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">{mode === 'visit' ? t('buyer.visitThanks') : t('buyer.alertThanks')}</p>;
+  if (send.isSuccess) return <p className="rounded-lg bg-blue-50 p-3 text-sm text-blue-800 dark:bg-blue-900/30 dark:text-blue-200">{mode === 'visit' ? t('buyer.visitThanks') : t('buyer.alertThanks')}</p>;
   const submit = (e: FormEvent) => (e.preventDefault(), send.mutate());
   return (
     <form onSubmit={submit} className="space-y-2">
@@ -319,7 +319,7 @@ export function PortalRepairs({ token, kind, tickets, leases, units, properties,
           ))}
         </ul>
       )}
-      {!!targets.length && (send.isSuccess ? <p className="text-sm text-emerald-700">{t('buyer.repairSent')}</p> : (
+      {!!targets.length && (send.isSuccess ? <p className="text-sm text-blue-700">{t('buyer.repairSent')}</p> : (
         <form onSubmit={(e) => (e.preventDefault(), send.mutate())} className="grid gap-2 sm:grid-cols-2">
           <Select aria-label={t('buyer.where')} options={targets} value={f.target} onChange={set('target')} wrapperClassName="sm:col-span-2" />
           <Input aria-label={t('mnt.problem')} placeholder={t('buyer.whatsWrong')} required minLength={3} value={f.title} onChange={set('title')} wrapperClassName="sm:col-span-2" />
@@ -381,15 +381,15 @@ export function PartnerPortalPage() {
   return (
     <Shell site={{ slug: '', name: v.business.name, tagline: t('partnerPortal.title'), phone: v.business.phone ?? null, whatsapp: null }}>
       <div className="hero-spectrum relative mb-6 overflow-hidden rounded-[2rem] p-6 text-white shadow-pop sm:p-8">
-        <span className="pointer-events-none absolute -end-10 -top-16 h-56 w-56 rounded-full bg-yellow-300/30 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
-        <p className="relative text-xs font-bold uppercase tracking-[0.14em] text-yellow-200">{t('partnerPortal.title')}</p>
+        <span className="pointer-events-none absolute -end-10 -top-16 h-56 w-56 rounded-full bg-slate-400/30 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
+        <p className="relative text-xs font-bold uppercase tracking-[0.14em] text-slate-300">{t('partnerPortal.title')}</p>
         <h1 className="relative mt-1 text-3xl font-extrabold">{t('portal.hello', { name: v.partner.name })}</h1>
         <p className="relative mt-1 text-sm text-white/85">{t('partnerPortal.intro', { business: v.business.name })} <span className="ltr-nums">{v.partner.partnerNo}</span></p>
       </div>
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <div className="metric card card-interactive relative overflow-hidden p-5 text-center"><p className="text-2xl font-extrabold">{v.bookings.length}</p><p className="text-xs text-muted">{t('partner.bookings')}</p></div>
         <div className="metric card card-interactive relative overflow-hidden p-5 text-center"><p className="ltr-nums text-2xl font-extrabold">{formatPkr(earned)}</p><p className="text-xs text-muted">{t('partnerPortal.earned')}</p></div>
-        <div className="metric card card-interactive relative overflow-hidden p-5 text-center"><p className="ltr-nums text-2xl font-extrabold text-emerald-600">{formatPkr(paid)}</p><p className="text-xs text-muted">{t('partner.paid')}</p></div>
+        <div className="metric card card-interactive relative overflow-hidden p-5 text-center"><p className="ltr-nums text-2xl font-extrabold text-blue-600">{formatPkr(paid)}</p><p className="text-xs text-muted">{t('partner.paid')}</p></div>
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
@@ -398,7 +398,7 @@ export function PartnerPortalPage() {
             <Card key={p._id} title={<span className="flex flex-wrap items-center gap-2">{p.name}<StandingNote standing={p.standing} /></span>} actions={<Badge color="green">{t('buyer.availableN', { n: p.available })}</Badge>}>
               <p className="text-sm text-muted">{[t(`enums.projectType.${p.type}`), p.location].filter(Boolean).join(' · ')} · {t('partnerPortal.commission', { pct: p.commissionPct })} · {t('partnerPortal.protection', { days: p.leadProtectionDays })}</p>
               <div className="mt-2 flex items-center gap-2 text-xs"><HardHat className="h-3.5 w-3.5" /><Bar pct={p.progressPct} /><span className="ltr-nums">{p.progressPct}%</span></div>
-              <table className="mt-3 w-full text-sm"><tbody className="divide-y divide-line">{p.unitTypes.map((u) => <tr key={u._id}><td className="py-1">{u.name}</td><td className="py-1 text-muted">{size(u.size, u.sizeUnit)}</td><td className="ltr-nums py-1 text-end">{formatPkr(u.from ?? u.basePrice)}</td><td className="ltr-nums py-1 text-end">{u.available ? <span className="text-emerald-700">{u.available}</span> : <span className="text-muted">{t('buyer.soldOut')}</span>}</td></tr>)}</tbody></table>
+              <table className="mt-3 w-full text-sm"><tbody className="divide-y divide-line">{p.unitTypes.map((u) => <tr key={u._id}><td className="py-1">{u.name}</td><td className="py-1 text-muted">{size(u.size, u.sizeUnit)}</td><td className="ltr-nums py-1 text-end">{formatPkr(u.from ?? u.basePrice)}</td><td className="ltr-nums py-1 text-end">{u.available ? <span className="text-blue-700">{u.available}</span> : <span className="text-muted">{t('buyer.soldOut')}</span>}</td></tr>)}</tbody></table>
               {!!p.paymentPlans.length && <p className="mt-2 text-xs text-muted">{t('buyer.paymentPlans')}: {p.paymentPlans.map((pl) => pl.name).join(' · ')}</p>}
             </Card>
           ))}
@@ -410,7 +410,7 @@ export function PartnerPortalPage() {
         </div>
         <div className="space-y-4">
           <Card title={<span className="inline-flex items-center gap-2"><UserPlus className="h-4 w-4" />{t('partner.registerBuyer')}</span>}>
-            {reg.isSuccess && <p className="mb-2 rounded bg-emerald-50 p-2 text-sm text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">{reg.data?.data.data.duplicate ? t('partner.alreadyRegistered') : t('partnerPortal.registeredUntil', { date: formatDate(reg.data?.data.data.protectedUntil) })}</p>}
+            {reg.isSuccess && <p className="mb-2 rounded bg-blue-50 p-2 text-sm text-blue-800 dark:bg-blue-900/30 dark:text-blue-200">{reg.data?.data.data.duplicate ? t('partner.alreadyRegistered') : t('partnerPortal.registeredUntil', { date: formatDate(reg.data?.data.data.protectedUntil) })}</p>}
             <form onSubmit={(e) => (e.preventDefault(), reg.mutate())} className="space-y-2">
               <Select aria-label={t('nav.projects')} placeholder={t('nav.projects')} options={v.projects.map((p) => ({ value: p._id, label: p.name }))} value={f.projectId} onChange={(e) => setF({ ...f, projectId: e.target.value })} required />
               <Input aria-label={t('proj.buyer')} placeholder={t('proj.buyer')} required minLength={2} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />

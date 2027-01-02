@@ -107,16 +107,16 @@ if (!only.length || only.includes('public')) {
   const pub = {
     'explore': '/explore', 'explore-search': '/explore/search?purpose=SALE', 'explore-rent': '/explore/search?purpose=RENT&city=Lahore', 'explore-projects': '/explore/projects',
     'explore-agencies': '/explore/agencies', 'explore-dealers': '/explore/dealers', 'explore-signin': '/explore/signin',
-    'site-agency': '/explore?site=yousuf-estate-demo', 'site-builder': '/explore?site=emaar-heights-builders',
-    'agency-website': `/w/${links.site}`, 'agency-project': `/w/${links.site}/projects/${links.projects[0]}`,
+    'site-agency': '/explore?site=yousuf-estate-demo', 'site-about': '/explore/about?site=yousuf-estate-demo', 'site-team': '/explore/team?site=yousuf-estate-demo', 'site-contact': '/explore/contact?site=yousuf-estate-demo',
+    'site-builder': '/explore?site=emaar-heights-builders', 'site-builder-about': '/explore/about?site=emaar-heights-builders', 'agency-project': `/w/${links.site}/projects/${links.projects[0]}`,
     'client-portal': `/portal/${links.clientPortal}`, 'owner-portal': `/portal/${links.ownerPortal}`, 'partner-portal': `/partner/${links.partnerPortal}`,
   };
   const screens = {};
   for (const [key, path] of Object.entries(pub)) {
     await page.goto(`${BASE}${path}`);
     screens[key] = { path, shot: await shot(page, `public--${key}`), ...(await describe(page)) };
-    if (key.startsWith('site-')) await page.evaluate(() => sessionStorage.removeItem('stateown.site.active'));
   }
+  await page.goto(`${BASE}/explore?site=`);
   await page.evaluate(() => sessionStorage.removeItem('stateown.site.active'));
   for (const [key, sel] of [['explore-property', 'a[href^="/explore/property/"]'], ['explore-project', 'a[href^="/explore/projects/"]'], ['explore-agency', 'a[href^="/explore/agencies/"]']]) {
     await page.goto(`${BASE}/explore`);

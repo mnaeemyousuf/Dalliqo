@@ -32,13 +32,20 @@ export interface SiteConfig {
   hidePoweredBy: boolean;
   live: boolean;
   updatedAt: string;
+  /** Website content (About and Contact pages). Missing fields fall back to sensible text. */
+  about?: string;
+  address?: string;
+  email?: string;
+  hours?: string;
 }
 
 const SEED: SiteConfig[] = [
   {
     slug: 'yousuf-estate-demo', kind: 'AGENCY', agencySlug: 'yousuf-estate-demo', builderSlug: 'yousuf-estate-demo', displayName: 'Yousuf Estate & Builders',
     tagline: 'Plots, homes and rentals across Karachi since 1998', logoUrl: '/brands/yousuf-estate-logo.svg', logoWhiteUrl: '/brands/yousuf-estate-logo-white.svg',
-    primary: '#065F46', accent: '#D97706', headline: 'Find your home with Karachi’s trusted family agency', domain: 'yousufestate.pk',
+    primary: '#1D4ED8', accent: '#0F172A', headline: 'Find your home with Karachi’s trusted family agency', domain: 'yousufestate.pk',
+    about: 'Yousuf Estate & Builders is a Karachi family business that has helped thousands of families buy, sell and rent homes since 1998. Today we also develop our own projects — Yousuf Residencia, Yousuf Heights and Yousuf Trade Centre — and sell them through our own agents and a network of trusted estate agents.',
+    address: 'Office 12, Block 5, Clifton, Karachi', email: 'info@yousufestate.pk', hours: 'Mon–Sat 10:00–19:00 · Sun by appointment',
     phone: '+92 300 1234567', whatsapp: '923001234567', showProjects: true, showListings: true, showAgents: true, hidePoweredBy: false, live: true, updatedAt: '2026-12-30',
   },
   {
@@ -50,18 +57,18 @@ const SEED: SiteConfig[] = [
   {
     slug: 'indus-developers', kind: 'BUILDER', agencySlug: null, builderSlug: 'indus-developers', displayName: 'Indus Developers',
     tagline: 'Commercial and residential projects', logoUrl: null, logoWhiteUrl: null,
-    primary: '#0F766E', accent: '#84CC16', headline: 'Offices, shops and apartments on easy installments', domain: 'indusdevelopers.pk',
+    primary: '#334155', accent: '#2563EB', headline: 'Offices, shops and apartments on easy installments', domain: 'indusdevelopers.pk',
     phone: '+92 42 3577 1100', whatsapp: '924235771100', showProjects: true, showListings: true, showAgents: false, hidePoweredBy: false, live: false, updatedAt: '2026-12-20',
   },
   {
     slug: 'crescent-realty', kind: 'AGENCY', agencySlug: 'crescent-realty', builderSlug: null, displayName: 'Crescent Realty',
     tagline: 'Homes and investments in Karachi', logoUrl: null, logoWhiteUrl: null,
-    primary: '#7C2D12', accent: '#F59E0B', headline: 'Karachi homes, handpicked by Crescent Realty', domain: 'crescentrealty.pk',
+    primary: '#0F172A', accent: '#3B82F6', headline: 'Karachi homes, handpicked by Crescent Realty', domain: 'crescentrealty.pk',
     phone: '+92 321 4455667', whatsapp: '923214455667', showProjects: false, showListings: true, showAgents: true, hidePoweredBy: false, live: true, updatedAt: '2026-12-26',
   },
 ];
 
-const KEY = 'stateown.sites.v1';
+const KEY = 'stateown.sites.v2';
 const ACTIVE = 'stateown.site.active';
 let sites: SiteConfig[] = (() => {
   try {

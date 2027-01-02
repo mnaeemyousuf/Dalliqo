@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { useSites } from '@/sites/site';
 import { isPreview } from '@/preview/config';
 import { Toaster } from '@/components/Toaster';
 import { PageLoader } from '@/components/ui';
@@ -51,6 +52,9 @@ const ExploreAgencyPage = page(explore, 'ExploreAgencyPage');
 const ExploreDealersPage = page(explore, 'ExploreDealersPage');
 const ExploreSignInPage = page(explore, 'ExploreSignInPage');
 const ExploreAccountPage = page(explore, 'ExploreAccountPage');
+const SiteAboutPage = page(explore, 'SiteAboutPage');
+const SiteTeamPage = page(explore, 'SiteTeamPage');
+const SiteContactPage = page(explore, 'SiteContactPage');
 const DashboardPage = page(dash, 'DashboardPage');
 const MyDayPage = page(dash, 'MyDayPage');
 const ClientsPage = page(clients, 'ClientsPage');
@@ -156,6 +160,13 @@ function PlatformOnly({ children }: { children: ReactNode }) {
   return platformAdmin ? <>{children}</> : <EmptyState title={t('common.noAccessTitle')} hint={t('common.noAccessHint')} />;
 }
 
+/** Preview: an agency that has a white-label website opens the full site instead of the classic page. */
+function SellerSite() {
+  const { slug } = useParams();
+  const sites = useSites();
+  return isPreview && sites.some((x) => x.slug === slug) ? <Navigate to={`/explore?site=${slug}`} replace /> : <PublicSitePage />;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
@@ -164,7 +175,7 @@ export function AppRoutes() {
       <Route path="/forgot-password" element={<PublicOnly><ForgotPasswordPage /></PublicOnly>} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       {/* Public: agency websites and client / owner portals (no sign-in). */}
-      <Route path="/w/:slug" element={<PublicSitePage />} />
+      <Route path="/w/:slug" element={<SellerSite />} />
       <Route path="/w/:slug/p/:id" element={<PublicListingPage />} />
       <Route path="/w/:slug/a/:id" element={<PublicAgentPage />} />
       <Route path="/portal/:token" element={<PortalPage />} />
@@ -174,6 +185,9 @@ export function AppRoutes() {
         <>
           <Route path="/explore" element={<ExploreHomePage />} />
           <Route path="/explore/search" element={<ExploreSearchPage />} />
+          <Route path="/explore/about" element={<SiteAboutPage />} />
+          <Route path="/explore/team" element={<SiteTeamPage />} />
+          <Route path="/explore/contact" element={<SiteContactPage />} />
           <Route path="/explore/property/:id" element={<ExplorePropertyPage />} />
           <Route path="/explore/projects" element={<ExploreProjectsPage />} />
           <Route path="/explore/projects/:slug" element={<ExploreProjectPage />} />

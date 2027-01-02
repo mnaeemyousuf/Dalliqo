@@ -170,7 +170,7 @@
    "/": {
     "label": "Dashboard",
     "shot": "owner--dashboard.jpg",
-    "title": "Good evening, Muhammad",
+    "title": "Good afternoon, Muhammad",
     "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
     "buttons": [
      "My Day",
@@ -265,7 +265,7 @@
    "/properties/:id": {
     "label": "Properties — record page",
     "shot": "owner--properties-record.jpg",
-    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "title": "RE-000001Available Availability confirmed in 5 hours",
     "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
     "buttons": [
      "Change status",
@@ -1041,7 +1041,7 @@
    "/": {
     "label": "Dashboard",
     "shot": "family--dashboard.jpg",
-    "title": "Good evening, Ahmed",
+    "title": "Good afternoon, Ahmed",
     "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
     "buttons": [
      "My Day",
@@ -1136,7 +1136,7 @@
    "/properties/:id": {
     "label": "Properties — record page",
     "shot": "family--properties-record.jpg",
-    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "title": "RE-000001Available Availability confirmed in 5 hours",
     "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
     "buttons": [
      "Change status",
@@ -1831,7 +1831,7 @@
    "/": {
     "label": "Dashboard",
     "shot": "manager--dashboard.jpg",
-    "title": "Good evening, Sara",
+    "title": "Good afternoon, Sara",
     "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
     "buttons": [
      "My Day",
@@ -1926,7 +1926,7 @@
    "/properties/:id": {
     "label": "Properties — record page",
     "shot": "manager--properties-record.jpg",
-    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "title": "RE-000001Available Availability confirmed in 5 hours",
     "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
     "buttons": [
      "Change status",
@@ -2619,7 +2619,7 @@
    "/": {
     "label": "Dashboard",
     "shot": "agent--dashboard.jpg",
-    "title": "Good evening, Bilal",
+    "title": "Good afternoon, Bilal",
     "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
     "buttons": [
      "My Day"
@@ -2700,7 +2700,7 @@
    "/properties/:id": {
     "label": "Properties — record page",
     "shot": "agent--properties-record.jpg",
-    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "title": "RE-000001Available Availability confirmed in 5 hours",
     "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
     "buttons": [
      "Change status",
@@ -3255,7 +3255,7 @@
    "/": {
     "label": "Dashboard",
     "shot": "accounts--dashboard.jpg",
-    "title": "Good evening, Nadia",
+    "title": "Good afternoon, Nadia",
     "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
     "buttons": [
      "My Day",
@@ -3346,7 +3346,7 @@
    "/properties/:id": {
     "label": "Properties — record page",
     "shot": "accounts--properties-record.jpg",
-    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "title": "RE-000001Available Availability confirmed in 5 hours",
     "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
     "buttons": [
      "Follow-up",
@@ -3971,7 +3971,7 @@
    "/": {
     "label": "Dashboard",
     "shot": "viewer--dashboard.jpg",
-    "title": "Good evening, Junaid",
+    "title": "Good afternoon, Junaid",
     "subtitle": "6 follow-ups today, 8 overdue and 50 new matches. Here is how the business is doing.",
     "buttons": [
      "My Day",
@@ -4054,7 +4054,7 @@
    "/properties/:id": {
     "label": "Properties — record page",
     "shot": "viewer--properties-record.jpg",
-    "title": "RE-000001Available Availability confirmed 3 hours ago",
+    "title": "RE-000001Available Availability confirmed in 5 hours",
     "subtitle": "240 Sq. yard Residential plot · Block 5, Clifton · PKR 10.35 Crore",
     "buttons": [
      "Follow-up",
@@ -4708,7 +4708,7 @@
    "/": {
     "label": "Dashboard",
     "shot": "platform--dashboard.jpg",
-    "title": "Good evening, Platform",
+    "title": "Good afternoon, Platform",
     "subtitle": "0 follow-ups today, 0 overdue and 0 new matches. Here is how the business is doing.",
     "buttons": [
      "My Day",
@@ -5450,7 +5450,35 @@
      "Buy",
      "Rent",
      "Projects",
-     "Search"
+     "Search",
+     "More about us",
+     "Contact us"
+    ],
+    "tabs": []
+   },
+   "site-about": {
+    "path": "/explore/about?site=yousuf-estate-demo",
+    "shot": "public--site-about.jpg",
+    "title": "Yousuf Estate & Builders",
+    "subtitle": "Plots, homes and rentals across Karachi since 1998",
+    "buttons": [],
+    "tabs": []
+   },
+   "site-team": {
+    "path": "/explore/team?site=yousuf-estate-demo",
+    "shot": "public--site-team.jpg",
+    "title": "Consultants who know your area",
+    "subtitle": "Call or WhatsApp any of us directly — Mon–Sat 10:00–19:00 · Sun by appointment.",
+    "buttons": [],
+    "tabs": []
+   },
+   "site-contact": {
+    "path": "/explore/contact?site=yousuf-estate-demo",
+    "shot": "public--site-contact.jpg",
+    "title": "Let’s talk about your property",
+    "subtitle": "Send a message, call or WhatsApp — we reply the same day.",
+    "buttons": [
+     "Send message"
     ],
     "tabs": []
    },
@@ -5463,19 +5491,18 @@
      "Buy",
      "Rent",
      "Projects",
-     "Search"
+     "Search",
+     "More about us",
+     "Contact us"
     ],
     "tabs": []
    },
-   "agency-website": {
-    "path": "/w/yousuf-estate-demo",
-    "shot": "public--agency-website.jpg",
-    "title": "Plots, homes and rentals across Karachi since 1998",
-    "subtitle": "DEMO — Yousuf Estate & Builders",
-    "buttons": [
-     "Search",
-     "Send"
-    ],
+   "site-builder-about": {
+    "path": "/explore/about?site=emaar-heights-builders",
+    "shot": "public--site-builder-about.jpg",
+    "title": "Heights Builders & Developers",
+    "subtitle": "Apartments and towers in Karachi",
+    "buttons": [],
     "tabs": []
    },
    "agency-project": {
@@ -5577,7 +5604,10 @@
     "title": "Yousuf Estate & Builders",
     "subtitle": "Plots, homes and rentals across Karachi since 1998",
     "buttons": [
-     "Agency website"
+     "+923001234567",
+     "WhatsApp",
+     "Visit website",
+     "Send inquiry"
     ],
     "tabs": []
    },

@@ -17,14 +17,15 @@ import { CLIENT_EMAIL, PREVIEW_PASSWORD } from '@/preview/config';
 import links from '@/preview/fixtures/links.json';
 import { client, useClient, useMarket, type Agency, type Listing, type Market, type Project } from './data';
 import { monogram, siteAdmin, useSite, type SiteConfig } from '@/sites/site';
+import { useForceLight } from './light';
 
 const human = (s: string) => s.toLowerCase().replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 const TYPE_ICON: Record<string, ReactNode> = { HOUSE: <Home />, FLAT: <Building />, RESIDENTIAL_PLOT: <MapPin />, COMMERCIAL_PLOT: <MapPin />, SHOP: <Store />, OFFICE: <Building2 />, FARMHOUSE: <Trees /> };
 const TYPES = ['HOUSE', 'FLAT', 'RESIDENTIAL_PLOT', 'COMMERCIAL_PLOT', 'SHOP', 'OFFICE', 'FARMHOUSE'];
 /** One spectrum gradient per property type, so the browse row reads as colour. */
 const TYPE_GRAD: Record<string, string> = {
-  HOUSE: 'from-blue-600 to-sky-400', FLAT: 'from-emerald-600 to-teal-400', RESIDENTIAL_PLOT: 'from-amber-500 to-yellow-300', COMMERCIAL_PLOT: 'from-lime-600 to-emerald-400',
-  SHOP: 'from-sky-600 to-cyan-400', OFFICE: 'from-slate-900 to-blue-700', FARMHOUSE: 'from-green-700 to-lime-400',
+  HOUSE: 'from-blue-700 to-blue-500', FLAT: 'from-slate-900 to-slate-700', RESIDENTIAL_PLOT: 'from-blue-600 to-sky-500', COMMERCIAL_PLOT: 'from-slate-700 to-slate-500',
+  SHOP: 'from-blue-900 to-blue-600', OFFICE: 'from-slate-950 to-blue-800', FARMHOUSE: 'from-slate-600 to-slate-400',
 };
 
 /** Native select with the app's field styling; options are written as children. */
@@ -108,6 +109,7 @@ function Shell({ children, wide, bleed }: { children: ReactNode; wide?: boolean;
   const site = useSite();
   const navigate = useNavigate();
   const { lang, setLang } = useUi();
+  useForceLight();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -115,21 +117,21 @@ function Shell({ children, wide, bleed }: { children: ReactNode; wide?: boolean;
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
-  const onDark = !!bleed && !scrolled;
+  const onDark = false;
   const nav = ({ isActive }: { isActive: boolean }) =>
     clsx('group relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition', onDark ? (isActive ? 'text-white' : 'text-white/75 hover:text-white') : isActive ? 'text-ink' : 'text-muted hover:text-ink');
   const bar = <span className="grad-ocean absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full transition-transform duration-300 group-hover:scale-x-100" />;
   return (
-    <div className={clsx('min-h-screen', site && 'site-themed')} style={site ? ({ '--site-a': site.primary, '--site-b': site.accent } as CSSProperties) : undefined}>
+    <div className={clsx('mp min-h-screen text-slate-900', site && 'site-themed')} style={site ? ({ '--site-a': site.primary, '--site-b': site.accent } as CSSProperties) : undefined}>
       {site ? (
         <div className="flex flex-wrap items-center justify-center gap-2 bg-slate-950 px-4 py-1.5 text-center text-xs font-semibold text-white">
           <span>White-label website preview · <b>{site.domain}</b> · set up in the Stateown Control Center</span>
           <button type="button" className="rounded-full bg-white/15 px-2.5 py-0.5 font-bold hover:bg-white/25" onClick={() => (siteAdmin.exit(), navigate('/explore?site='))}>Back to Stateown marketplace</button>
         </div>
       ) : (
-        <div className="grad-spectrum animate-grad px-4 py-1.5 text-center text-xs font-bold text-slate-950">Preview release 2 · marketplace with sample listings · inquiries are not sent</div>
+        <div className="bg-slate-950 px-4 py-1.5 text-center text-xs font-semibold text-white/90">Preview release 2 · marketplace with sample listings · inquiries are not sent</div>
       )}
-      <header className={clsx('sticky top-0 z-30 transition-all duration-300', scrolled ? 'border-b border-line/70 bg-surface/80 shadow-lift backdrop-blur-2xl' : 'bg-transparent', onDark && 'text-white [&_.icon-btn]:text-white/85')}>
+      <header className={clsx('sticky top-0 z-30 transition-all duration-300', scrolled ? 'border-b border-slate-200 bg-white/90 shadow-lift backdrop-blur-2xl' : 'border-b border-transparent bg-white/60 backdrop-blur', onDark && 'text-white [&_.icon-btn]:text-white/85')}>
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3">
           <Link to="/explore" className="flex items-center gap-2">
             <SiteLogo site={site} onDark={onDark} />
@@ -141,7 +143,9 @@ function Shell({ children, wide, bleed }: { children: ReactNode; wide?: boolean;
             {(!site || site.showProjects) && <NavLink to="/explore/projects" className={nav}>{site ? 'Projects' : 'New projects'}{bar}</NavLink>}
             {!site && <NavLink to="/explore/agencies" className={nav}>Agencies{bar}</NavLink>}
             {!site && <NavLink to="/explore/dealers" className={nav}>Verified dealers{bar}</NavLink>}
-            {site?.kind === 'AGENCY' && site.showAgents && <NavLink to={`/explore/agencies/${site.agencySlug}`} className={nav}>Our team{bar}</NavLink>}
+            {site && <NavLink to="/explore/about" className={nav}>About{bar}</NavLink>}
+            {site && (site.showAgents || site.kind === 'BUILDER') && <NavLink to="/explore/team" className={nav}>{site.kind === 'BUILDER' ? 'Leadership' : 'Our team'}{bar}</NavLink>}
+            {site && <NavLink to="/explore/contact" className={nav}>Contact{bar}</NavLink>}
           </nav>
           <div className="ms-auto flex items-center gap-1.5">
             <button type="button" className={clsx('rounded-full px-2.5 py-1 text-xs font-semibold hover:bg-ink/[0.05]', onDark ? 'text-white/80' : 'text-muted')} onClick={() => setLang(lang === 'en' ? 'ur' : 'en')}>{lang === 'en' ? 'اردو' : 'English'}</button>
@@ -166,27 +170,38 @@ function Shell({ children, wide, bleed }: { children: ReactNode; wide?: boolean;
 
 function Footer({ site }: { site: SiteConfig | null }) {
   if (site) return (
-    <footer className="relative mt-20 overflow-hidden text-white" style={{ background: `linear-gradient(135deg, #0a0b0f, ${site.primary})` }}>
+    <footer className="relative mt-20 bg-slate-950 text-white">
       <div className="h-1" style={{ background: `linear-gradient(90deg, ${site.primary}, ${site.accent})` }} />
-      <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-12 text-sm sm:grid-cols-3">
-        <div className="sm:col-span-2">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div className="lg:col-span-2">
           <SiteLogo site={site} onDark />
-          <p className="mt-3 max-w-md text-white/75">{site.tagline}</p>
+          <p className="mt-3 max-w-md text-slate-400">{site.tagline}</p>
+          {site.address && <p className="mt-3 flex items-center gap-2 text-slate-400"><MapPin className="h-4 w-4" />{site.address}</p>}
+        </div>
+        <div className="space-y-2">
+          <p className="font-bold">Website</p>
+          <Link className="block text-slate-400 hover:text-white" to="/explore/search?purpose=SALE">{site.kind === 'BUILDER' ? 'Units for sale' : 'Properties for sale'}</Link>
+          {site.kind !== 'BUILDER' && <Link className="block text-slate-400 hover:text-white" to="/explore/search?purpose=RENT">Properties for rent</Link>}
+          {site.showProjects && <Link className="block text-slate-400 hover:text-white" to="/explore/projects">Projects</Link>}
+          <Link className="block text-slate-400 hover:text-white" to="/explore/about">About us</Link>
+          <Link className="block text-slate-400 hover:text-white" to="/explore/team">{site.kind === 'BUILDER' ? 'Leadership' : 'Our team'}</Link>
+          <Link className="block text-slate-400 hover:text-white" to="/explore/contact">Contact</Link>
         </div>
         <div className="space-y-2">
           <p className="font-bold">Contact</p>
-          <p className="ltr-nums text-white/75">{site.phone}</p>
-          <p className="text-white/75">{site.domain}</p>
-          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-accent mt-2 !h-9 !rounded-full"><MessageCircle className="h-4 w-4" />WhatsApp</a>
+          <p className="ltr-nums text-slate-400">{site.phone}</p>
+          {site.email && <p className="text-slate-400">{site.email}</p>}
+          {site.hours && <p className="text-slate-400">{site.hours}</p>}
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn mt-2 !h-9 !rounded-full bg-white text-slate-900 hover:bg-blue-50"><MessageCircle className="h-4 w-4" />WhatsApp</a>
         </div>
       </div>
-      <p className="border-t border-white/10 py-4 text-center text-xs text-white/60">© 2027 {site.displayName}{!site.hidePoweredBy && <> · Powered by <span className="font-bold text-white">Stateown</span></>}</p>
+      <p className="border-t border-white/10 py-4 text-center text-xs text-slate-500">© 2027 {site.displayName} · {site.domain}{!site.hidePoweredBy && <> · Powered by <span className="font-bold text-white">Stateown</span></>}</p>
     </footer>
   );
   return (
     <footer className="sidebar-night relative mt-20 overflow-hidden">
       <div className="grad-spectrum h-1" />
-      <div className="pointer-events-none absolute -top-24 start-1/3 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl" />
+      <div className="pointer-events-none absolute -top-24 start-1/3 h-72 w-72 rounded-full bg-blue-600/25 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-12 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
           <BrandLogo variant="white" className="h-7" />
@@ -223,7 +238,7 @@ function Loading() {
 function Photo({ src, type, className }: { src?: string | null; type: string; className?: string }) {
   if (src) return <img src={src} alt="" loading="lazy" className={clsx('h-full w-full object-cover', className)} />;
   return (
-    <div className={clsx('flex h-full w-full items-center justify-center bg-gradient-to-br text-white/90 [&_svg]:h-10 [&_svg]:w-10', TYPE_GRAD[type] ?? 'from-blue-600 to-emerald-400', className)}>
+    <div className={clsx('flex h-full w-full items-center justify-center bg-gradient-to-br text-white/90 [&_svg]:h-10 [&_svg]:w-10', TYPE_GRAD[type] ?? 'from-blue-600 to-blue-400', className)}>
       {TYPE_ICON[type] ?? <Building2 />}
     </div>
   );
@@ -265,7 +280,7 @@ function ListingCard({ l, m, d = 0 }: { l: Listing; m: Market; d?: number }) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
           <span className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 group-hover:opacity-100 group-hover:[animation:shine_0.9s_ease-out]" />
           <span className="absolute start-3 top-3 flex gap-1.5">
-            <span className={clsx('rounded-full px-2.5 py-1 text-2xs font-bold text-white shadow', l.purpose === 'RENT' ? 'bg-emerald-600' : 'bg-blue-600')}>{l.purpose === 'RENT' ? 'For rent' : 'For sale'}</span>
+            <span className={clsx('rounded-full px-2.5 py-1 text-2xs font-bold text-white shadow', l.purpose === 'RENT' ? 'bg-slate-900' : 'bg-blue-600')}>{l.purpose === 'RENT' ? 'For rent' : 'For sale'}</span>
             {l.featured && <span className="grad-sun rounded-full px-2.5 py-1 text-2xs font-bold text-slate-950 shadow"><Sparkles className="-mt-0.5 me-0.5 inline h-3 w-3" />Featured</span>}
           </span>
           <SaveButton id={l.id} className="absolute end-3 top-3" />
@@ -276,18 +291,18 @@ function ListingCard({ l, m, d = 0 }: { l: Listing; m: Market; d?: number }) {
         </div>
         <div className="space-y-1.5 p-4">
           <p className="line-clamp-1 font-bold text-ink transition group-hover:text-brand-600">{l.title}</p>
-          <p className="line-clamp-1 flex items-center gap-1 text-xs text-muted"><MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-500" />{[l.block, l.area, l.city].filter(Boolean).join(', ')}</p>
+          <p className="line-clamp-1 flex items-center gap-1 text-xs text-muted"><MapPin className="h-3.5 w-3.5 shrink-0 text-blue-500" />{[l.block, l.area, l.city].filter(Boolean).join(', ')}</p>
           <p className="flex flex-wrap gap-2 pt-1 text-xs">
             <span className="flex items-center gap-1 rounded-full bg-blue-500/10 px-2 py-0.5 font-semibold text-blue-700 dark:text-blue-300"><Ruler className="h-3.5 w-3.5" />{size(l.size, l.sizeUnit as never)}</span>
-            {!!l.beds && <span className="flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300"><BedDouble className="h-3.5 w-3.5" />{l.beds}</span>}
-            {!!l.baths && <span className="flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 font-semibold text-amber-700 dark:text-amber-300"><Bath className="h-3.5 w-3.5" />{l.baths}</span>}
+            {!!l.beds && <span className="flex items-center gap-1 rounded-full bg-blue-500/10 px-2 py-0.5 font-semibold text-blue-700 dark:text-blue-300"><BedDouble className="h-3.5 w-3.5" />{l.beds}</span>}
+            {!!l.baths && <span className="flex items-center gap-1 rounded-full bg-slate-700/10 px-2 py-0.5 font-semibold text-slate-900 dark:text-slate-500"><Bath className="h-3.5 w-3.5" />{l.baths}</span>}
             <span className="ms-auto self-center text-muted">{t(`enums.propertyType.${l.type}`)}</span>
           </p>
           <p className="flex items-center gap-1.5 border-t border-line pt-2.5 text-2xs text-muted">
             {agency?.logo ? <img src={agency.logo} alt="" className="h-5 w-5 rounded-md" /> : <span className="grad-ocean flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold text-white">{agency?.name[0]}</span>}
             <span className="truncate font-medium">{agency?.name}</span>
-            {agency?.verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-emerald-500" />}
-            {l.verified && <span className="ms-auto rounded-full bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-700 dark:text-emerald-400">Verified</span>}
+            {agency?.verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-blue-500" />}
+            {l.verified && <span className="ms-auto rounded-full bg-blue-500/10 px-2 py-0.5 font-bold text-blue-700 dark:text-blue-400">Verified</span>}
           </p>
         </div>
       </Link>
@@ -361,27 +376,27 @@ export function ExploreHomePage() {
   return (
     <Shell bleed>
       {/* Hero */}
-      <section className="relative -mt-[60px] overflow-hidden pb-28 pt-28 text-white md:pb-36 md:pt-32">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,#05070d_0%,#0b1a3d_40%,#063b36_75%,#1a2e05_100%)]" style={site ? { background: `linear-gradient(135deg, #05070d 0%, ${site.primary} 55%, ${site.accent} 130%)` } : undefined} />
-        <div className="pointer-events-none absolute -start-24 top-0 h-[28rem] w-[28rem] rounded-full bg-blue-600/45 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
-        <div className="pointer-events-none absolute end-0 top-10 h-96 w-96 rounded-full bg-emerald-500/35 blur-3xl [animation:blob_20s_ease-in-out_infinite_reverse]" />
-        <div className="pointer-events-none absolute bottom-0 start-1/3 h-80 w-80 rounded-full bg-yellow-400/25 blur-3xl [animation:blob_22s_ease-in-out_infinite]" />
-        <div className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.7)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.7)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <section className="relative -mt-[60px] overflow-hidden pb-28 pt-28 text-slate-950 md:pb-36 md:pt-32">
+        <div className="absolute inset-0 bg-gradient-to-b from-blue-50 via-white to-slate-50" style={site ? { background: `linear-gradient(180deg, ${site.primary}14 0%, #ffffff 55%, #f8fafc 100%)` } : undefined} />
+        <div className="pointer-events-none absolute -start-24 top-0 h-[28rem] w-[28rem] rounded-full bg-blue-300/40 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
+        <div className="pointer-events-none absolute end-0 top-10 h-96 w-96 rounded-full bg-slate-300/50 blur-3xl [animation:blob_20s_ease-in-out_infinite_reverse]" />
+        <div className="pointer-events-none absolute bottom-0 start-1/3 h-80 w-80 rounded-full bg-sky-200/50 blur-3xl [animation:blob_22s_ease-in-out_infinite]" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:linear-gradient(rgba(148,163,184,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.18)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 lg:grid-cols-[1.15fr_1fr]">
           <div className="text-center lg:text-start">
-            <span className="inline-flex animate-rise items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold backdrop-blur">
-              <span className="h-2 w-2 animate-soft-pulse rounded-full bg-emerald-400" /> {site ? `${site.displayName} · ` : ''}{m.listings.length} live listings{m.projects.length ? ` · ${m.projects.length} projects` : ''} · updated today
+            <span className="inline-flex animate-rise items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
+              <span className="h-2 w-2 animate-soft-pulse rounded-full bg-blue-600" /> {site ? `${site.displayName} · ` : ''}{m.listings.length} live listings{m.projects.length ? ` · ${m.projects.length} projects` : ''} · updated today
             </span>
             <h1 className="mt-6 animate-rise text-4xl font-extrabold leading-[1.06] tracking-tight [animation-delay:80ms] md:text-6xl">
               {site ? site.headline : <>Find your <RotatingWord />
               <br /> anywhere in Pakistan</>}
             </h1>
-            <p className="mx-auto mt-5 max-w-xl animate-rise text-base text-white/75 [animation-delay:160ms] md:text-lg lg:mx-0">{site ? `${site.tagline}. Browse, save and book a visit — no sign-in needed.` : `Homes, plots, shops and new projects from ${m.agencies.length} verified agencies and ${m.builders.length} builders. No sign-in needed.`}</p>
-            <form onSubmit={search} className="mt-9 animate-rise rounded-3xl border border-white/15 bg-white/10 p-2.5 text-start shadow-2xl backdrop-blur-2xl [animation-delay:240ms]">
-              <div className="relative mb-2.5 flex w-fit gap-1 rounded-full bg-black/30 p-1">
+            <p className="mx-auto mt-5 max-w-xl animate-rise text-base text-slate-600 [animation-delay:160ms] md:text-lg lg:mx-0">{site ? `${site.tagline}. Browse, save and book a visit — no sign-in needed.` : `Homes, plots, shops and new projects from ${m.agencies.length} verified agencies and ${m.builders.length} builders. No sign-in needed.`}</p>
+            <form onSubmit={search} className="mt-9 animate-rise rounded-3xl border border-slate-200 bg-white p-2.5 text-start shadow-2xl shadow-blue-900/10 [animation-delay:240ms]">
+              <div className="relative mb-2.5 flex w-fit gap-1 rounded-full bg-slate-100 p-1">
                 <span className="grad-ocean absolute inset-y-1 w-28 rounded-full shadow-lg transition-all duration-500 ease-out" style={{ insetInlineStart: `calc(0.25rem + ${modes.indexOf(mode)} * 7.25rem)` }} />
                 {modes.map((x) => (
-                  <button key={x} type="button" onClick={() => setMode(x)} className={clsx('relative z-10 w-28 rounded-full py-1.5 text-sm font-bold transition', mode === x ? 'text-white' : 'text-white/70 hover:text-white')}>
+                  <button key={x} type="button" onClick={() => setMode(x)} className={clsx('relative z-10 w-28 rounded-full py-1.5 text-sm font-bold transition', mode === x ? 'text-white' : 'text-slate-600 hover:text-slate-950')}>
                     {x === 'SALE' ? 'Buy' : x === 'RENT' ? 'Rent' : 'Projects'}
                   </button>
                 ))}
@@ -400,9 +415,9 @@ export function ExploreHomePage() {
               </div>
             </form>
             <div className="mt-5 flex animate-rise flex-wrap justify-center gap-2 text-xs [animation-delay:320ms] lg:justify-start">
-              <span className="self-center text-white/60">Popular:</span>
+              <span className="self-center text-slate-500">Popular:</span>
               {[['DHA', 'DHA'], ['Bahria Town', 'Bahria'], ['Clifton', 'Clifton'], ['Gulberg', 'Gulberg'], ['Plots in Islamabad', '']].map(([label, q]) => (
-                <Link key={label} to={q ? `/explore/search?q=${q}` : '/explore/search?city=Islamabad&type=RESIDENTIAL_PLOT'} className="rounded-full border border-white/15 bg-white/10 px-3 py-1 font-medium text-white/90 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20">{label}</Link>
+                <Link key={label} to={q ? `/explore/search?q=${q}` : '/explore/search?city=Islamabad&type=RESIDENTIAL_PLOT'} className="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700">{label}</Link>
               ))}
             </div>
           </div>
@@ -412,22 +427,22 @@ export function ExploreHomePage() {
               <Link
                 key={l.id}
                 to={`/explore/property/${l.id}`}
-                className={clsx('absolute w-64 overflow-hidden rounded-3xl border border-white/15 bg-white/10 shadow-2xl backdrop-blur-xl transition hover:z-20 hover:scale-105', ['end-6 top-0 rotate-3', 'start-0 top-28 -rotate-6', 'end-16 top-64 rotate-2'][i])}
+                className={clsx('absolute w-64 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/15 transition hover:z-20 hover:scale-105', ['end-6 top-0 rotate-3', 'start-0 top-28 -rotate-6', 'end-16 top-64 rotate-2'][i])}
                 style={{ animation: `float-y ${7 + i * 2}s ease-in-out ${i * 0.8}s infinite` }}
               >
-                <div className="relative aspect-[4/3]"><Photo src={l.images[0]} type={l.type} /><span className={clsx('absolute start-3 top-3 rounded-full px-2.5 py-1 text-2xs font-bold text-white', l.purpose === 'RENT' ? 'bg-emerald-600' : 'bg-blue-600')}>{l.purpose === 'RENT' ? 'For rent' : 'For sale'}</span></div>
+                <div className="relative aspect-[4/3]"><Photo src={l.images[0]} type={l.type} /><span className={clsx('absolute start-3 top-3 rounded-full px-2.5 py-1 text-2xs font-bold text-white', l.purpose === 'RENT' ? 'bg-slate-900' : 'bg-blue-600')}>{l.purpose === 'RENT' ? 'For rent' : 'For sale'}</span></div>
                 <div className="p-3">
-                  <PriceText l={l} className="text-lg text-white" />
-                  <p className="line-clamp-1 text-xs text-white/75">{l.title}</p>
+                  <PriceText l={l} className="text-lg text-slate-950" />
+                  <p className="line-clamp-1 text-xs text-slate-500">{l.title}</p>
                 </div>
               </Link>
             ))}
-            <div className="grad-sun absolute start-10 top-4 flex items-center gap-2 rounded-2xl px-4 py-2.5 text-slate-950 shadow-2xl [animation:float-y_6s_ease-in-out_infinite]">
+            <div className="absolute start-10 top-4 flex items-center gap-2 rounded-2xl bg-slate-950 px-4 py-2.5 text-white shadow-2xl [animation:float-y_6s_ease-in-out_infinite]">
               <ShieldCheck className="h-5 w-5" /><span className="text-sm font-extrabold">{site ? (site.kind === 'BUILDER' ? 'Direct from the builder' : 'Verified listings') : 'Verified agencies'}</span>
             </div>
-            <div className="absolute bottom-2 start-6 flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 shadow-2xl backdrop-blur-xl [animation:float-y_8s_ease-in-out_1s_infinite]">
-              <span className="grad-ocean flex h-10 w-10 items-center justify-center rounded-xl"><TrendingUp className="h-5 w-5" /></span>
-              <span><span className="block text-lg font-extrabold">+{m.listings.filter((l) => l.purpose === 'SALE').length}</span><span className="text-2xs text-white/70">homes & plots for sale</span></span>
+            <div className="absolute bottom-2 start-6 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-2xl shadow-slate-900/10 [animation:float-y_8s_ease-in-out_1s_infinite]">
+              <span className="grad-ocean flex h-10 w-10 items-center justify-center rounded-xl text-white"><TrendingUp className="h-5 w-5" /></span>
+              <span><span className="block text-lg font-extrabold">+{m.listings.filter((l) => l.purpose === 'SALE').length}</span><span className="text-2xs text-slate-500">homes & plots for sale</span></span>
             </div>
           </div>
         </div>
@@ -440,13 +455,13 @@ export function ExploreHomePage() {
             [m.listings.length, 'Live listings', <Home key="h" className="h-5 w-5" />, 'from-blue-600 to-sky-400'],
             ...(site
               ? ([
-                  [site.kind === 'BUILDER' ? m.projects.reduce((a, p) => a + p.available, 0) : m.agencies[0]?.agents.length ?? 0, site.kind === 'BUILDER' ? 'Units available' : 'Our agents', <Users key="u" className="h-5 w-5" />, 'from-emerald-600 to-teal-400'],
-                  [m.projects.length, 'Projects', <Building key="b" className="h-5 w-5" />, 'from-amber-500 to-yellow-300'],
+                  [site.kind === 'BUILDER' ? m.projects.reduce((a, p) => a + p.available, 0) : m.agencies[0]?.agents.length ?? 0, site.kind === 'BUILDER' ? 'Units available' : 'Our agents', <Users key="u" className="h-5 w-5" />, 'from-blue-600 to-sky-400'],
+                  [m.projects.length, 'Projects', <Building key="b" className="h-5 w-5" />, 'from-slate-700 to-slate-400'],
                   [new Date().getFullYear() - (m.agencies[0]?.since ?? m.builders[0]?.since ?? 2010), 'Years of trust', <ShieldCheck key="s" className="h-5 w-5" />, 'from-slate-900 to-blue-700'],
                 ] as [number, string, ReactNode, string][])
               : ([
-                  [m.agencies.length, 'Verified agencies', <Users key="u" className="h-5 w-5" />, 'from-emerald-600 to-teal-400'],
-                  [m.projects.length, 'New projects', <Building key="b" className="h-5 w-5" />, 'from-amber-500 to-yellow-300'],
+                  [m.agencies.length, 'Verified agencies', <Users key="u" className="h-5 w-5" />, 'from-blue-600 to-sky-400'],
+                  [m.projects.length, 'New projects', <Building key="b" className="h-5 w-5" />, 'from-slate-700 to-slate-400'],
                   [m.dealers.filter((d) => d.standing === 'APPROVED').length, 'Verified dealers', <ShieldCheck key="s" className="h-5 w-5" />, 'from-slate-900 to-blue-700'],
                 ] as [number, string, ReactNode, string][])),
           ] as [number, string, ReactNode, string][]).map(([n, label, icon, g], i) => (
@@ -477,6 +492,7 @@ export function ExploreHomePage() {
         {featured.length > 0 && <Section title={site?.kind === 'BUILDER' ? 'Units you can book today' : 'Featured properties'} kicker="Hand-picked this week" more={{ to: '/explore/search', label: 'See all' }}>
           <Grid>{featured.map((l, i) => <ListingCard key={l.id} l={l} m={m} d={i} />)}</Grid>
         </Section>}
+        {site && <SellerHomeSections m={m} site={site} />}
       </div>
 
       {/* Projects band */}
@@ -499,11 +515,11 @@ export function ExploreHomePage() {
               <Reveal key={c} d={i}>
                 <Link to={`/explore/search?city=${encodeURIComponent(c)}`} className="group relative block aspect-[4/5] overflow-hidden rounded-3xl shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-pop">
                   <Photo src={cityPhoto(c)} type="HOUSE" className="transition duration-700 group-hover:scale-110" />
-                  <div className={clsx('absolute inset-0 bg-gradient-to-t opacity-80 mix-blend-multiply', ['from-blue-900', 'from-emerald-900', 'from-amber-800', 'from-sky-900', 'from-lime-900'][i % 5])} />
+                  <div className={clsx('absolute inset-0 bg-gradient-to-t opacity-80 mix-blend-multiply', ['from-blue-900', 'from-blue-900', 'from-slate-950', 'from-sky-900', 'from-slate-950'][i % 5])} />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                   <div className="absolute inset-x-4 bottom-4 text-white">
                     <p className="text-lg font-extrabold">{c}</p>
-                    <p className="flex items-center gap-1 text-xs text-white/80"><TrendingUp className="h-3.5 w-3.5 text-emerald-300" />{m.listings.filter((l) => l.city === c).length} properties</p>
+                    <p className="flex items-center gap-1 text-xs text-white/80"><TrendingUp className="h-3.5 w-3.5 text-blue-300" />{m.listings.filter((l) => l.city === c).length} properties</p>
                   </div>
                 </Link>
               </Reveal>
@@ -515,8 +531,8 @@ export function ExploreHomePage() {
           <div className="grid gap-4 md:grid-cols-3">
             {([
               [<Search key="s" className="h-6 w-6" />, 'Search everything', 'Homes, plots, shops and projects from every agency and builder on Stateown, in one place.', 'from-blue-600 to-sky-400'],
-              [<ShieldCheck key="v" className="h-6 w-6" />, 'Check who you deal with', 'Verified listings, verified agencies and association members, so you pay the right people.', 'from-emerald-600 to-lime-400'],
-              [<CalendarClock key="c" className="h-6 w-6" />, 'Visit, book and track', 'Book visits, follow inquiries, and see your installments and documents in your own portal.', 'from-amber-500 to-yellow-300'],
+              [<ShieldCheck key="v" className="h-6 w-6" />, 'Check who you deal with', 'Verified listings, verified agencies and association members, so you pay the right people.', 'from-blue-600 to-slate-500'],
+              [<CalendarClock key="c" className="h-6 w-6" />, 'Visit, book and track', 'Book visits, follow inquiries, and see your installments and documents in your own portal.', 'from-slate-700 to-slate-400'],
             ] as [ReactNode, string, string, string][]).map(([icon, title, text, g], i) => (
               <Reveal key={title} d={i}>
                 <div className="group relative h-full overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-card transition hover:-translate-y-1 hover:shadow-lift">
@@ -542,7 +558,7 @@ export function ExploreHomePage() {
             <span key={i} className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-muted">
               {'logo' in a && a.logo ? <img src={a.logo} alt="" className="h-7 w-7 rounded-lg" /> : <span className={clsx('flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br text-xs font-bold text-white', Object.values(TYPE_GRAD)[i % 7])}>{a.name[0]}</span>}
               {a.name}
-              {a.verified && <BadgeCheck className="h-4 w-4 text-emerald-500" />}
+              {a.verified && <BadgeCheck className="h-4 w-4 text-blue-500" />}
             </span>
           ))}
         </div>
@@ -550,26 +566,13 @@ export function ExploreHomePage() {
 
       <div className="mx-auto max-w-7xl px-4">
         {site ? (
-          <Reveal as="section" className="relative mt-16 overflow-hidden rounded-[2rem] p-8 text-white shadow-pop md:p-12">
-            <div className="absolute inset-0" style={{ background: `linear-gradient(120deg, ${site.primary}, ${site.accent})` }} />
-            <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/80">{site.displayName}</p>
-                <p className="mt-2 text-2xl font-extrabold md:text-3xl">Talk to us about your next property</p>
-                <p className="mt-2 max-w-xl text-sm text-white/85">Call, WhatsApp or leave an inquiry on any {site.kind === 'BUILDER' ? 'unit' : 'listing'} — we reply the same day.</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn !h-11 !rounded-full bg-white !px-6 font-bold text-slate-900 hover:bg-white/90"><MessageCircle className="h-4 w-4" />WhatsApp</a>
-                <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="btn !h-11 !rounded-full border border-white/40 bg-white/10 !px-6 text-white backdrop-blur hover:bg-white/20"><Phone className="h-4 w-4" /><span className="ltr-nums">{site.phone}</span></a>
-              </div>
-            </div>
-          </Reveal>
+          <ContactBand site={site} />
         ) : (
         <Reveal as="section" className="hero-spectrum relative mt-16 overflow-hidden rounded-[2rem] p-8 text-white shadow-pop md:p-12">
-          <div className="pointer-events-none absolute -end-10 -top-10 h-64 w-64 rounded-full bg-yellow-300/30 blur-3xl [animation:blob_14s_ease-in-out_infinite]" />
+          <div className="pointer-events-none absolute -end-10 -top-10 h-64 w-64 rounded-full bg-blue-500/30 blur-3xl [animation:blob_14s_ease-in-out_infinite]" />
           <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-yellow-200">For agencies, builders and dealers</p>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-200">For agencies, builders and dealers</p>
               <p className="mt-2 text-2xl font-extrabold md:text-3xl">Run your whole business on Stateown</p>
               <p className="mt-2 max-w-xl text-sm text-white/85">Listings, leads, deals, projects, commissions and accounts in one place. Every listing you publish appears on Explore automatically.</p>
             </div>
@@ -733,7 +736,7 @@ export function ExplorePropertyPage() {
             {l.images.length > 1 && (
               <div className="flex gap-2 overflow-x-auto p-2">
                 {l.images.map((src, i) => (
-                  <button key={src} type="button" onClick={() => setImg(i)} className={clsx('h-16 w-24 shrink-0 overflow-hidden rounded-lg ring-2', i === img ? 'ring-emerald-500 scale-105' : 'ring-transparent opacity-70 hover:opacity-100')}><img src={src} alt="" className="h-full w-full object-cover" /></button>
+                  <button key={src} type="button" onClick={() => setImg(i)} className={clsx('h-16 w-24 shrink-0 overflow-hidden rounded-lg ring-2', i === img ? 'ring-blue-500 scale-105' : 'ring-transparent opacity-70 hover:opacity-100')}><img src={src} alt="" className="h-full w-full object-cover" /></button>
                 ))}
               </div>
             )}
@@ -741,8 +744,8 @@ export function ExplorePropertyPage() {
           <div>
             <div className="flex flex-wrap gap-1.5">
               <Badge color={l.purpose === 'RENT' ? 'purple' : 'blue'}>{l.purpose === 'RENT' ? 'For rent' : 'For sale'}</Badge>
-              {l.verified && <Badge color="green">Verified listing</Badge>}
-              {l.featured && <Badge color="amber">Featured</Badge>}
+              {l.verified && <Badge color="blue">Verified listing</Badge>}
+              {l.featured && <Badge color="gray">Featured</Badge>}
             </div>
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight">{l.title}</h1>
             <p className="mt-1 flex items-center gap-1 text-sm text-muted"><MapPin className="h-4 w-4" />{[l.block, l.area, l.city].filter(Boolean).join(', ')}</p>
@@ -774,17 +777,17 @@ export function ExplorePropertyPage() {
         </div>
         <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
           <div className="card overflow-hidden !rounded-3xl p-4">
-            <div className="hero-spectrum -mx-4 -mt-4 mb-4 h-16" />
-            <Link to={`/explore/agencies/${agency.slug}`} className="-mt-12 flex items-end gap-3">
+            <div className="hero-spectrum -mx-4 -mt-4 mb-4 h-14" />
+            <Link to={`/explore/agencies/${agency.slug}`} className="-mt-11 flex items-end gap-3">
               {agency.logo ? <img src={agency.logo} alt="" className="h-14 w-14 shrink-0 rounded-2xl bg-white shadow-lift ring-4 ring-surface" /> : <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-surface text-xl font-extrabold text-brand-600 shadow-lift ring-4 ring-surface">{agency.name[0]}</span>}
-              <span className="min-w-0">
-                <span className="flex items-center gap-1 font-semibold">{agency.name}{agency.verified && <BadgeCheck className="h-4 w-4 text-emerald-600" />}</span>
+              <span className="min-w-0 pt-6">
+                <span className="flex items-center gap-1 font-semibold">{agency.name}{agency.verified && <BadgeCheck className="h-4 w-4 text-blue-600" />}</span>
                 <span className="block text-xs text-muted">{agent?.name} · {agency.city}</span>
               </span>
             </Link>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <a href={`tel:${agency.phone.replace(/\s/g, '')}`} className="btn-secondary"><Phone className="h-4 w-4" />Call</a>
-              <a href={`https://wa.me/${agency.phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi, I saw "${l.title}" on Stateown Explore.`)}`} target="_blank" rel="noopener noreferrer" className="btn text-white shadow-lg [background:linear-gradient(120deg,#059669,#22c55e)] hover:brightness-110"><MessageCircle className="h-4 w-4" />WhatsApp</a>
+              <a href={`https://wa.me/${agency.phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi, I saw "${l.title}" on Stateown Explore.`)}`} target="_blank" rel="noopener noreferrer" className="btn bg-slate-950 text-white shadow-lg hover:bg-blue-700"><MessageCircle className="h-4 w-4" />WhatsApp</a>
             </div>
           </div>
           <InquiryForm listingId={l.id} title={`Ask ${agency.name} about this property`} />
@@ -802,7 +805,7 @@ function InquiryForm({ listingId, projectSlug, title }: { listingId?: string; pr
   if (sent) {
     return (
       <div className="card p-4 text-center">
-        <p className="font-semibold text-emerald-700 dark:text-emerald-400">Thank you — the agency will contact you shortly.</p>
+        <p className="font-semibold text-blue-700 dark:text-blue-400">Thank you — the agency will contact you shortly.</p>
         <p className="mt-1 text-xs text-muted">{me.signedIn ? 'You can follow it under My account → Inquiries.' : 'Sign in to keep track of your inquiries.'}</p>
       </div>
     );
@@ -823,7 +826,7 @@ function VisitForm({ listingId }: { listingId: string }) {
   const navigate = useNavigate();
   const [when, setWhen] = useState('');
   const [done, setDone] = useState(false);
-  if (done) return <div className="card p-4 text-center text-sm font-medium text-emerald-700 dark:text-emerald-400">Visit requested — the agent will confirm the time.</div>;
+  if (done) return <div className="card p-4 text-center text-sm font-medium text-blue-700 dark:text-blue-400">Visit requested — the agent will confirm the time.</div>;
   return (
     <form
       className="card space-y-2.5 !rounded-3xl p-5"
@@ -864,7 +867,7 @@ export function ExploreProjectsPage() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {m.builders.map((b) => (
             <div key={b.slug} className="metric card card-interactive relative overflow-hidden p-5">
-              <p className="flex items-center gap-1 font-bold">{b.name}{b.verified && <BadgeCheck className="h-4 w-4 text-emerald-600" />}</p>
+              <p className="flex items-center gap-1 font-bold">{b.name}{b.verified && <BadgeCheck className="h-4 w-4 text-blue-600" />}</p>
               <p className="text-xs text-muted">{b.city} · since {b.since}</p>
               <p className="mt-2 line-clamp-2 text-xs text-ink-2">{b.about}</p>
               <p className="mt-2 text-xs font-medium text-brand-600">{m.projects.filter((p) => p.builderSlug === b.slug).length} projects</p>
@@ -890,13 +893,13 @@ export function ExploreProjectPage() {
       <Link to="/explore/projects" className="mb-3 inline-flex items-center gap-1 text-sm text-muted hover:text-brand-600"><ChevronLeft className="h-4 w-4" />All projects</Link>
       <div className="relative overflow-hidden rounded-[2rem] shadow-pop">
         <div className="relative aspect-[21/8] bg-surface-2"><Photo src={p.cover} type="FLAT" className="[animation:float-y_16s_ease-in-out_infinite]" /></div>
-        <div className="absolute inset-0 bg-gradient-to-tr from-slate-950/85 via-blue-950/40 to-emerald-700/20" />
-        <div className="absolute inset-x-6 bottom-6 text-white"><p className="text-xs font-bold uppercase tracking-[0.14em] text-yellow-200">{b?.name}</p><p className="text-3xl font-extrabold md:text-4xl">{p.name}</p><p className="text-sm text-white/80">{p.area}, {p.city}</p></div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-slate-950/85 via-blue-950/40 to-blue-700/20" />
+        <div className="absolute inset-x-6 bottom-6 text-white"><p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-300">{b?.name}</p><p className="text-3xl font-extrabold md:text-4xl">{p.name}</p><p className="text-sm text-white/80">{p.area}, {p.city}</p></div>
       </div>
       <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_22rem]">
         <div className="space-y-5">
           <div>
-            <div className="flex flex-wrap gap-1.5"><Badge color="blue">{human(p.status)}</Badge><Badge color="green">{p.standing === 'APPROVED' ? 'Approved project' : human(p.standing)}</Badge></div>
+            <div className="flex flex-wrap gap-1.5"><Badge color="blue">{human(p.status)}</Badge><Badge color="gray">{p.standing === 'APPROVED' ? 'Approved project' : human(p.standing)}</Badge></div>
             <h1 className="mt-2 text-2xl font-bold">{p.name}</h1>
             <p className="text-sm text-muted">by {b?.name} · {p.area}, {p.city}</p>
           </div>
@@ -943,7 +946,7 @@ function AgencyCard({ slug, m }: { slug: string; m: Market }) {
     <Link to={`/explore/agencies/${a.slug}`} className="group card flex h-full gap-3 !rounded-2xl p-4 transition duration-300 hover:-translate-y-1 hover:shadow-lift">
       {a.logo ? <img src={a.logo} alt="" className="h-12 w-12 shrink-0 rounded-2xl shadow-lg transition group-hover:rotate-6" /> : <span className={clsx('flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-lg font-extrabold text-white shadow-lg transition group-hover:rotate-6', Object.values(TYPE_GRAD)[a.name.length % 7])}>{a.name[0]}</span>}
       <span className="min-w-0">
-        <span className="flex items-center gap-1 font-semibold">{a.name}{a.verified && <BadgeCheck className="h-4 w-4 shrink-0 text-emerald-600" />}</span>
+        <span className="flex items-center gap-1 font-semibold">{a.name}{a.verified && <BadgeCheck className="h-4 w-4 shrink-0 text-blue-600" />}</span>
         <span className="block text-xs text-muted">{a.city} · since {a.since}</span>
         <span className="mt-1 block text-xs font-medium text-brand-600">{m.listings.filter((l) => l.agencySlug === a.slug).length} listings · {a.agents.length} agents</span>
       </span>
@@ -970,33 +973,56 @@ export function ExploreAgenciesPage() {
 export function ExploreAgencyPage() {
   const { slug } = useParams();
   const m = useData();
+  const site = useSite();
   if (!m) return <Loading />;
   const a = m.agencies.find((x) => x.slug === slug);
   if (!a) return <Shell><EmptyState title="Agency not found" /></Shell>;
   const list = m.listings.filter((l) => l.agencySlug === a.slug);
+  const projects = m.projects.filter((p) => p.builderSlug === a.slug);
+  const p = sellerProfile(m, null, a);
+  const sale = list.filter((l) => l.purpose === 'SALE').length;
   return (
     <Shell wide>
-      <div className="hero-spectrum relative flex flex-wrap items-center gap-4 overflow-hidden rounded-[2rem] p-6 text-white shadow-pop md:p-8 [&_.text-muted]:!text-white/80">
-        <span className="pointer-events-none absolute -end-10 -top-16 h-56 w-56 rounded-full bg-yellow-300/30 blur-3xl" />
-        {a.logo ? <img src={a.logo} alt="" className="relative h-20 w-20 rounded-3xl bg-white p-1 shadow-pop" /> : <span className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-white text-3xl font-extrabold text-blue-700 shadow-pop">{a.name[0]}</span>}
-        <div className="me-auto min-w-0">
-          <h1 className="flex items-center gap-1.5 text-3xl font-extrabold">{a.name}{a.verified && <BadgeCheck className="h-6 w-6 text-emerald-300" />}</h1>
-          <p className="text-sm text-muted">{a.tagline}</p>
-          <p className="mt-1 text-xs text-muted">{a.city} · since {a.since} · {list.length} listings</p>
+      <section className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-card">
+        <div className="relative h-40 bg-slate-950 md:h-52">
+          <img src={list[0]?.images[0] ?? '/preview-media/stock/build-1.jpg'} alt="" className="h-full w-full object-cover opacity-50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 to-blue-900/40" />
         </div>
-        <a href={`tel:${a.phone.replace(/\s/g, '')}`} className="btn relative border border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/20"><Phone className="h-4 w-4" /><span className="ltr-nums">{a.phone}</span></a>
-        {a.demoSite && <Link to={`/explore?site=${a.slug}`} className="btn-accent relative">Agency website</Link>}
-      </div>
-      <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_18rem]">
-        <div>
-          <p className="mb-3 text-lg font-bold">Listings</p>
+        <div className="relative flex flex-wrap items-end gap-4 px-6 pb-6">
+          {a.logo ? <img src={a.logo} alt="" className="-mt-12 h-24 w-24 rounded-3xl bg-white p-1.5 shadow-pop ring-4 ring-white" /> : <span className="-mt-12 flex h-24 w-24 items-center justify-center rounded-3xl bg-white text-3xl font-extrabold text-blue-700 shadow-pop ring-4 ring-white">{a.name[0]}</span>}
+          <div className="me-auto min-w-0 pt-3">
+            <h1 className="flex items-center gap-1.5 text-2xl font-extrabold text-slate-950 md:text-3xl">{a.name}{a.verified && <BadgeCheck className="h-6 w-6 text-blue-600" />}</h1>
+            <p className="text-sm text-slate-600">{a.tagline}</p>
+            <p className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate-500"><span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{a.city}</span><span>Since {a.since}</span>{a.verified && <span className="rounded-full bg-blue-50 px-2 py-0.5 font-semibold text-blue-700">Verified agency</span>}</p>
+          </div>
+          <div className="flex flex-wrap gap-2 pt-3">
+            <a href={`tel:${a.phone.replace(/\s/g, '')}`} className="btn-secondary !rounded-full"><Phone className="h-4 w-4" /><span className="ltr-nums">{a.phone}</span></a>
+            {a.whatsapp && <a href={`https://wa.me/${a.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-accent !rounded-full"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
+            {a.demoSite && !site && <Link to={`/explore?site=${a.slug}`} className="btn-primary !rounded-full">Visit website<ArrowRight className="h-4 w-4" /></Link>}
+          </div>
+        </div>
+        <div className="grid grid-cols-2 border-t border-slate-100 md:grid-cols-5">
+          {([[list.length, 'Live listings'], [sale, 'For sale'], [list.length - sale, 'For rent'], [projects.length, 'Projects'], [p.team.length, 'Agents']] as [number, string][]).map(([n, l]) => (
+            <div key={l} className="border-slate-100 p-4 text-center md:border-e last:md:border-e-0"><p className="text-2xl font-extrabold text-slate-950">{n}</p><p className="text-xs text-slate-500">{l}</p></div>
+          ))}
+        </div>
+      </section>
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_20rem]">
+        <div className="min-w-0">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card"><p className="text-lg font-bold text-slate-950">About {a.name}</p><p className="mt-2 text-sm text-slate-600">{a.about}</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">{p.services.map(([icon, t, d]) => <div key={t} className="flex gap-3 rounded-2xl bg-slate-50 p-3"><span className="grad-ocean flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white [&_svg]:h-5 [&_svg]:w-5">{icon}</span><span><span className="block text-sm font-bold text-slate-950">{t}</span><span className="text-xs text-slate-600">{d}</span></span></div>)}</div>
+          </div>
+          <p className="mb-3 mt-8 text-xl font-extrabold text-slate-950">Listings <span className="text-sm font-semibold text-slate-500">({list.length})</span></p>
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{list.map((l, i) => <ListingCard key={l.id} l={l} m={m} d={i} />)}</div>
+          {projects.length > 0 && <><p className="mb-3 mt-10 text-xl font-extrabold text-slate-950">Projects</p><div className="grid gap-5 sm:grid-cols-2">{projects.map((x, i) => <ProjectCard key={x.slug} p={x} m={m} d={i} />)}</div></>}
+          <p className="mb-3 mt-10 text-xl font-extrabold text-slate-950">Reviews</p>
+          <div className="grid gap-4 md:grid-cols-3">{p.testimonials.map(([q, who, what]) => <figure key={who} className="rounded-3xl border border-slate-200 bg-white p-5 shadow-card"><p className="text-sm text-blue-600">★★★★★</p><blockquote className="mt-2 text-sm text-slate-700">{q}</blockquote><figcaption className="mt-3 text-xs"><b className="text-slate-950">{who}</b> · <span className="text-slate-500">{what}</span></figcaption></figure>)}</div>
         </div>
-        <aside className="space-y-4">
-          <div className="card p-4"><p className="mb-2 font-semibold">About</p><p className="text-sm text-ink-2">{a.about}</p></div>
-          <div className="card p-4">
-            <p className="mb-2 font-semibold">Agents</p>
-            {a.agents.map((g) => <p key={g.id} className="flex items-center gap-2 py-1.5 text-sm"><UserRound className="h-4 w-4 text-muted" />{g.name}</p>)}
+        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+          <InquiryForm title={a.name} />
+          <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-card">
+            <p className="mb-3 font-bold text-slate-950">Agents</p>
+            {p.team.map((t) => <div key={t.name} className="flex items-center gap-3 py-2"><Avatar2 name={t.name} size="h-10 w-10 text-xs" /><span className="min-w-0"><span className="block truncate text-sm font-semibold text-slate-950">{t.name}</span><span className="text-xs text-slate-500">{t.role}</span></span></div>)}
           </div>
         </aside>
       </div>
@@ -1027,7 +1053,7 @@ export function ExploreDealersPage() {
                 <td className="ltr-nums px-4 py-2.5 font-mono text-xs">{d.memberNo}</td>
                 <td className="hidden px-4 py-2.5 sm:table-cell">{human(d.category)}</td>
                 <td className="hidden px-4 py-2.5 sm:table-cell">{d.city}</td>
-                <td className="px-4 py-2.5">{d.standing === 'APPROVED' ? <Badge color="green">Verified member</Badge> : <Badge color="amber">Application pending</Badge>}</td>
+                <td className="px-4 py-2.5">{d.standing === 'APPROVED' ? <Badge color="blue">Verified member</Badge> : <Badge color="gray">Application pending</Badge>}</td>
               </tr>
             ))}
           </tbody>
@@ -1076,14 +1102,14 @@ export function ExploreAccountPage() {
   return (
     <Shell wide>
       <div className="hero-spectrum relative mb-6 flex flex-wrap items-center gap-4 overflow-hidden rounded-[2rem] p-6 text-white shadow-pop [&_.text-muted]:!text-white/80">
-        <span className="pointer-events-none absolute -end-10 -top-16 h-56 w-56 rounded-full bg-yellow-300/30 blur-3xl" />
+        <span className="pointer-events-none absolute -end-10 -top-16 h-56 w-56 rounded-full bg-blue-500/30 blur-3xl" />
         <span className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-2xl font-extrabold text-blue-700 shadow-pop">{me.name[0]}</span>
         <div className="relative me-auto"><h1 className="text-2xl font-extrabold">Assalam o Alaikum, {me.name.split(' ')[0]}</h1><p className="text-sm text-muted">{CLIENT_EMAIL}</p></div>
         <button type="button" className="btn relative border border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/20" onClick={() => client.signOut()}><LogOut className="h-4 w-4" />Sign out</button>
       </div>
       <div className="mb-5 flex gap-1 overflow-x-auto border-b border-line">
         {tabs.map(([k, label]) => (
-          <button key={k} type="button" onClick={() => setParams({ tab: k })} className={clsx('whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium', tab === k ? 'border-emerald-500 text-ink' : 'border-transparent text-muted hover:text-ink')}>{label}</button>
+          <button key={k} type="button" onClick={() => setParams({ tab: k })} className={clsx('whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium', tab === k ? 'border-blue-500 text-ink' : 'border-transparent text-muted hover:text-ink')}>{label}</button>
         ))}
       </div>
       {tab === 'saved' && (saved.length ? <Grid>{saved.map((l) => <ListingCard key={l.id} l={l} m={m} />)}</Grid> : <EmptyState title="No saved properties yet" hint="Tap the heart on any listing to keep it here." icon={<Heart className="h-6 w-6" />} action={<Link to="/explore/search" className="btn-primary">Browse properties</Link>} />)}
@@ -1112,7 +1138,7 @@ export function ExploreAccountPage() {
               <div key={i.id} className="card p-4">
                 <p className="font-medium">{l?.title ?? p?.name ?? 'Inquiry'}</p>
                 <p className="text-sm text-ink-2">“{i.message}”</p>
-                <p className="mt-1 text-xs text-muted">Sent {formatDate(i.at)} · <span className="font-medium text-amber-700 dark:text-amber-400">Waiting for the agency’s reply</span></p>
+                <p className="mt-1 text-xs text-muted">Sent {formatDate(i.at)} · <span className="font-medium text-slate-900 dark:text-slate-600">Waiting for the agency’s reply</span></p>
               </div>
             );
           })}
@@ -1120,12 +1146,12 @@ export function ExploreAccountPage() {
       ) : <EmptyState title="No inquiries yet" hint="Inquiries you send from a listing or project show here with their status." icon={<MessageCircle className="h-6 w-6" />} />)}
       {tab === 'visits' && (me.visits.length ? (
         <div className="space-y-2">
-          {me.visits.map((v) => <div key={v.id} className="card p-4"><p className="font-medium">{listing(v.listingId)?.title}</p><p className="text-xs text-muted">Requested for {formatDate(v.when)} · <span className="font-medium text-amber-700 dark:text-amber-400">Awaiting confirmation</span></p></div>)}
+          {me.visits.map((v) => <div key={v.id} className="card p-4"><p className="font-medium">{listing(v.listingId)?.title}</p><p className="text-xs text-muted">Requested for {formatDate(v.when)} · <span className="font-medium text-slate-900 dark:text-slate-600">Awaiting confirmation</span></p></div>)}
         </div>
       ) : <EmptyState title="No visits booked" hint="Book a site visit from any listing." icon={<CalendarClock className="h-6 w-6" />} />)}
       {tab === 'bookings' && (
         <div className="card flex flex-wrap items-center gap-4 p-5">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10"><Home className="h-6 w-6" /></span>
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-500/10"><Home className="h-6 w-6" /></span>
           <div className="me-auto">
             <p className="font-semibold">Your booking with Yousuf Estate &amp; Builders</p>
             <p className="text-sm text-muted">Installment plan, payments and receipts, documents, property matches and maintenance requests.</p>
@@ -1143,5 +1169,312 @@ export function ExploreAccountPage() {
         </div>
       )}
     </Shell>
+  );
+}
+
+// ── Seller website (white-label): profile content, home sections, About / Team / Contact ─────
+
+interface TeamMember { name: string; role: string; phone: string; listings: number }
+interface SellerProfile {
+  name: string; kind: 'BUILDER' | 'AGENCY'; since: number; city: string; about: string; address: string; email: string; hours: string; phone: string; whatsapp: string;
+  services: [ReactNode, string, string][]; values: [string, string][]; testimonials: [string, string, string][]; team: TeamMember[]; areas: [string, number][];
+}
+
+const AGENCY_ROLES = ['Founder & CEO', 'Sales Director', 'Senior Property Consultant', 'Property Consultant', 'Rentals Manager', 'Client Relations', 'Property Consultant', 'Property Consultant'];
+const EXTRA_AGENTS = ['Sana Tariq', 'Usman Ghani', 'Ayesha Siddiqui', 'Zeeshan Qureshi', 'Nida Farooq'];
+const BUILDER_TEAM: [string, string][] = [['Tariq Mehmood', 'Managing Director'], ['Hina Aslam', 'Head of Sales'], ['Asad Raza', 'Project Director'], ['Mariam Khalid', 'Customer Care Manager']];
+
+/** Content of a seller's website: their own data plus sensible defaults the Control Center can override. */
+function sellerProfile(m: Market, site: SiteConfig | null, agencyArg?: Agency): SellerProfile {
+  const agency = agencyArg ?? m.agencies.find((a) => a.slug === (site?.agencySlug ?? site?.slug)) ?? m.agencies[0];
+  const builder = m.builders.find((b) => b.slug === site?.builderSlug);
+  const kind = site?.kind ?? 'AGENCY';
+  const name = site?.displayName ?? agency?.name ?? '';
+  const since = agency?.since ?? builder?.since ?? 2005;
+  const city = agency?.city ?? builder?.city ?? 'Karachi';
+  const phone = site?.phone ?? agency?.phone ?? '';
+  const mine = m.listings.filter((l) => l.agencySlug === (agency?.slug ?? site?.slug));
+  const areaCount = new Map<string, number>();
+  for (const l of mine.length ? mine : m.listings) areaCount.set(`${l.area}, ${l.city}`, (areaCount.get(`${l.area}, ${l.city}`) ?? 0) + 1);
+  const team: TeamMember[] = kind === 'BUILDER' || !agency?.agents.length
+    ? BUILDER_TEAM.map(([n, r], i) => ({ name: n, role: r, phone, listings: i === 1 ? mine.length : 0 }))
+    : [...agency.agents.map((g) => g.name), ...EXTRA_AGENTS].slice(0, Math.max(agency.agents.length, 6)).map((n, i, all) => ({ name: n, role: AGENCY_ROLES[i] ?? 'Property Consultant', phone, listings: Math.max(1, Math.round(mine.length / all.length) + (i % 3) - 1) }));
+  return {
+    name, kind, since, city, phone, whatsapp: site?.whatsapp ?? agency?.whatsapp ?? '',
+    about: site?.about ?? (kind === 'BUILDER' ? builder?.about ?? '' : agency?.about ?? ''),
+    address: site?.address ?? `Head office, ${city}`,
+    email: site?.email ?? `info@${site?.domain ?? 'stateown.com'}`,
+    hours: site?.hours ?? 'Mon–Sat 10:00–19:00',
+    services: kind === 'BUILDER'
+      ? [[<Building key="1" className="h-6 w-6" />, 'Residential apartments', 'Studios to 4-bed apartments in gated towers with parking, lifts and backup power.'],
+         [<Store key="2" className="h-6 w-6" />, 'Shops & offices', 'Commercial space on main roads, sold or rented with flexible plans.'],
+         [<CalendarClock key="3" className="h-6 w-6" />, 'Easy installments', 'Small down payment and monthly installments until possession.'],
+         [<ShieldCheck key="4" className="h-6 w-6" />, 'Approved & transparent', 'Approved plans, clear documents and live construction progress for every buyer.']]
+      : [[<Home key="1" className="h-6 w-6" />, 'Buy a home', 'Houses, flats and plots matched to your budget and area, with site visits arranged for you.'],
+         [<TrendingUp key="2" className="h-6 w-6" />, 'Sell your property', 'Right price, professional photos and our buyer network — usually sold faster.'],
+         [<Building2 key="3" className="h-6 w-6" />, 'Rent & property management', 'Tenants found and checked, rent collected and maintenance handled for owners.'],
+         [<Building key="4" className="h-6 w-6" />, 'New projects & investment', 'Book units in approved projects on installments, with honest advice on returns.']],
+    values: [['Verified listings', 'Every listing is checked with the owner before it goes live.'], ['Honest advice', 'We tell you the real price and the real documents — no surprises.'], ['One team, start to finish', 'From the first visit to transfer and possession, one person looks after you.'], [`${new Date().getFullYear() - since}+ years`, `Serving families in ${city} since ${since}.`]],
+    testimonials: [
+      ['We bought our first home through them. They handled the visits, the bank and the transfer — we only signed.', 'Sana & Bilal', 'Home buyers, Clifton'],
+      ['Sold my father’s house in three weeks at a fair price. Very professional and always reachable on WhatsApp.', 'Imran Qureshi', 'Seller, PECHS'],
+      ['They manage two of my flats. Rent arrives on time every month and I get a statement without asking.', 'Dr. Farah Naz', 'Property owner'],
+    ],
+    team,
+    areas: [...areaCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8),
+  };
+}
+
+function Avatar2({ name, size = 'h-14 w-14 text-lg' }: { name: string; size?: string }) {
+  return <span className={clsx('grad-ocean flex shrink-0 items-center justify-center rounded-full font-extrabold text-white shadow-lg ring-4 ring-white', size)}>{monogram(name)}</span>;
+}
+
+function TeamCard({ t, site, d }: { t: TeamMember; site: SiteConfig | null; d: number }) {
+  return (
+    <Reveal d={d}>
+      <div className="group h-full rounded-3xl border border-slate-200 bg-white p-5 text-center shadow-card transition hover:-translate-y-1 hover:shadow-lift">
+        <div className="mx-auto w-fit"><Avatar2 name={t.name} size="h-20 w-20 text-2xl" /></div>
+        <p className="mt-3 font-bold text-slate-950">{t.name}</p>
+        <p className="text-xs font-semibold text-blue-700">{t.role}</p>
+        {t.listings > 0 && <p className="mt-1 text-2xs text-slate-500">{t.listings} active listings</p>}
+        <div className="mt-4 flex justify-center gap-2">
+          <a href={`tel:${t.phone.replace(/\s/g, '')}`} className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:border-blue-400 hover:text-blue-700" aria-label={`Call ${t.name}`}><Phone className="h-4 w-4" /></a>
+          {site && <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello ${t.name}, I found you on ${site.domain}`)}`} target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-950 text-white transition hover:bg-blue-700" aria-label={`WhatsApp ${t.name}`}><MessageCircle className="h-4 w-4" /></a>}
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+/** Extra home-page sections of a seller website. */
+function SellerHomeSections({ m, site }: { m: Market; site: SiteConfig }) {
+  const p = sellerProfile(m, site);
+  return (
+    <>
+      <section className="mt-20 grid items-center gap-10 lg:grid-cols-2">
+        <Reveal className="relative">
+          <div className="grid grid-cols-2 gap-3">
+            <img src="/preview-media/stock/office-2.jpg" alt="" className="aspect-[3/4] w-full rounded-3xl object-cover shadow-lift" />
+            <div className="grid gap-3">
+              <img src="/preview-media/stock/interior-2.jpg" alt="" className="aspect-square w-full rounded-3xl object-cover shadow-lift" />
+              <img src="/preview-media/stock/house-3.jpg" alt="" className="aspect-square w-full rounded-3xl object-cover shadow-lift" />
+            </div>
+          </div>
+          <div className="absolute -bottom-5 start-6 rounded-2xl bg-slate-950 px-5 py-3 text-white shadow-2xl">
+            <p className="text-3xl font-extrabold">{new Date().getFullYear() - p.since}+</p><p className="text-xs text-white/70">years in {p.city}</p>
+          </div>
+        </Reveal>
+        <Reveal>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">About {p.name}</p>
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 md:text-4xl">{p.kind === 'BUILDER' ? 'We build homes people are proud of' : 'Your property, handled by people you can trust'}</h2>
+          <p className="mt-4 text-slate-600">{p.about}</p>
+          <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+            {p.values.slice(0, 4).map(([t]) => <li key={t} className="flex items-center gap-2 text-sm font-semibold text-slate-800"><BadgeCheck className="h-5 w-5 text-blue-600" />{t}</li>)}
+          </ul>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Link to="/explore/about" className="btn-primary !h-11 !rounded-full !px-6">More about us<ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/explore/contact" className="btn-secondary !h-11 !rounded-full !px-6">Contact us</Link>
+          </div>
+        </Reveal>
+      </section>
+
+      <Section title={p.kind === 'BUILDER' ? 'What we offer' : 'Our services'} kicker="How we can help">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {p.services.map(([icon, title, text], i) => (
+            <Reveal key={title} d={i}>
+              <div className="group h-full rounded-3xl border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-lift">
+                <span className="grad-ocean flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-lg transition group-hover:scale-110">{icon}</span>
+                <p className="mt-4 text-lg font-bold text-slate-950">{title}</p>
+                <p className="mt-1 text-sm text-slate-600">{text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <section className="mt-20 overflow-hidden rounded-[2rem] bg-slate-950 p-8 text-white md:p-12">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-300">Why choose us</p>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {p.values.map(([t, d], i) => (
+            <Reveal key={t} d={i}>
+              <p className="text-4xl font-black text-white/10">0{i + 1}</p>
+              <p className="mt-1 text-lg font-bold">{t}</p>
+              <p className="mt-1 text-sm text-slate-300">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {(site.showAgents || site.kind === 'BUILDER') && <Section title={site.kind === 'BUILDER' ? 'Our leadership' : 'Meet our team'} kicker="People behind the name" more={{ to: '/explore/team', label: 'Whole team' }}>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{p.team.slice(0, 4).map((t, i) => <TeamCard key={t.name} t={t} site={site} d={i} />)}</div>
+      </Section>}
+
+      <Section title="What our clients say" kicker="Testimonials">
+        <div className="grid gap-4 md:grid-cols-3">
+          {p.testimonials.map(([q, who, what], i) => (
+            <Reveal key={who} d={i}>
+              <figure className="h-full rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
+                <p className="text-4xl font-black leading-none text-blue-600">“</p>
+                <blockquote className="mt-1 text-sm text-slate-700">{q}</blockquote>
+                <figcaption className="mt-4 flex items-center gap-3 border-t border-slate-100 pt-4"><Avatar2 name={who} size="h-10 w-10 text-xs" /><span><span className="block text-sm font-bold text-slate-950">{who}</span><span className="text-xs text-slate-500">{what}</span></span></figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {p.areas.length > 1 && <Section title="Areas we cover" kicker="Where we work">
+        <div className="flex flex-wrap gap-2">
+          {p.areas.map(([a, n]) => <Link key={a} to={`/explore/search?q=${encodeURIComponent(a.split(',')[0])}`} className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-blue-400 hover:text-blue-700"><MapPin className="h-4 w-4 text-blue-600" />{a}<span className="rounded-full bg-slate-100 px-2 text-2xs text-slate-600">{n}</span></Link>)}
+        </div>
+      </Section>}
+    </>
+  );
+}
+
+function PageHero({ kicker, title, text, image }: { kicker: string; title: string; text: string; image: string }) {
+  return (
+    <section className="relative overflow-hidden rounded-[2rem] bg-slate-950 text-white shadow-pop">
+      <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35" />
+      <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-blue-900/40" />
+      <div className="relative max-w-2xl p-8 md:p-12">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-300">{kicker}</p>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-5xl">{title}</h1>
+        <p className="mt-3 text-slate-300">{text}</p>
+      </div>
+    </section>
+  );
+}
+
+function useSellerPage(): { m: Market; site: SiteConfig; p: SellerProfile } | 'loading' | 'no-site' {
+  const m = useData();
+  const site = useSite();
+  if (!site) return 'no-site';
+  if (!m) return 'loading';
+  return { m, site, p: sellerProfile(m, site) };
+}
+
+export function SiteAboutPage() {
+  const r = useSellerPage();
+  if (r === 'no-site') return <Navigate to="/explore" replace />;
+  if (r === 'loading') return <Loading />;
+  const { m, site, p } = r;
+  return (
+    <Shell wide>
+      <PageHero kicker="About us" title={p.name} text={site.tagline} image="/preview-media/stock/office-3.jpg" />
+      <section className="mt-12 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <h2 className="text-2xl font-extrabold text-slate-950">Our story</h2>
+          <p className="mt-3 text-slate-600">{p.about}</p>
+          <p className="mt-3 text-slate-600">{p.kind === 'BUILDER' ? 'Every project is planned with the buyer in mind: approved plans, quality materials, fair installment plans and on-time possession. Buyers follow construction progress and their payments in their own online portal.' : 'We work with buyers, sellers, tenants and owners every day. Every listing is verified with the owner, every client gets one consultant from the first visit to the transfer, and owners get regular statements for the properties we manage.'}</p>
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {([[new Date().getFullYear() - p.since, 'Years'], [m.listings.length, p.kind === 'BUILDER' ? 'Unit types' : 'Live listings'], [m.projects.length || p.team.length, m.projects.length ? 'Projects' : 'Team members'], [p.areas.length, 'Areas']] as [number, string][]).map(([n, l]) => (
+              <div key={l} className="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-card"><p className="text-3xl font-extrabold text-blue-700"><Count n={n} /></p><p className="text-xs font-semibold text-slate-500">{l}</p></div>
+            ))}
+          </div>
+        </div>
+        <img src="/preview-media/stock/interior-4.jpg" alt="" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift" />
+      </section>
+      <Section title={p.kind === 'BUILDER' ? 'What we offer' : 'Our services'} kicker="How we can help">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {p.services.map(([icon, title, text]) => (
+            <div key={title} className="flex gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
+              <span className="grad-ocean flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white">{icon}</span>
+              <span><span className="block text-lg font-bold text-slate-950">{title}</span><span className="text-sm text-slate-600">{text}</span></span>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section title="Our values" kicker="What you can expect">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{p.values.map(([t, d]) => <div key={t} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card"><BadgeCheck className="h-6 w-6 text-blue-600" /><p className="mt-3 font-bold text-slate-950">{t}</p><p className="mt-1 text-sm text-slate-600">{d}</p></div>)}</div>
+      </Section>
+      {m.projects.length > 0 && <Section title="Our projects" kicker="Built and building" more={{ to: '/explore/projects', label: 'All projects' }}>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{m.projects.slice(0, 3).map((x, i) => <ProjectCard key={x.slug} p={x} m={m} d={i} />)}</div>
+      </Section>}
+      <ContactBand site={site} />
+    </Shell>
+  );
+}
+
+export function SiteTeamPage() {
+  const r = useSellerPage();
+  if (r === 'no-site') return <Navigate to="/explore" replace />;
+  if (r === 'loading') return <Loading />;
+  const { site, p } = r;
+  return (
+    <Shell wide>
+      <PageHero kicker="Our team" title={p.kind === 'BUILDER' ? 'The people building your home' : 'Consultants who know your area'} text={`Call or WhatsApp any of us directly — ${p.hours}.`} image="/preview-media/stock/office-1.jpg" />
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{p.team.map((t, i) => <TeamCard key={t.name + i} t={t} site={site} d={i} />)}</div>
+      <ContactBand site={site} />
+    </Shell>
+  );
+}
+
+export function SiteContactPage() {
+  const r = useSellerPage();
+  const [sent, setSent] = useState(false);
+  if (r === 'no-site') return <Navigate to="/explore" replace />;
+  if (r === 'loading') return <Loading />;
+  const { site, p } = r;
+  const rows: [ReactNode, string, ReactNode][] = [
+    [<Phone key="p" className="h-5 w-5" />, 'Phone', <a href={`tel:${p.phone.replace(/\s/g, '')}`} className="ltr-nums hover:text-blue-700">{p.phone}</a>],
+    [<MessageCircle key="w" className="h-5 w-5" />, 'WhatsApp', <a href={`https://wa.me/${p.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-blue-700">Chat with us</a>],
+    [<Send key="e" className="h-5 w-5" />, 'E-mail', <a href={`mailto:${p.email}`} className="hover:text-blue-700">{p.email}</a>],
+    [<MapPin key="a" className="h-5 w-5" />, 'Office', p.address],
+    [<CalendarClock key="h" className="h-5 w-5" />, 'Opening hours', p.hours],
+  ];
+  return (
+    <Shell wide>
+      <PageHero kicker="Contact" title="Let’s talk about your property" text="Send a message, call or WhatsApp — we reply the same day." image="/preview-media/stock/interior-5.jpg" />
+      <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+        <div className="space-y-3">
+          {rows.map(([icon, label, value]) => (
+            <div key={label} className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-card">
+              <span className="grad-ocean flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white">{icon}</span>
+              <span><span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</span><span className="font-semibold text-slate-950">{value}</span></span>
+            </div>
+          ))}
+          <div className="relative h-56 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-card">
+            <div className="absolute inset-0 [background-image:linear-gradient(rgba(100,116,139,.15)_1px,transparent_1px),linear-gradient(90deg,rgba(100,116,139,.15)_1px,transparent_1px)] [background-size:28px_28px]" />
+            <div className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 bg-white" /><div className="absolute inset-y-0 start-1/3 w-3 bg-white" />
+            <span className="absolute start-1/3 top-1/2 -translate-x-1/2 -translate-y-full"><MapPin className="h-10 w-10 fill-blue-600 text-white drop-shadow-lg" /></span>
+            <span className="absolute bottom-3 start-3 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow">{p.address}</span>
+          </div>
+        </div>
+        <form onSubmit={(e) => (e.preventDefault(), setSent(true))} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
+          <p className="text-xl font-extrabold text-slate-950">Send us a message</p>
+          <p className="text-sm text-slate-500">Tell us what you are looking for and a consultant will call you back.</p>
+          {sent ? <p className="mt-6 rounded-2xl bg-blue-50 p-5 text-center font-semibold text-blue-800">Thank you — {p.name} will contact you shortly.</p> : (
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <Input label="Your name" required />
+              <Input label="Mobile number" required inputMode="tel" />
+              <Select label="I want to" className="sm:col-span-2"><option>Buy a property</option><option>Rent a property</option><option>Sell my property</option><option>Rent out my property</option><option>Book a unit in a project</option></Select>
+              <Input label="Budget (PKR)" placeholder="e.g. 2.5 crore" />
+              <Input label="Preferred area" placeholder="DHA, Clifton…" />
+              <Textarea label="Message" rows={4} wrapperClassName="sm:col-span-2" placeholder="Anything we should know" />
+              <button type="submit" className="btn-primary !h-12 !rounded-xl sm:col-span-2"><Send className="h-4 w-4" />Send message</button>
+            </div>
+          )}
+        </form>
+      </div>
+    </Shell>
+  );
+}
+
+function ContactBand({ site }: { site: SiteConfig }) {
+  return (
+    <section className="relative mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-r from-slate-950 to-blue-900 p-8 text-white shadow-pop md:p-12">
+      <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-300">{site.displayName}</p>
+          <p className="mt-2 text-2xl font-extrabold md:text-3xl">Talk to us about your next property</p>
+          <p className="mt-2 max-w-xl text-sm text-slate-300">Call, WhatsApp or send a message — we reply the same day.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn !h-11 !rounded-full bg-white !px-6 font-bold text-slate-900 hover:bg-white/90"><MessageCircle className="h-4 w-4" />WhatsApp</a>
+          <Link to="/explore/contact" className="btn !h-11 !rounded-full border border-white/30 bg-white/10 !px-6 text-white hover:bg-white/20">Contact page</Link>
+        </div>
+      </div>
+    </section>
   );
 }

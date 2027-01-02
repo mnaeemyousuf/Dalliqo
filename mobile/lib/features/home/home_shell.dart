@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -113,6 +114,17 @@ class MoreScreen extends ConsumerWidget {
           trailing: Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
           onTap: () => context.push(route),
         );
+    Widget web(IconData icon, Color color, String label, String url) => ListTile(
+          leading: Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(10)),
+            child: Icon(icon, color: color, size: 20),
+          ),
+          title: Text(label),
+          trailing: Icon(Icons.open_in_new_rounded, color: scheme.onSurfaceVariant, size: 18),
+          onTap: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+        );
     Widget group(String title, List<Widget> children, int index) => children.isEmpty
         ? const SizedBox.shrink()
         : FadeSlideIn(
@@ -207,6 +219,12 @@ class MoreScreen extends ConsumerWidget {
             for (final m in Suite.menu)
               if (m.$3.isEmpty || (m.$3.startsWith('!') ? !auth.can(m.$3.substring(1)) : auth.can(m.$3))) tile(m.$4, m.$5, m.$2, '/suite/${m.$1}'),
           ], 4),
+        if (Preview.enabled)
+          group('Websites & marketplace', [
+            web(Icons.travel_explore_rounded, const Color(0xFF1D4ED8), 'Stateown property marketplace', 'https://demo.stateown.com/explore'),
+            web(Icons.language_rounded, const Color(0xFF0F172A), 'Our agency website', 'https://demo.stateown.com/explore?site=yousuf-estate-demo'),
+            web(Icons.apartment_rounded, const Color(0xFF475569), 'Builder website (example)', 'https://demo.stateown.com/explore?site=emaar-heights-builders'),
+          ], 5),
         group(context.t('mobile.ui.app'), [
           if (auth.can('branches:manage') || ref.watch(branchScopeProvider).hasChoice)
             tile(Icons.store_mall_directory_rounded, const Color(0xFF0891B2), context.t('settings.branches'), '/branches'),

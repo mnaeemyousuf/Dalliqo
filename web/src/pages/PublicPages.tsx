@@ -13,6 +13,7 @@ import { formatDate, formatPkr, setRegion } from '@/lib/format';
 import { useEnumOptions } from '@/lib/hooks';
 import { useUi } from '@/store/ui';
 import { useSites } from '@/sites/site';
+import { useForceLight } from '@/marketplace/light';
 import { BuyerRequest, Calculators, PortalPortfolio, PortalRepairs, PortalUnitsCard, ProjectsStrip, type PortalPortfolio as PortfolioRow, type PortalTicket, type PortalUnits } from './StakeholderPublic';
 
 /* Public pages: no session, own API client (no auth headers, no refresh-token handling). */
@@ -60,9 +61,10 @@ function LangToggle() {
 export function Shell({ site, children }: { site?: Pick<Site, 'slug' | 'name' | 'tagline' | 'phone' | 'whatsapp'> | null; children: ReactNode }) {
   const { t } = useTranslation();
   // Logo set for this agency in the Control Center (Websites & marketplaces).
+  useForceLight();
   const logo = useSites().find((x) => x.slug === site?.slug || x.agencySlug === site?.slug)?.logoUrl;
   return (
-    <div className="min-h-screen">
+    <div className="mp min-h-screen">
       <div className="grad-spectrum h-1" />
       <header className="sticky top-0 z-30 border-b border-line/70 bg-surface/80 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
@@ -81,7 +83,7 @@ export function Shell({ site, children }: { site?: Pick<Site, 'slug' | 'name' | 
           ) : <BrandLogo className="h-7" />}
           <span className="ms-auto flex items-center gap-2">
             {site?.phone && <a href={`tel:${site.phone}`} className="hidden items-center gap-1 text-sm text-muted hover:text-brand-600 sm:flex"><Phone className="h-4 w-4" /><span className="ltr-nums">{site.phone}</span></a>}
-            {site?.whatsapp && <a href={whatsappLink(site.whatsapp, t('site.waHello', { name: site.name }))} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 [background:linear-gradient(120deg,#059669,#22c55e)]"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
+            {site?.whatsapp && <a href={whatsappLink(site.whatsapp, t('site.waHello', { name: site.name }))} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-bold bg-slate-950 text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-700"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
             <LangToggle />
           </span>
         </div>
@@ -110,7 +112,7 @@ function ListingCard({ l, slug }: { l: PublicListing; slug: string }) {
       <div className="relative aspect-[4/3] overflow-hidden bg-surface-2">
         {l.coverThumbnailUrl || l.coverImageUrl ? <img src={l.coverThumbnailUrl ?? l.coverImageUrl!} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" /> : <div className="flex h-full items-center justify-center text-subtle"><MapPin className="h-8 w-8" /></div>}
         <span className="absolute start-2 top-2"><Badge color={l.listingPurpose === 'RENT' ? 'purple' : 'blue'}>{t(`enums.listingPurpose.${l.listingPurpose}`)}</Badge></span>
-        {l.verified && <span className="absolute end-2 top-2 flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-2xs font-semibold text-emerald-700"><BadgeCheck className="h-3.5 w-3.5" />{t('site.verified')}</span>}
+        {l.verified && <span className="absolute end-2 top-2 flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-2xs font-semibold text-blue-700"><BadgeCheck className="h-3.5 w-3.5" />{t('site.verified')}</span>}
       </div>
       <div className="space-y-1 p-3">
         <p className="ltr-nums text-grad text-xl font-extrabold">{formatPkr(l.price)}{l.listingPurpose === 'RENT' && <span className="text-xs font-normal text-muted"> / {t('site.month')}</span>}</p>
@@ -151,7 +153,7 @@ export function PublicAgentPage() {
           </div>
           <span className="ms-auto flex flex-wrap gap-2">
             {agent.mobileNumber && <a href={`tel:${agent.mobileNumber}`} className="btn btn-secondary"><Phone className="h-4 w-4" />{t('site.call')}</a>}
-            {agent.mobileNumber && <a href={whatsappLink(agent.mobileNumber, t('site.waHello', { name: site.name }))} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
+            {agent.mobileNumber && <a href={whatsappLink(agent.mobileNumber, t('site.waHello', { name: site.name }))} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
           </span>
         </div>
       </Card>
@@ -193,10 +195,10 @@ export function PublicSitePage() {
   return (
     <Shell site={s}>
       <section className="hero-spectrum relative mb-8 overflow-hidden rounded-[2rem] p-7 text-white shadow-pop sm:p-12">
-        <span className="pointer-events-none absolute -end-16 -top-20 h-72 w-72 rounded-full bg-yellow-300/30 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
-        <span className="pointer-events-none absolute -bottom-24 start-10 h-64 w-64 rounded-full bg-emerald-300/30 blur-3xl [animation:blob_20s_ease-in-out_infinite_reverse]" />
+        <span className="pointer-events-none absolute -end-16 -top-20 h-72 w-72 rounded-full bg-slate-400/30 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
+        <span className="pointer-events-none absolute -bottom-24 start-10 h-64 w-64 rounded-full bg-blue-300/30 blur-3xl [animation:blob_20s_ease-in-out_infinite_reverse]" />
         <span className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
-        <p className="relative text-xs font-bold uppercase tracking-[0.14em] text-yellow-200">{s.name}</p>
+        <p className="relative text-xs font-bold uppercase tracking-[0.14em] text-slate-300">{s.name}</p>
         <h1 className="relative mt-1 max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">{s.tagline || t('site.heroTitle', { name: s.name })}</h1>
         <p className="relative mt-2 text-sm opacity-90">{t('site.heroCount', { count: s.listingCount })}{s.city ? ` · ${s.city}` : ''}</p>
         <form className="relative mt-7 flex max-w-2xl flex-wrap gap-2 rounded-2xl border border-white/20 bg-white/10 p-2 backdrop-blur-xl" onSubmit={(e) => (e.preventDefault(), set('q', q.trim()))}>
@@ -249,7 +251,7 @@ function InquiryForm({ slug, propertyId, compact }: { slug: string; propertyId?:
   const campaign = useCampaign();
   const [f, setF] = useState({ name: '', phone: '', email: '', message: '', website: '' });
   const send = useMutation({ mutationFn: () => pub.post(`/sites/${slug}/inquiries`, { ...f, email: f.email || undefined, message: f.message || undefined, website: f.website || undefined, propertyId, campaign }) });
-  if (send.isSuccess) return <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">{t('site.thanks')}</p>;
+  if (send.isSuccess) return <p className="mt-4 rounded-lg bg-blue-50 p-3 text-sm text-blue-800 dark:bg-blue-900/30 dark:text-blue-200">{t('site.thanks')}</p>;
   const submit = (e: FormEvent) => (e.preventDefault(), send.mutate());
   const span = compact ? '' : 'sm:col-span-2';
   return (
@@ -329,7 +331,7 @@ export function PublicListingPage() {
             <p className="ltr-nums mt-3 text-3xl font-bold text-brand-600">{formatPkr(l.price)}{l.listingPurpose === 'RENT' && <span className="text-sm font-normal text-muted"> / {t('site.month')}</span>}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {site.phone && <a href={`tel:${site.phone}`} className="btn btn-secondary flex-1 justify-center"><Phone className="h-4 w-4" />{t('site.call')}</a>}
-              {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
+              {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
               <span className="text-muted">{t('site.share')}:</span>
@@ -462,7 +464,7 @@ function MatchesCard({ token, matches, canVisit, onChange }: { token: string; ma
                     <Button size="sm" disabled={!when} loading={visit.isPending} onClick={() => visit.mutate()}>{t('site.send')}</Button>
                   </div>
                 )}
-                {visit.isSuccess && !visitFor && <p className="text-xs text-emerald-700">{t('portal.visitRequested')}</p>}
+                {visit.isSuccess && !visitFor && <p className="text-xs text-blue-700">{t('portal.visitRequested')}</p>}
               </div>
             </div>
           ))}
@@ -493,7 +495,7 @@ function OwnerAvailability({ token, propertyId, askingPrice }: { token: string; 
   const [mode, setMode] = useState<'none' | 'price'>('none');
   const [price, setPrice] = useState(String(askingPrice));
   const send = useMutation({ mutationFn: (v: { available: boolean; askingPrice?: number }) => pub.post(`/portal/${token}/properties/${propertyId}/availability`, v) });
-  if (send.isSuccess) return <p className="mt-2 text-xs text-emerald-700">{t('portal.ownerThanks')}</p>;
+  if (send.isSuccess) return <p className="mt-2 text-xs text-blue-700">{t('portal.ownerThanks')}</p>;
   return (
     <div className="mt-2 flex flex-wrap items-end gap-2">
       <Button size="sm" variant="secondary" loading={send.isPending} onClick={() => send.mutate({ available: true })}>{t('portal.stillAvailable')}</Button>
@@ -523,8 +525,8 @@ export function PortalPage() {
   return (
     <Shell site={{ slug: '', name: b.name, tagline: t('portal.title'), phone: b.phone, whatsapp: b.whatsapp }}>
       <div className="hero-spectrum relative mb-6 overflow-hidden rounded-[2rem] p-6 text-white shadow-pop sm:p-8 [&_.text-muted]:!text-white/85">
-        <span className="pointer-events-none absolute -end-10 -top-16 h-56 w-56 rounded-full bg-yellow-300/30 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
-        <p className="relative text-xs font-bold uppercase tracking-[0.14em] text-yellow-200">{t('portal.title')}</p>
+        <span className="pointer-events-none absolute -end-10 -top-16 h-56 w-56 rounded-full bg-slate-400/30 blur-3xl [animation:blob_16s_ease-in-out_infinite]" />
+        <p className="relative text-xs font-bold uppercase tracking-[0.14em] text-slate-300">{t('portal.title')}</p>
       <h1 className="relative mt-1 text-3xl font-extrabold">{t('portal.hello', { name: v.party.fullName })}</h1>
       <p className="relative mt-1 text-sm text-muted">{v.kind === 'CLIENT' ? t('portal.clientIntro', { business: b.name }) : t('portal.ownerIntro', { business: b.name })} {t('portal.validUntil', { date: formatDate(v.expiresAt) })}</p>
       </div>
@@ -552,7 +554,7 @@ export function PortalPage() {
           <Card key={p._id} title={<span><span className="ltr-nums">{p.planNo}</span>{p.title ? ` · ${p.title}` : ''}{p.property?.ref ? ` · ${p.property.ref}` : ''}</span>}>
             <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
               <div><p className="text-xs text-muted">{t('finance5b.total')}</p><p className="ltr-nums font-semibold">{formatPkr(p.totalAmount)}</p></div>
-              <div><p className="text-xs text-muted">{t('rental.paid')}</p><p className="ltr-nums font-semibold text-emerald-600">{formatPkr(p.paidTotal)}</p></div>
+              <div><p className="text-xs text-muted">{t('rental.paid')}</p><p className="ltr-nums font-semibold text-blue-600">{formatPkr(p.paidTotal)}</p></div>
               <div><p className="text-xs text-muted">{t('finance5b.outstanding')}</p><p className="ltr-nums font-semibold">{formatPkr(p.outstanding)}</p></div>
               <div><p className="text-xs text-muted">{t('rental.overdue')}</p><p className={`ltr-nums font-semibold ${p.overdueAmount ? 'text-red-600' : ''}`}>{formatPkr(p.overdueAmount)}</p></div>
             </div>
@@ -609,7 +611,7 @@ export function PortalPage() {
         <DocumentsCard token={token} docs={v.documents ?? []} />
         {!v.properties?.length && !v.installmentPlans?.length && !v.leases?.length && !v.deals?.length && !v.matches?.length && !v.units?.length && <EmptyState title={t('portal.nothing')} />}
         <Card title={t('portal.contact')}>
-          {send.isSuccess ? <p className="text-sm text-emerald-700">{t('portal.sent')}</p> : (
+          {send.isSuccess ? <p className="text-sm text-blue-700">{t('portal.sent')}</p> : (
             <form onSubmit={(e) => (e.preventDefault(), send.mutate())} className="space-y-2">
               <Textarea aria-label={t('site.message')} placeholder={t('portal.messagePlaceholder')} rows={3} required minLength={2} value={msg} onChange={(e) => setMsg(e.target.value)} />
               {send.isError && <p className="text-sm text-red-600">{errorText(send.error, t('site.sendFailed'))}</p>}
